@@ -41,3 +41,13 @@ gh secret set FUNCTIONS_ENV < functions/.env
 O job de deploy usa o environment `production`. Crie-o em
 Settings → Environments e, se quiser aprovação manual antes de cada deploy,
 adicione um *required reviewer*.
+
+## Segurança
+
+- Todas as actions são fixadas por **commit SHA** (a tag fica em comentário).
+  O Dependabot (`.github/dependabot.yml`) abre PRs semanais para atualizá-las
+  e para as dependências das functions.
+- O preview de PR usa hoje o mesmo `FIREBASE_SERVICE_ACCOUNT` do deploy.
+  Para reduzir o alcance, crie uma segunda service account só com
+  `roles/firebasehosting.admin`, salve-a como `FIREBASE_SERVICE_ACCOUNT_PREVIEW`
+  e troque a referência em `pr-check.yml`.
