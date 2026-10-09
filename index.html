@@ -1,169 +1,467 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-design="deserto-digital">
+<!--
+  DESERTO DIGITAL · design do site da Agência 24/7 (2026)
+  A mídia paga é um deserto de números. A 24por7 é o oásis: onde os dados viram decisão, dia e noite.
+  Cena: jardim com a pessoa lendo o pedido do agente no celular, de dia e de noite. Interface: cards de vidro. O agente: partículas
+  que leem o relatório da semana e terminam no nome 24por7.
+-->
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Agência 24/7</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Agência 24/7 · Mídia paga com agentes de IA</title>
 <meta name="description" content="Cuidamos do seu investimento em mídia 24 horas por dia, com agentes lendo os números e loops decidindo.">
 <meta name="facebook-domain-verification" content="s5akf6kmh5gx1y40lopj4thg85yaw9" />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&family=Space+Mono:wght@400;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<script>
+  /* Tema antes do primeiro paint: escolha salva > horário local (6h às 18h = dia). */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("tema-247"); } catch (e) {}
+    if (t !== "dia" && t !== "noite") { var h = new Date().getHours(); t = h >= 6 && h < 18 ? "dia" : "noite"; }
+    document.documentElement.dataset.tema = t;
+  })();
+</script>
 <style>
+/* CENAS DE FUNDO: o jardim de dia e de noite (WebP 2560 px). Mesma composição nos dois temas.
+   A pessoa ocupa de 54% a 82% da largura da foto; rosto a ~24% e celular a ~35% da altura. */
+:root{
+  --deserto-cena-dia: url("assets/cena-dia.webp");
+  --deserto-cena-noite: url("assets/cena-noite.webp");
+  /* Tamanho real da foto na tela (cover de uma camada 48px maior que a janela), para posicionar elementos em relação a ela */
+  --foto-w: max(calc(100vw + 48px), calc((100vh + 48px) * 1.7917));
+  --foto-h: calc(var(--foto-w) / 1.7917);
+}
+
+/* PALETA: a do site atual (azul-noite, verde neon, azul) somada à do feed (verde-petróleo, rosa). */
+:root,[data-tema="dia"]{
+  --deserto-fundo:#1d2a24; --deserto-txt:#f4f7f5; --deserto-txt-2:rgba(244,247,245,.8); --deserto-txt-3:rgba(244,247,245,.58);
+  --deserto-vidro:rgba(22,32,28,.34); --deserto-vidro-forte:rgba(18,26,23,.5); --deserto-borda:rgba(255,255,255,.26);
+  --deserto-linha:rgba(255,255,255,.13);
+  --deserto-sombra:0 30px 60px -30px rgba(0,0,0,.55);
+  --deserto-destaque:#8BFFA9;
+  --deserto-cta:#f4f7f5; --deserto-cta-txt:#0b1f1a; --deserto-cta-brilho:0 10px 26px -12px rgba(0,0,0,.6);
+  --deserto-neon-a:#D4FFE4; --deserto-neon-b:#00C36E; --deserto-neon-txt:#062a1c;
+  --deserto-rosa-a:#FFD6E8; --deserto-rosa-b:#FF4F9A; --deserto-rosa-txt:#3b0b22;
+  --deserto-pilula:rgba(255,255,255,.1);
+  --deserto-mk-nome:#c9d4ff; --deserto-mk-num:#8BFFA9;
+  color-scheme:dark;
+}
+[data-tema="noite"]{
+  --deserto-fundo:#070f26; --deserto-txt:#eef1f6; --deserto-txt-2:rgba(238,241,246,.74); --deserto-txt-3:rgba(238,241,246,.52);
+  --deserto-vidro:rgba(10,14,20,.38); --deserto-vidro-forte:rgba(8,12,18,.56); --deserto-borda:rgba(255,255,255,.16);
+  --deserto-linha:rgba(255,255,255,.1);
+  --deserto-sombra:0 30px 60px -30px rgba(0,0,0,.8);
+  --deserto-destaque:#00ff9d;
+  --deserto-cta:linear-gradient(90deg,#00ff9d,#2CE8C4); --deserto-cta-txt:#04140f; --deserto-cta-brilho:0 0 30px -6px rgba(0,255,157,.7);
+  --deserto-neon-a:#2CE8C4; --deserto-neon-b:#0E8F7C; --deserto-neon-txt:#03201a;
+  --deserto-rosa-a:#FF7DB5; --deserto-rosa-b:#9E2A63; --deserto-rosa-txt:#fff;
+  --deserto-pilula:rgba(255,255,255,.08);
+  --deserto-mk-nome:#dbe0ff; --deserto-mk-num:#d6ffe9;
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--deserto-fundo)}
+body{margin:0;color:var(--deserto-txt);font-family:"Nunito",system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--deserto-destaque);outline-offset:3px;border-radius:6px}
+
+/* Duas cenas empilhadas: a troca de tema é uma transição de opacidade, não um corte. */
+.cena{position:fixed;inset:-24px;z-index:-1;background:center/cover no-repeat;transition:opacity 1.1s ease;will-change:transform}
+.cena.dia{background-image:var(--deserto-cena-dia)}
+.cena.noite{background-image:var(--deserto-cena-noite);opacity:0}
+[data-tema="noite"] .cena.noite{opacity:1}
+[data-tema="noite"] .cena.dia{opacity:0}
+/* Véu de leitura: escurece a esquerda (título) sem tocar nela */
+.cena::after{content:"";position:absolute;inset:0;pointer-events:none}
+.cena.dia::after{background:linear-gradient(90deg,rgba(6,14,11,.5) 0%,rgba(6,14,11,.22) 38%,rgba(6,14,11,0) 56%),linear-gradient(0deg,rgba(6,14,11,.35),rgba(6,14,11,0) 30%)}
+.cena.noite::after{background:linear-gradient(90deg,rgba(2,5,10,.35),rgba(2,5,10,0) 50%)}
+/* Celular: a foto horizontal enquadrada nela */
+@media (max-width:760px){.cena{background-position:70% 0}}
+
+/* Logotipo neon do site atual, mantido. De dia vira contorno colorido sobre o vidro claro. */
+.mk{font-family:"Space Mono",ui-monospace,monospace;font-weight:700;font-size:var(--mark,32px);line-height:1;text-transform:uppercase;white-space:nowrap;color:transparent;display:inline-block}
+.mk .name{letter-spacing:-.097em;-webkit-text-stroke:.022em var(--deserto-mk-nome)}
+.mk .num{letter-spacing:-.139em;padding-right:.139em;-webkit-text-stroke:.026em var(--deserto-mk-num)}
+[data-tema="noite"] .mk .name{filter:drop-shadow(0 0 .028em rgba(31,79,255,.95)) drop-shadow(0 0 .139em rgba(31,79,255,.6)) drop-shadow(0 0 .36em rgba(31,79,255,.3))}
+[data-tema="noite"] .mk .num{filter:drop-shadow(0 0 .028em rgba(0,255,157,.95)) drop-shadow(0 0 .139em rgba(0,255,157,.55)) drop-shadow(0 0 .36em rgba(0,235,145,.28))}
+.mk.flick{animation:flick 6s infinite}
+@keyframes flick{0%,42%,44.5%,47%,88%,90.5%,100%{opacity:1}43%,46%{opacity:.72}89%{opacity:.82}}
+.marca{display:flex;flex-direction:column;width:max-content;max-width:100%;gap:6px;margin-bottom:22px}
+.marca .top .name{display:flex;justify-content:space-between;letter-spacing:0}
+.marca .top i{font-style:normal}
+
+/* Vidro */
+.vidro{background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.015) 40%),var(--deserto-vidro);border:1px solid var(--deserto-borda);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),var(--deserto-sombra);backdrop-filter:blur(22px) saturate(125%);-webkit-backdrop-filter:blur(22px) saturate(125%)}
+
+/* Nav */
+nav{position:sticky;top:14px;z-index:20;margin:14px auto 0;width:min(1320px,calc(100% - 28px));display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 8px 8px 22px;border-radius:999px}
+nav .mk{--mark:22px}
+.links{display:flex;gap:4px}
+.links a{position:relative;display:block;overflow:hidden;padding:6px 12px;border-radius:999px;font-size:14px;font-weight:600;color:var(--deserto-txt-2)}
+.links a span{display:block;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.links a span+span{position:absolute;inset:6px 12px;transform:translateY(130%);color:var(--deserto-destaque)}
+.links a:hover span:first-child{transform:translateY(-130%)}
+.links a:hover span+span{transform:none}
+.acoes-nav{display:flex;gap:8px;align-items:center}
+
+/* Botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:999px;border:1px solid transparent;font:700 14px "Nunito",sans-serif;cursor:pointer;white-space:nowrap;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.btn:hover{transform:translateY(-2px)}
+.btn.cta{background:var(--deserto-cta);color:var(--deserto-cta-txt);box-shadow:var(--deserto-cta-brilho)}
+.btn.sec{background:var(--deserto-pilula);color:var(--deserto-txt);border-color:rgba(255,255,255,.3);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.btn.sec:hover{border-color:rgba(255,255,255,.55)}
+.btn.big{padding:15px 24px;font-size:15px}
+#tema{min-width:92px}
+.dot{width:7px;height:7px;border-radius:50%;background:#00C36E;box-shadow:0 0 8px rgba(0,255,157,.9);animation:pulse 2.6s ease-in-out infinite;flex:none}
+[data-tema="noite"] .dot{background:#00ff9d}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+.cont{width:min(1320px,calc(100% - 28px));margin:0 auto}
+html,body{overflow-x:clip}
+.card{border-radius:30px;padding:28px;position:relative;overflow:hidden}
+
+/* HERO: a foto é a protagonista. Título à esquerda; à direita ela lê no celular o pedido do agente,
+   que aparece como uma notificação de vidro (fora do rosto e do celular). */
+.hero{min-height:calc(100svh - 72px);display:grid;grid-template-columns:minmax(0,470px) 1fr;grid-template-rows:1fr auto;align-items:center;row-gap:20px;padding-block:24px 26px}
+.hero > .card{grid-row:1}
+.hero > .status{position:relative;grid-row:2;grid-column:1/-1;justify-self:start;flex-wrap:nowrap;white-space:nowrap}
+h1{margin:0;font-weight:300;font-size:clamp(34px,4.2vw,52px);line-height:1.04;letter-spacing:-.03em;text-wrap:balance}
+h1 strong{font-weight:800;color:var(--deserto-destaque)}
+.hero .sub{margin:16px 0 0;color:var(--deserto-txt-2);font-size:16px;max-width:42ch}
+.hero .acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+/* Agente sobre a lagoa, maior que a coluna do meio e por trás dos cards */
+/* Agente: a metade direita do hero é só dele (composição da referência: texto à esquerda, elemento vivo à direita) */
+.agente{position:relative;width:100%;max-width:540px;justify-self:end;aspect-ratio:1.3/1;cursor:crosshair}
+.op-topo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,540px);gap:24px;align-items:center;margin-bottom:16px}
+.op-sub{margin:0 10px;color:var(--deserto-txt-2);font-size:16px;max-width:44ch}
+
+/* Notificação: posicionada em relação à FOTO (não à janela). Fica à direita dela, na altura do celular,
+   sobre a coluna verde: parece sair do telefone e nunca cobre o rosto nem o celular. */
+.notif{position:absolute;z-index:5;width:280px;left:min(calc(50vw + (0.745 - 0.5) * var(--foto-w)),calc(100vw - 300px));top:calc(50vh + (0.33 - 0.5) * var(--foto-h));border-radius:32px;padding:20px}
+.notif .n-topo{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.notif .n-icone{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);--mark:15px}
+.pil{white-space:nowrap;display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;font-size:12.5px;font-weight:700;color:var(--deserto-txt);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22)}
+.notif .n-meta{margin:18px 0 0;font-size:14px;font-weight:700;color:var(--deserto-txt)}
+.notif .n-meta span{font-weight:600;color:var(--deserto-txt-3)}
+.notif .n-tit{margin:4px 0 0;font-size:22px;font-weight:700;line-height:1.15;letter-spacing:-.02em}
+.notif .n-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.notif .n-base{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid var(--deserto-linha)}
+.notif .n-base b{display:block;white-space:nowrap;font-size:18px;font-weight:800;letter-spacing:-.01em}
+.notif .n-base .chip{margin-top:4px}
+.notif .btn{padding:10px 18px}
+.notif .btn[aria-pressed="true"]{background:rgba(255,255,255,.1);color:var(--deserto-txt);border-color:rgba(139,255,169,.6);box-shadow:none}
+.agente canvas{display:block;width:100%;height:100%}
+[data-tema="noite"] .agente canvas{mix-blend-mode:screen}
+.agente canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+/* Relatório: aparece inteiro de uma vez. Os valores (.val) são desenhados pelas partículas por cima. */
+.relatorio{position:absolute;left:50%;top:50%;width:min(100%,560px);transform:translate(-50%,-50%);opacity:0;z-index:1;border-radius:26px;padding:24px 26px;transition:opacity .7s ease;pointer-events:none}
+.relatorio.visivel{opacity:1}
+.relatorio .titulo{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;font-weight:800;color:var(--deserto-destaque);margin-bottom:12px}
+.relatorio .linha{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px 0;border-bottom:1px solid var(--deserto-linha);font-size:clamp(14px,1.4vw,17px);color:var(--deserto-txt-2)}
+.relatorio .val{flex:none;width:7.2em;height:1.9em;font-size:clamp(20px,2.2vw,28px);font-weight:800;color:var(--deserto-txt);text-align:right;line-height:1.9em}
+.relatorio .ajuste{margin:12px 0 0;font-size:13.5px;line-height:1.45;color:var(--deserto-txt-2)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.status{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 18px;border-radius:999px;font-size:13.5px;color:var(--deserto-txt-2)}
+.status b{color:var(--deserto-txt);font-weight:800}
+.status .sep{width:1px;height:16px;background:var(--deserto-linha)}
+.chip{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:transparent;border:1px solid rgba(255,255,255,.2);color:var(--deserto-txt-3)}
+
+/* OPERAÇÃO: painel de vidro com o mosaico */
+#operacao{padding-block:30px 40px;scroll-margin-top:90px}
+.painel{border-radius:34px;padding:18px}
+.painel h2{margin:12px 10px 18px;font-weight:300;font-size:clamp(26px,3.4vw,38px);line-height:1.1;letter-spacing:-.025em;max-width:26ch;text-wrap:balance}
+.painel h2 strong{font-weight:800}
+.mosaico{display:grid;grid-template-columns:1.25fr .95fr .8fr;gap:16px}
+.mosaico .card{background:var(--deserto-vidro-forte);border:1px solid var(--deserto-borda)}
+
+.feed{grid-column:1/3;padding:0}
+.feed .head{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--deserto-linha);font-size:13px;font-weight:700;color:var(--deserto-txt-2)}
+.feed .head .chip{margin-left:auto}
+.feed .line{display:grid;grid-template-columns:58px 1fr;gap:14px;padding:12px 20px;font-family:"Space Mono",ui-monospace,monospace;font-size:12.5px;color:var(--deserto-txt-2);border-bottom:1px solid var(--deserto-linha);opacity:0;animation:in .5s ease forwards}
+.feed .line:last-child{border-bottom:0}
+.feed .t{color:var(--deserto-txt-3);font-variant-numeric:tabular-nums}
+.feed .line b{color:var(--deserto-destaque);font-weight:700}
+.feed .line i{color:var(--deserto-txt);font-style:normal}
+.feed .line.hit{box-shadow:inset 3px 0 0 var(--deserto-destaque);background:color-mix(in srgb,var(--deserto-destaque) 7%,transparent)}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.mail{padding:0}
+.mail .h{padding:18px 20px 12px;border-bottom:1px solid var(--deserto-linha)}
+.mail .h .lbl{font-size:12px;font-weight:700;color:var(--deserto-txt-3)}
+.mail .subj{margin-top:6px;font-size:16px;font-weight:800;letter-spacing:-.01em}
+.mail .body{padding:14px 20px;display:grid;gap:9px;font-size:14px;color:var(--deserto-txt-2)}
+.mail .body p{margin:0}
+.mail .hi{color:var(--deserto-txt);font-weight:800}
+.mail .acts{display:flex;flex-wrap:wrap;gap:8px;padding:0 20px 20px}
+.mail.in{animation:mailin .6s cubic-bezier(.2,.7,.3,1)}
+@keyframes mailin{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+
+.aprovacao{position:relative;z-index:1;display:flex;align-items:center;gap:14px;margin-top:18px}
+.chave{position:relative;flex:none;width:62px;height:34px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);cursor:pointer;transition:background .35s,border-color .35s;padding:0}
+.chave::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:linear-gradient(#fff,#e6ecea);box-shadow:0 4px 12px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.chave[aria-checked="true"]{background:#00A85E;border-color:#8BFFA9}
+.chave[aria-checked="true"]::after{transform:translateX(28px)}
+.chave:focus-visible{outline:2px solid #8BFFA9;outline-offset:3px}
+.aprovacao .rot{display:grid;line-height:1.3}
+.aprovacao .rot b{font-size:14.5px;font-weight:800}
+.aprovacao .rot span{font-size:13px;opacity:.82}
+
+.card h3{margin:0;font-size:18px;font-weight:800;letter-spacing:-.01em}
+.card p{margin:8px 0 0;font-size:14.5px;line-height:1.5}
+
+/* FECHAMENTO */
+#contato{padding-block:20px 60px;scroll-margin-top:90px}
+.fecho{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;border-radius:34px;padding:18px}
+.fecho .card{background:var(--deserto-vidro-forte);border:1px solid var(--deserto-borda)}
+.fecho h2{margin:0;font-weight:300;font-size:clamp(28px,3.8vw,44px);line-height:1.1;letter-spacing:-.028em;max-width:20ch;text-wrap:balance}
+.fecho h2 strong{font-weight:800}
+.fecho .acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+
+footer{width:min(1320px,calc(100% - 28px));margin:0 auto 28px;padding:14px 14px 14px 22px;border-radius:28px;display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:space-between;font-size:13px;color:var(--deserto-txt-2)}
+
+
+/* SOLUÇÕES: o ciclo Atrair → Converter → Atender → Organizar. Uma etapa aberta por vez. */
+#solucoes{padding-block:10px 40px;scroll-margin-top:90px}
+.painel,.fecho,footer,.mini{position:relative}
+.sol-topo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:end;margin:6px 10px 24px}
+.sol-topo h2{margin:0!important}
+.sol-topo p{margin:0;color:var(--deserto-txt-2);font-size:16px;max-width:46ch}
+.ciclo{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.etapa{display:contents}
+.ciclo::before{content:"";position:absolute;left:12%;right:12%;top:81px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35) 12%,rgba(255,255,255,.35) 88%,transparent);pointer-events:none}
+.ciclo::after{content:"";position:absolute;top:78px;left:12%;width:7px;height:7px;border-radius:50%;background:var(--deserto-destaque);box-shadow:0 0 12px var(--deserto-destaque);animation:corre 7s linear infinite;pointer-events:none}
+@keyframes corre{0%{left:12%;opacity:0}8%{opacity:1}92%{opacity:1}100%{left:88%;opacity:0}}
+.et-bt{grid-row:1;position:relative;z-index:1;display:grid;gap:4px;text-align:left;padding:14px 18px;border-radius:22px;border:1px solid rgba(255,255,255,.18);background:rgba(10,16,14,.45);color:var(--deserto-txt);font:inherit;cursor:pointer;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:border-color .3s,background .3s}
+.et-bt:hover{border-color:rgba(255,255,255,.4)}
+.et-bt[aria-expanded="true"]{border-color:color-mix(in srgb,var(--deserto-destaque) 70%,transparent);background:rgba(10,16,14,.62)}
+.et-fase{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--deserto-txt-3)}
+.et-fase .no{width:9px;height:9px;border-radius:50%;border:1px solid rgba(255,255,255,.5);flex:none;transition:background .3s,box-shadow .3s}
+.et-bt[aria-expanded="true"] .no{background:#FF4F9A;border-color:#FF4F9A;box-shadow:0 0 10px rgba(255,79,154,.8)}
+.et-nome{font-size:16.5px;font-weight:800;letter-spacing:-.01em}
+.et-painel{grid-row:2;grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:28px;padding:28px;border-radius:30px;background:var(--deserto-vidro-forte);border:1px solid var(--deserto-borda);animation:abre .5s cubic-bezier(.2,.8,.2,1)}
+.et-painel[hidden]{display:none}
+@keyframes abre{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.et-txt h3{margin:0;font-size:clamp(22px,2.4vw,28px);font-weight:700;line-height:1.15;letter-spacing:-.02em}
+.et-txt p{margin:10px 0 0;color:var(--deserto-txt-2);max-width:56ch}
+.et-txt ul{list-style:none;margin:18px 0 22px;padding:0;display:grid;gap:10px}
+.et-txt li{position:relative;padding-left:22px;font-size:15px}
+.et-txt li::before{content:"";position:absolute;left:2px;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--deserto-destaque);box-shadow:0 0 8px color-mix(in srgb,var(--deserto-destaque) 70%,transparent)}
+.et-lado{display:flex;flex-direction:column;gap:10px;padding-left:28px;border-left:1px solid var(--deserto-linha)}
+.et-rot{margin:0;font-size:12.5px;font-weight:700;color:var(--deserto-txt-3)}
+.et-lado > p:not(.et-rot){margin:0;color:var(--deserto-txt-2);font-size:15px}
+.mini{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;margin-top:auto;padding:12px 14px;border-radius:20px}
+.mini .n-icone{width:40px;height:40px;--mark:12px}
+.mini b{display:block;font-size:13.5px}
+.mini b + span{display:block;font-size:13px;color:var(--deserto-txt-2)}
+.volta{margin:16px 10px 0;font-size:14px;color:var(--deserto-txt-2)}
+.volta span{color:var(--deserto-destaque);font-weight:800;margin-right:4px}
+.sol-fim{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:16px;background:linear-gradient(120deg,rgba(0,195,110,.18),rgba(15,90,78,.25))!important;border:1px solid rgba(139,255,169,.3)}
+.sol-fim h3{margin:0;font-size:20px;font-weight:800}
+.sol-fim p{margin:4px 0 0;color:var(--deserto-txt-2)}
+
+/* Brilho no vidro: a borda acende onde o mouse passa, como luz batendo no vidro */
+.vidro::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:radial-gradient(240px circle at var(--mx,-600px) var(--my,-600px),rgba(255,255,255,.75),rgba(255,255,255,0) 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:3}
+
+/* À noite, a tela do celular ilumina o rosto dela; pulsa quando chega uma notificação */
+.brilho-cel{position:fixed;z-index:-1;width:260px;height:260px;left:calc(50vw + (0.635 - 0.5) * var(--foto-w) - 130px);top:calc(50vh + (0.3 - 0.5) * var(--foto-h) - 130px);border-radius:50%;background:radial-gradient(circle,rgba(175,215,255,.3),rgba(175,215,255,.08) 45%,transparent 70%);mix-blend-mode:screen;opacity:0;transition:opacity 1.1s ease;pointer-events:none}
+[data-tema="noite"] .brilho-cel{opacity:.85}
+[data-tema="noite"] .brilho-cel.pulso{animation:pulso 1.6s ease-out}
+@keyframes pulso{0%{opacity:.85}25%{opacity:1;transform:scale(1.12)}100%{opacity:.85;transform:none}}
+
+/* Notificação viva: troca de conteúdo */
+.notif .n-corpo{transition:opacity .45s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+.notif.troca .n-corpo{opacity:0;transform:translateY(8px)}
+
+/* Menu do celular */
+.menu-bt{display:none}
+.menu-cel{position:fixed;z-index:30;top:76px;left:14px;right:14px;display:grid;padding:8px;border-radius:24px;background:rgba(8,13,12,.92)!important;box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
+.menu-cel[hidden]{display:none}
+.menu-cel a{display:flex;align-items:center;min-height:48px;padding:0 16px;border-radius:16px;color:var(--deserto-txt);text-decoration:none;font-weight:700;font-size:16px}
+.menu-cel a:hover,.menu-cel a:focus-visible{background:rgba(255,255,255,.08)}
+
+/* Fundo: nítido no hero; depois vira ambiente (mais escuro e desfocado) para ela não aparecer "recortada" atrás das seções */
+.veu{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;background:rgba(6,12,10,.5);backdrop-filter:blur(16px) saturate(110%);-webkit-backdrop-filter:blur(16px) saturate(110%)}
+[data-tema="noite"] .veu{background:rgba(2,5,10,.55)}
+
+/* Botões de demonstração: parecem interface, não chamam para ação */
+.btn.demo{background:rgba(255,255,255,.08);color:var(--deserto-txt);border:1px solid rgba(255,255,255,.28);box-shadow:none;cursor:default}
+button.btn.demo{cursor:pointer}
+.btn.demo[aria-pressed="true"]{border-color:rgba(139,255,169,.6)}
+.so-desk{display:inline}
+.btn:has(.so-desk){gap:.28em}
+
+/* Vídeo do alfinete: no Mac, entre o título e ela (formato de tela de celular, como o que ela está vendo) */
+:root{--cont-l:calc((100vw - min(1320px, 100vw - 28px)) / 2);--ela-x:calc(50vw + (0.535 - 0.5) * var(--foto-w) - 16px)}
+.pin-video{position:absolute;z-index:4;margin:0;overflow:hidden;border-radius:28px;width:min(280px,calc(var(--ela-x) - var(--cont-l) - 494px));aspect-ratio:9/16;left:calc(var(--ela-x) - min(280px,calc(var(--ela-x) - var(--cont-l) - 494px)));bottom:max(24px,calc(50vh - 0.43 * var(--foto-h)));padding:0;isolation:isolate;-webkit-mask-image:-webkit-radial-gradient(white,black)}
+.pin-video:not([data-pronto]){display:none}
+.pin-video img{display:block;width:100%;height:100%;object-fit:cover}
+.pin-video figcaption{position:absolute;left:10px;right:60px;bottom:10px;padding:10px 12px;border-radius:18px;font-size:13px;line-height:1.3;color:var(--deserto-txt);background:rgba(8,12,18,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.16)}
+.pin-video figcaption b{color:#FF8CC0}
+.pin-video .rever{position:absolute;z-index:3;bottom:10px;right:10px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(8,12,18,.5);color:#fff;font-size:18px;cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+
+/* Princípios: três itens em vidro, a cor só num detalhe */
+.principios{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.princ{position:relative;padding:24px 24px 26px;border-radius:26px;background:var(--deserto-vidro-forte);border:1px solid var(--deserto-borda)}
+.princ::after{content:"";position:absolute;left:24px;top:0;width:36px;height:2px;border-radius:2px;background:var(--deserto-destaque);box-shadow:0 0 12px var(--deserto-destaque)}
+.p-num{display:block;font-family:"Space Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.1em;color:var(--deserto-txt-3);margin-bottom:10px}
+.princ h3{margin:0;font-size:18px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
+.princ p{margin:8px 0 0;font-size:14.5px;color:var(--deserto-txt-2)}
+.princ.pausado::after{background:rgba(255,255,255,.35);box-shadow:none}
+
+/* Feed: "ver mais" só no celular */
+.feed-mais{display:none;margin:4px 20px 16px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.24);background:transparent;color:var(--deserto-txt);font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+
+/* Como começamos: leve, sem painel em volta */
+#comecar{padding-block:30px 40px;scroll-margin-top:90px}
+.passos-topo{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin:0 6px 18px}
+.passos-topo h2{margin:0;font-weight:300;font-size:clamp(26px,3.2vw,36px);letter-spacing:-.02em}
+.passos-topo h2 strong{font-weight:800}
+.passos-topo p{margin:0;color:var(--deserto-txt-2)}
+.passos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.passo{position:relative;padding:22px;border-radius:26px}
+.passo h3{margin:0;font-size:17px;font-weight:800}
+.passo p{margin:8px 0 0;font-size:14px;color:var(--deserto-txt-2)}
+
+/* Contato */
+.fecho-sub{margin:12px 0 0;color:var(--deserto-txt-2)}
+.escolha{display:flex;flex-direction:column;gap:8px}
+.esc-tit{margin:0 0 6px;font-size:13px;font-weight:700;color:var(--deserto-txt-3)}
+.esc{display:flex;align-items:center;justify-content:space-between;min-height:50px;padding:0 18px;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:var(--deserto-txt);text-decoration:none;font-weight:700;transition:border-color .25s,background .25s}
+.esc:hover,.esc:focus-visible{border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.08)}
+.esc span:last-child{color:var(--deserto-destaque);transition:transform .25s}
+.esc:hover span:last-child{transform:translateX(4px)}
+.esc.todo{border-color:color-mix(in srgb,var(--deserto-destaque) 45%,transparent)}
+
+/* Rodapé */
+.rod-marca{display:flex;align-items:center;gap:14px}
+.rod-links{display:flex;flex-wrap:wrap;gap:4px 18px}
+.rod-links a{color:var(--deserto-txt-2);text-decoration:none;font-weight:600;min-height:32px;display:inline-flex;align-items:center}
+.rod-links a:hover{color:var(--deserto-txt)}
+.rod-copy{color:var(--deserto-txt-3)}
+
+@media (max-width:1380px){
+  .pin-video{position:relative;left:auto;bottom:auto;width:min(300px,100%);grid-column:1}
+}
+@media (max-width:1100px){
+  .passos{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .menu-bt{display:inline-flex}
+  .principios{grid-template-columns:1fr}
+  .fecho{grid-template-columns:1fr}
+  footer{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:760px){
+  .so-desk{display:none}
+  .rod-links a{min-height:44px}
+  #tema,.menu-bt{min-height:44px}
+  .mini{grid-template-columns:auto 1fr}
+  .mini .chip{grid-column:2;justify-self:start}
+  .btn{min-height:44px}
+  .notif .btn{min-height:40px}
+  .pin-video{width:100%;aspect-ratio:4/5}
+  .feed-mais{display:inline-flex;align-items:center}
+  .feed:not(.aberto) #feed-lines > :nth-child(n+5){display:none}
+  .passos{grid-template-columns:1fr}
+  .fecho .acoes .btn{width:100%;justify-content:center}
+}
+
+/* Rótulo preso ao prédio do vídeo: aparece quando ele termina de subir */
+.pin-rotulo{position:absolute;z-index:2;left:50%;top:7%;transform:translate(-50%,6px);display:flex;align-items:center;gap:9px;max-width:88%;padding:8px 12px 8px 10px;border-radius:16px;background:rgba(8,12,18,.62);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;transition:opacity .5s ease,transform .5s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
+.pin-rotulo::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:calc(var(--linha,5%) * 9);background:linear-gradient(rgba(255,140,192,.9),rgba(255,140,192,0))}
+.pin-video.mostra .pin-rotulo{opacity:1;transform:translate(-50%,0)}
+.pin-rotulo .dot{width:9px;height:9px;border-radius:50%;background:#FF4F9A;box-shadow:0 0 10px #FF4F9A;flex:none}
+.pr-txt{display:grid;line-height:1.2}
+.pr-txt b{font-size:13.5px;font-weight:800;color:#fff}
+.pr-txt span{font-size:11.5px;color:var(--deserto-txt-2)}
+.pin-rotulo .chip{font-size:9.5px;padding:2px 6px}
+.pin-video img{background:#0b1210}
+@media (max-width:760px){
+  .pin-video img{object-position:50% 30%}
+  .pin-rotulo{top:3%}
+}
+
+/* Entrada e movimento */
+.entra{opacity:0;transform:translateY(24px);animation:entra .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes entra{to{opacity:1;transform:none}}
+.revela{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.revela.visivel{opacity:1;transform:none}
+.mosaico .card{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.mosaico .card:hover{transform:translateY(-4px)}
+.par{transition:translate .3s ease-out}
+
+/* Celular */
+@media (max-width:900px){
+  .links{display:none}
+  .hero{grid-template-columns:1fr;min-height:auto;padding-block:12px 30px}
+  .agente{position:relative;left:auto;top:auto;transform:none;width:100%;max-width:420px;aspect-ratio:auto;height:360px;justify-self:center;order:-1;margin-top:1vh}
+  .status{position:relative;border-radius:20px;justify-self:start}
+  .mosaico,.fecho{grid-template-columns:1fr}
+  .feed{grid-column:auto}
+  .feed .line{grid-template-columns:1fr;gap:3px;font-size:12px}
+}
+@media (max-width:1200px){
+  .hero{grid-template-columns:minmax(0,470px);grid-template-rows:auto;gap:16px;min-height:auto;padding-block:40px}
+  .hero > .status{grid-row:auto;flex-wrap:wrap;white-space:normal}
+  .notif{position:relative;left:auto;top:auto;width:min(340px,100%)}
+}
+@media (max-width:900px){
+  .op-topo,.sol-topo{grid-template-columns:1fr}
+  .agente{justify-self:center}
+  .ciclo{display:flex;flex-direction:column;gap:10px}
+  .etapa{display:block}
+  .ciclo::before{display:none}
+  .ciclo::after{display:none}
+  .et-bt{width:100%}
+  .et-painel{grid-template-columns:1fr;margin-top:10px;padding:22px}
+  .et-lado{padding-left:0;border-left:0;padding-top:18px;border-top:1px solid var(--deserto-linha)}
+}
+@media (max-width:760px){
+  .brilho-cel{display:none}
+  .hero{padding-top:47svh;padding-bottom:24px}
+  /* No celular a notificação vira um push no alto da tela, sobre as folhas, acima da cabeça dela */
+  .notif{position:absolute;top:74px;left:14px;right:14px;width:auto;padding:10px 12px;border-radius:22px}
+  .notif .n-corpo{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px}
+  .notif .n-topo{display:contents}
+  .notif .n-icone{width:38px;height:38px;--mark:11px;grid-column:1;grid-row:1/3}
+  .notif .pil#n-prod,.notif .n-meta,.notif .n-tags,.notif .n-base > div{display:none}
+  .notif .n-tit{grid-column:2;grid-row:1/3;margin:0;font-size:14.5px;line-height:1.25}
+  .notif .n-base{grid-column:3;grid-row:1/3;margin:0;padding:0;border:0}
+  .notif .btn{padding:8px 12px;font-size:12.5px}
+}
+@media (max-width:420px){#tema span{display:none}#tema{min-width:0}nav{padding-left:16px}}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .entra,.revela{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+  .par{translate:none!important}
+}
+
+/* ===== Variáveis herdadas do site anterior, usadas pelo balão de atendimento ===== */
 :root{
   --ground:#070f26; --surface:#0c1733; --rule:#1c2a4d;
   --ink:#e8ebf5; --ink-2:#a1a8bf; --ink-3:#646b86;
-  --blue:#1f4fff; --blue-core:#dbe0ff; --green:#00ff9d; --green-core:#d6ffe9;
-  --mark:clamp(30px,7vw,54px);
-  --gutter:clamp(20px,5vw,72px);
+  --green:#00ff9d;
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0; background:var(--ground); color:var(--ink);
-  font-family:"IBM Plex Sans",system-ui,-apple-system,sans-serif; font-size:16px; line-height:1.5;
-  -webkit-font-smoothing:antialiased}
-a{color:inherit; text-decoration:none}
-:focus-visible{outline:2px solid var(--green); outline-offset:3px}
 
-.mono{font-family:"Space Mono",ui-monospace,SFMono-Regular,monospace}
-.lbl{font-family:"Space Mono",ui-monospace,monospace; font-size:11px; letter-spacing:.16em;
-  text-transform:uppercase; color:var(--ink-3)}
-
-.mk{font-family:"Space Mono",ui-monospace,monospace; font-weight:700; font-size:var(--mark);
-  line-height:1; text-transform:uppercase; white-space:nowrap; color:transparent; display:inline-block}
-.mk .name{letter-spacing:-.097em; -webkit-text-stroke:.022em var(--blue-core);
-  filter:drop-shadow(0 0 .028em rgba(31,79,255,.95)) drop-shadow(0 0 .139em rgba(31,79,255,.6)) drop-shadow(0 0 .36em rgba(31,79,255,.3))}
-.mk .num{letter-spacing:-.139em; padding-right:.139em; -webkit-text-stroke:.022em var(--green-core);
-  filter:drop-shadow(0 0 .028em rgba(0,255,157,.95)) drop-shadow(0 0 .139em rgba(0,255,157,.55)) drop-shadow(0 0 .36em rgba(0,235,145,.28))}
-.mk.flick{animation:flick 6s infinite}
-@keyframes flick{0%,42%,44.5%,47%,88%,90.5%,100%{opacity:1} 43%,46%{opacity:.72} 89%{opacity:.82}}
-
-nav{position:sticky; top:0; z-index:20; display:flex; align-items:center; justify-content:space-between;
-  gap:16px; padding:14px var(--gutter); background:rgba(7,15,38,.84);
-  backdrop-filter:blur(10px); border-bottom:1px solid var(--rule)}
-nav .brand{--mark:23px}
-.dot{width:7px; height:7px; border-radius:50%; background:var(--green);
-  box-shadow:0 0 8px rgba(0,255,157,.9); animation:pulse 2.6s ease-in-out infinite}
-@keyframes pulse{0%,100%{opacity:1} 50%{opacity:.35}}
-
-.cta{display:inline-flex; align-items:center; gap:10px; padding:11px 20px;
-  font-family:"Space Mono",ui-monospace,monospace; font-size:12.5px; letter-spacing:.06em;
-  color:var(--ground); background:var(--green); border-radius:2px; border:0;
-  transition:transform .15s ease, box-shadow .15s ease}
-.cta:hover{transform:translateY(-1px); box-shadow:0 0 24px rgba(0,255,157,.35)}
-.cta.ghost{background:transparent; color:var(--ink); border:1px solid var(--rule)}
-.cta.ghost:hover{border-color:var(--ink-3); box-shadow:none}
-.cta.big{padding:16px 28px; font-size:14px}
-
-section{position:relative; padding-inline:var(--gutter); border-bottom:1px solid var(--rule)}
-.pixrule{position:relative; height:52px; overflow:hidden}
-.pixrule canvas{position:absolute; inset:0; width:100%; height:100%; display:block}
-.hero{padding-block:clamp(72px,14vw,150px) clamp(60px,10vw,110px);
-  display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
-  align-items:center; gap:clamp(26px,3vw,40px); max-width:1180px; margin:0 auto}
-.hero-copy{display:grid; justify-items:start; gap:clamp(26px,4vw,40px)}
-.hero-art{position:relative; width:100%; aspect-ratio:1/.96}
-.hero-art canvas{display:block; width:100%; height:100%}
-@media (max-width:900px){
-  .hero{grid-template-columns:1fr; gap:clamp(28px,6vw,44px)}
-  .hero-art{aspect-ratio:1/.82; max-width:560px}
-}
-h1{margin:0; font-size:clamp(30px,5.4vw,56px); line-height:1.08; letter-spacing:-.03em;
-  font-weight:600; max-width:28ch; text-wrap:balance}
-h1 em{font-style:normal; color:var(--ink-3); display:block}
-.hero-mark{display:flex; flex-direction:column; align-items:stretch; width:max-content;
-  max-width:100%; gap:clamp(6px,1.2vw,14px);
-  margin-bottom:clamp(4px,1.6vw,16px)}
-.hero-mark .top .name{display:flex; justify-content:space-between; letter-spacing:0}
-.hero-mark .top i{font-style:normal}
-.hero p{margin:0; color:var(--ink-2); font-size:clamp(15.5px,1.8vw,18px);
-  max-width:56ch; text-wrap:balance}
-.hero .actions{display:flex; flex-wrap:wrap; gap:12px; align-items:center;
-  margin-top:clamp(4px,1.4vw,12px)}
-
-.lead-block{display:grid; gap:14px; max-width:1180px; margin:0 auto 34px}
-.lead-block h2{margin:0; font-size:clamp(23px,3.8vw,38px); line-height:1.12;
-  letter-spacing:-.025em; font-weight:600; max-width:24ch; text-wrap:balance}
-.lead-block p{margin:0; color:var(--ink-2); max-width:58ch;
-  font-size:clamp(15px,1.7vw,17px); text-wrap:balance}
-
-.op{display:grid; grid-template-columns:minmax(0,1fr) minmax(280px,360px); gap:18px;
-  align-items:start; max-width:1180px; margin:0 auto}
-@media (max-width:900px){.op{grid-template-columns:1fr}}
-.feed{background:var(--surface); border:1px solid var(--rule); border-radius:3px;
-  padding:0; overflow:hidden}
-.feed .head{display:flex; align-items:center; gap:10px; padding:11px 16px;
-  border-bottom:1px solid var(--rule)}
-.feed .line{display:grid; grid-template-columns:62px 1fr; gap:14px; padding:13px 16px;
-  font-family:"Space Mono",ui-monospace,monospace; font-size:13px; color:var(--ink-2);
-  border-bottom:1px solid var(--rule); opacity:0; animation:in .5s ease forwards}
-.feed .line:last-child{border-bottom:0}
-.feed .t{color:var(--ink-3); font-variant-numeric:tabular-nums}
-.feed .line b{color:var(--green); font-weight:400}
-.feed .line i{color:var(--blue-core); font-style:normal}
-.feed .line.hit{box-shadow:inset 2px 0 0 var(--green); background:rgba(0,255,157,.035)}
-@media (max-width:560px){.feed .line{grid-template-columns:1fr; gap:3px; font-size:12px}}
-.mailwrap{display:grid; gap:10px; position:sticky; top:82px}
-.mail{background:var(--surface); border:1px solid var(--rule); border-radius:3px; overflow:hidden}
-.mail .h{padding:13px 15px; border-bottom:1px solid var(--rule); display:grid; gap:5px}
-.mail .subj{margin-top:7px; font-size:15px; font-weight:600; letter-spacing:-.01em}
-.mail .body{padding:14px 15px; display:grid; gap:9px; font-size:13.5px; color:var(--ink-2)}
-.mail .body p{margin:0}
-.mail .hi{color:var(--ink); font-variant-numeric:tabular-nums}
-.mail .acts{display:flex; flex-wrap:wrap; gap:8px; padding:0 15px 15px}
-.mail .btn{font-family:"Space Mono",ui-monospace,monospace; font-size:11.5px; letter-spacing:.05em;
-  padding:8px 13px; border-radius:2px; border:1px solid var(--rule); color:var(--ink-3)}
-.mail .btn.ok{background:var(--green); color:var(--ground); border-color:transparent}
-.mail.in{animation:mailin .6s cubic-bezier(.2,.7,.3,1)}
-@keyframes mailin{from{opacity:0; transform:translateY(14px) scale(.98)} to{opacity:1; transform:none}}
-@keyframes in{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
-
-.band{max-width:1180px; margin:0 auto; padding-block:clamp(56px,9vw,104px)}
-.statement{max-width:52ch; margin:clamp(38px,5.5vw,62px) 0 0;
-  font-size:clamp(20px,2.9vw,31px); line-height:1.28; letter-spacing:-.02em;
-  font-weight:500; color:var(--ink-3); text-wrap:balance}
-.statement span{color:var(--ink)}
-
-
-.close{position:relative; z-index:1; max-width:1180px; margin:0 auto;
-  padding-block:clamp(76px,12vw,132px);
-  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.9fr);
-  align-items:center; gap:clamp(30px,4vw,52px)}
-.close-copy{display:grid; gap:clamp(24px,3.4vw,36px); justify-items:start}
-.close-art{width:100%; aspect-ratio:1/.92}
-.close-art canvas{display:block; width:100%; height:100%}
-@media (max-width:900px){
-  .close{grid-template-columns:1fr; gap:clamp(30px,6vw,44px)}
-  .close-art{aspect-ratio:1/.8; max-width:520px}
-}
-.close h2{margin:0; font-size:clamp(28px,4.8vw,48px); line-height:1.1; letter-spacing:-.028em;
-  font-weight:600; max-width:22ch; text-wrap:balance}
-.close .actions{display:flex; flex-wrap:wrap; gap:12px; align-items:center}
-
-.lead-form{display:grid; gap:12px; max-width:420px; margin-top:6px}
-.lead-form .row{display:grid; gap:6px}
-.lead-form label{font-family:"Space Mono",ui-monospace,monospace; font-size:11px;
-  letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3)}
-.lead-form input,.lead-form textarea{width:100%; background:var(--surface); border:1px solid var(--rule);
-  border-radius:2px; color:var(--ink); font-family:"IBM Plex Sans",sans-serif; font-size:14.5px;
-  padding:11px 13px}
-.lead-form input:focus,.lead-form textarea:focus{border-color:var(--green); outline:none}
-.lead-form textarea{resize:vertical; min-height:64px}
-.lead-form .msg{font-size:13px; color:var(--ink-2); min-height:1.2em}
-.lead-form .msg.ok{color:var(--green)}
-.lead-form .msg.err{color:#ff6d6d}
+/* ===== Formulário de contato (Cloud Function submitLead) ===== */
+.lead-form{display:grid;gap:12px;max-width:440px;margin-top:22px;padding-top:22px;border-top:1px solid var(--deserto-linha)}
+.lead-form .row{display:grid;gap:6px}
+.lead-form label{font-family:"Space Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--deserto-txt-3)}
+.lead-form input,.lead-form textarea{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:14px;color:var(--deserto-txt);font:inherit;font-size:14.5px;padding:11px 14px}
+.lead-form input::placeholder,.lead-form textarea::placeholder{color:var(--deserto-txt-3)}
+.lead-form input:focus,.lead-form textarea:focus{border-color:var(--deserto-destaque);outline:none}
+.lead-form textarea{resize:vertical;min-height:72px}
+.lead-form .msg{font-size:13px;color:var(--deserto-txt-2);min-height:1.2em;margin:0}
+.lead-form .msg.ok{color:var(--deserto-destaque)}
+.lead-form .msg.err{color:#ff8aa6}
 .lead-form button[type=submit]{justify-self:start}
-.lead-form button[disabled]{opacity:.6; cursor:default}
-
-footer{padding:26px var(--gutter) 40px; display:flex; flex-wrap:wrap; gap:14px 28px;
-  align-items:center; justify-content:space-between;
-  font-family:"Space Mono",ui-monospace,monospace; font-size:11px; letter-spacing:.08em;
-  color:var(--ink-3); text-transform:uppercase}
-footer a{color:var(--ink-2)}
-footer a:hover{color:var(--ink); text-decoration:underline}
-
-@media (prefers-reduced-motion:reduce){
-  *{animation:none !important; transition:none !important}
-  html{scroll-behavior:auto}
-}
+.lead-form button[disabled]{opacity:.6;cursor:default;transform:none}
 
 /* ===== Balão de chat / assistente SDR digital ===== */
 .wa-fab{position:fixed; right:20px; bottom:20px; z-index:60; width:60px; height:60px; border-radius:50%;
@@ -241,67 +539,262 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
 <script type="text/javascript" async src="https://d335luupugsy2.cloudfront.net/js/loader-scripts/b0f17603-1ff4-4a81-a38c-b41a90aba0b5-loader.js" ></script>
 </head>
 <body>
+<div class="cena dia" aria-hidden="true"></div>
+<div class="cena noite" aria-hidden="true"></div>
+<div class="brilho-cel" aria-hidden="true"></div>
+<div class="veu" aria-hidden="true"></div>
 
-<nav>
-  <a class="mk brand" href="#topo" aria-label="24/7"><span class="num">24/7</span></a>
-  <a class="cta" id="zap-topo" href="#" target="_blank" rel="noopener">WhatsApp</a>
-</nav>
-
-<section id="topo">
-  <div class="hero">
-    <div class="hero-copy">
-    <div class="hero-mark">
-      <div class="mk top" style="--mark:clamp(30px,7vw,72px)"><span class="name"><i>A</i><i>G</i><i>Ê</i><i>N</i><i>C</i><i>I</i><i>A</i></span></div>
-      <div class="mk flick" style="--mark:clamp(72px,18vw,200px)"><span class="num">24/7</span></div>
-    </div>
-    <h1>A agência de mídia AI-native que te ajuda a crescer.</h1>
-    <div class="actions">
-      <a class="cta big" id="zap-hero" href="#" target="_blank" rel="noopener">Falar no WhatsApp com um humano</a>
-      <a class="cta big ghost" href="#operacao">Como funciona</a>
-    </div>
-    </div>
-    <div class="hero-art" aria-hidden="true"><canvas id="nuvem"></canvas></div>
+<nav class="vidro" aria-label="Principal">
+  <a class="mk" href="#topo" aria-label="Agência 24/7"><span class="num">24/7</span></a>
+  <div class="links" id="menu-links">
+    <a href="#solucoes"><span>Soluções</span><span aria-hidden="true">Soluções</span></a>
+    <a href="#operacao"><span>Como funciona</span><span aria-hidden="true">Como funciona</span></a>
+    <a href="#contato"><span>Contato</span><span aria-hidden="true">Contato</span></a>
   </div>
+  <div class="acoes-nav">
+    <button class="btn sec" id="tema" type="button"></button>
+    <button class="btn sec menu-bt" id="menu-bt" type="button" aria-expanded="false" aria-controls="menu-cel">Menu</button>
+    <a class="btn cta" id="zap-topo" href="#" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</nav>
+<div class="menu-cel vidro" id="menu-cel" hidden>
+  <a href="#solucoes">Soluções</a>
+  <a href="#operacao">Como funciona</a>
+  <a href="#comecar">Como começamos</a>
+  <a href="#contato">Contato</a>
+</div>
+
+<main>
+<section id="topo" class="cont hero">
+  <div class="card vidro entra par" data-p="10" style="animation-delay:.1s">
+    <h1>A agência de mídia AI-native que te ajuda a <strong>crescer</strong>.</h1>
+    <p class="sub">Cuidamos do seu investimento em mídia 24 horas por dia, com agentes lendo os números e loops decidindo.</p>
+    <div class="acoes">
+      <a class="btn cta big" id="zap-hero" href="#" target="_blank" rel="noopener">Falar no WhatsApp<span class="so-desk">com um humano</span></a>
+      <a class="btn sec big" href="#solucoes">Conhecer as soluções</a>
+    </div>
+  </div>
+
+
+  <figure class="pin-video vidro" data-pronto aria-label="Vídeo: uma mão finca um alfinete no mapa e a sua empresa surge no ponto marcado, com o alcance se espalhando em volta.">
+    <img id="pin-anim" alt="" aria-hidden="true" src="assets/pin-anim.webp">
+    <div class="pin-rotulo" aria-hidden="true">
+      <span class="dot"></span>
+      <span class="pr-txt"><b id="pin-nome">Sua empresa</b><span>12 contatos esta semana · exemplo</span></span>
+    </div>
+    <figcaption>Seu negócio no mapa de <b>quem procura</b>.</figcaption>
+  </figure>
+
+  <article class="notif vidro entra par" data-p="16" style="animation-delay:.45s" aria-label="Exemplos de avisos do agente" aria-live="polite">
+    <div class="n-corpo">
+    <div class="n-topo">
+      <span class="n-icone"><span class="mk"><span class="num">24/7</span></span></span>
+      <span class="pil" id="n-prod">Tráfego Pago</span>
+    </div>
+    <p class="n-meta">Agente 24/7 <span id="n-meta">pediu sua aprovação</span></p>
+    <p class="n-tit" id="n-tit">Mais verba para a campanha Conquista</p>
+    <div class="n-tags" id="n-tags"><span class="pil">2x a meta</span><span class="pil">Conquista + Preço</span></div>
+    <div class="n-base">
+      <div><b id="n-val">+ R$ 5.000</b><span class="chip">exemplo</span></div>
+      <button class="btn demo" id="aprovar-hero" type="button" aria-pressed="false">Aprovar</button>
+    </div>
+    </div>
+  </article>
 </section>
 
-<section id="operacao">
-  <div class="band" style="padding-block:clamp(52px,8vw,88px)">
-    <div class="lead-block">
-      <h2>A estratégia é lida, calculada e decidida todos os dias.</h2>
+<section id="solucoes" class="cont" aria-labelledby="sol-titulo">
+  <div class="painel vidro revela">
+    <div class="sol-topo">
+      <h2 id="sol-titulo">Uma operação inteira, do anúncio ao <strong>fechamento</strong>.</h2>
+      <p>Quatro frentes que conversam entre si. O que acontece no atendimento e no CRM volta para os agentes de mídia, e o investimento melhora a cada semana.</p>
     </div>
-    <div class="op">
-      <div class="feed">
-        <div class="head"><span class="dot" aria-hidden="true"></span><span class="lbl">operação de hoje</span></div>
-        <div id="feed-lines"></div>
-      </div>
-      <aside class="mailwrap">
-        <div class="mail" id="mail">
-          <div class="h">
-            <div class="subj">Pedido de verba · Conquista + Preço</div>
+    <div class="ciclo">
+      <div class="etapa">
+        <button class="et-bt" type="button" id="et-ads" aria-expanded="true" aria-controls="pn-ads">
+          <span class="et-fase"><span class="no" aria-hidden="true"></span>Atrair</span>
+          <span class="et-nome">Tráfego Pago (Ads)</span>
+        </button>
+        <div class="et-painel" id="pn-ads" role="region" aria-labelledby="et-ads">
+          <div class="et-txt">
+            <h3>Anúncios que melhoram sozinhos, todos os dias</h3>
+            <p>Gestão de Meta Ads e Google Ads com agentes lendo os números diariamente, dentro de uma estratégia e de limites de verba combinados com você antes.</p>
+            <ul><li>Estratégia, verba e limites de risco definidos juntos no início</li><li>Otimização diária: o que não traz retorno é pausado, o que funciona ganha espaço</li><li>Relatório semanal em linguagem simples, com o que foi feito e por quê</li></ul>
+            <a class="btn cta" href="#" data-zap="Oi! Quero conversar sobre Tráfego Pago (Ads)." target="_blank" rel="noopener">Conversar sobre Ads</a>
           </div>
-          <div class="body">
-            <p>Posso aumentar a verba em <span class="hi">R$ 5.000</span> na campanha Conquista? Ela trouxe o dobro da meta esperada.</p>
-            <p>A projeção é trazer novas vendas ainda nesta quinzena.</p>
-          </div>
-          <div class="acts">
-            <span class="btn ok">Aprovar</span>
-            <span class="btn">Ver os números</span>
+          <div class="et-lado">
+            <p class="et-rot">O agente nesta etapa</p>
+            <p>Lê o custo por contato de cada anúncio, realoca a verba dentro do combinado e pede a sua aprovação quando a mudança sai da estratégia.</p>
+            <div class="mini vidro">
+              <span class="n-icone" aria-hidden="true"><span class="mk"><span class="num">24/7</span></span></span>
+              <span><b>Anúncio pausado</b><span>Custo por contato acima do limite combinado</span></span>
+              <span class="chip">exemplo</span>
+            </div>
           </div>
         </div>
-      </aside>
+      </div>
+      <div class="etapa">
+        <button class="et-bt" type="button" id="et-sites" aria-expanded="false" aria-controls="pn-sites">
+          <span class="et-fase"><span class="no" aria-hidden="true"></span>Converter</span>
+          <span class="et-nome">Sites e Landing Pages</span>
+        </button>
+        <div class="et-painel" id="pn-sites" role="region" aria-labelledby="et-sites" hidden>
+          <div class="et-txt">
+            <h3>Páginas feitas para transformar clique em contato</h3>
+            <p>Sites e landing pages rápidos no celular, pensados para cada campanha e já ligados ao WhatsApp, ao agente de atendimento e ao CRM.</p>
+            <ul><li>Página desenhada para a oferta e o público da campanha</li><li>Formulário e botão de WhatsApp integrados ao seu funil</li><li>Testes entre versões para descobrir o que converte mais</li></ul>
+            <a class="btn cta" href="#" data-zap="Oi! Quero conversar sobre Sites e Landing Pages." target="_blank" rel="noopener">Conversar sobre sites</a>
+          </div>
+          <div class="et-lado">
+            <p class="et-rot">O agente nesta etapa</p>
+            <p>Acompanha a taxa de conversão de cada versão da página e avisa quando uma delas vence o teste.</p>
+            <div class="mini vidro">
+              <span class="n-icone" aria-hidden="true"><span class="mk"><span class="num">24/7</span></span></span>
+              <span><b>Teste concluído</b><span>A versão B converteu mais</span></span>
+              <span class="chip">exemplo</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="etapa">
+        <button class="et-bt" type="button" id="et-atendimento" aria-expanded="false" aria-controls="pn-atendimento">
+          <span class="et-fase"><span class="no" aria-hidden="true"></span>Atender</span>
+          <span class="et-nome">Agentes de Atendimento</span>
+        </button>
+        <div class="et-painel" id="pn-atendimento" role="region" aria-labelledby="et-atendimento" hidden>
+          <div class="et-txt">
+            <h3>Ninguém fica sem resposta, nem de madrugada</h3>
+            <p>Agentes de IA que atendem no seu site e no seu WhatsApp, a qualquer hora, e passam a conversa para uma pessoa do seu time quando é a hora certa.</p>
+            <ul><li>Resposta em segundos no site e no WhatsApp, 24 horas por dia</li><li>Perguntas de qualificação combinadas com você</li><li>Conversa entregue ao seu time com um resumo do que o cliente quer</li></ul>
+            <a class="btn cta" href="#" data-zap="Oi! Quero conversar sobre Agentes de Atendimento no site e no WhatsApp." target="_blank" rel="noopener">Conversar sobre agentes</a>
+          </div>
+          <div class="et-lado">
+            <p class="et-rot">O agente nesta etapa</p>
+            <p>Responde, qualifica e registra cada conversa no CRM, para o comercial já chegar sabendo o contexto.</p>
+            <div class="mini vidro">
+              <span class="n-icone" aria-hidden="true"><span class="mk"><span class="num">24/7</span></span></span>
+              <span><b>Lead atendido às 02:14</b><span>Qualificado e enviado ao comercial</span></span>
+              <span class="chip">exemplo</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="etapa">
+        <button class="et-bt" type="button" id="et-crm" aria-expanded="false" aria-controls="pn-crm">
+          <span class="et-fase"><span class="no" aria-hidden="true"></span>Organizar</span>
+          <span class="et-nome">CRM · RD Station</span>
+        </button>
+        <div class="et-painel" id="pn-crm" role="region" aria-labelledby="et-crm" hidden>
+          <div class="et-txt">
+            <h3>Seu funil de vendas organizado no RD Station</h3>
+            <p>Implantação do RD Station CRM configurado para a sua venda: etapas do funil, origem de cada contato e o caminho de volta dos dados para a mídia.</p>
+            <ul><li>Funil montado com as etapas reais da sua venda</li><li>Contatos do site, do WhatsApp e dos anúncios entrando sozinhos</li><li>Dados de venda voltando para os anúncios, que aprendem com quem compra de verdade</li></ul>
+            <a class="btn cta" href="#" data-zap="Oi! Quero conversar sobre a implantação do RD Station CRM." target="_blank" rel="noopener">Conversar sobre CRM</a>
+          </div>
+          <div class="et-lado">
+            <p class="et-rot">O agente nesta etapa</p>
+            <p>Cruza o que foi vendido com a origem de cada contato e mostra quais campanhas trazem cliente, não só clique.</p>
+            <div class="mini vidro">
+              <span class="n-icone" aria-hidden="true"><span class="mk"><span class="num">24/7</span></span></span>
+              <span><b>Funil atualizado</b><span>3 contatos avançaram para Proposta</span></span>
+              <span class="chip">exemplo</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-    <p class="statement">O agente lê, calcula e otimiza sozinho dentro da estratégia. <span>Nada muda fora dela sem a sua aprovação</span> — os limites de verba e de risco são combinados antes e ficam registrados.</p>
+    <p class="volta"><span aria-hidden="true">↺</span> Os dados do CRM voltam para os anúncios e o ciclo recomeça, mais afiado a cada volta.</p>
+    <div class="sol-fim card">
+      <div><h3>Quer o ciclo completo?</h3><p>Montamos as quatro frentes juntas, já conectadas desde o primeiro dia.</p></div>
+      <a class="btn cta big" href="#" data-zap="Oi! Quero montar a operação completa: Ads, site, agentes de atendimento e CRM." target="_blank" rel="noopener">Montar minha operação</a>
+    </div>
   </div>
 </section>
 
-<div class="pixrule" aria-hidden="true"><canvas id="fita"></canvas></div>
+<section id="operacao" class="cont">
+  <div class="painel vidro revela">
+    <div class="op-topo">
+      <div>
+        <h2>A estratégia é lida, calculada e <strong>decidida todos os dias</strong>.</h2>
+        <p class="op-sub">Toda semana o agente lê o relatório, ajusta o que está dentro da estratégia combinada e só pede a sua aprovação para o que muda o combinado.</p>
+      </div>
+  <div class="agente">
+      <canvas id="nuvem" aria-hidden="true"></canvas>
+      <div class="relatorio vidro" id="relatorio" aria-hidden="true">
+        <div class="titulo"><span id="rel-titulo"></span><span class="chip">exemplo</span></div>
+        <div id="rel-linhas"></div>
+        <p class="ajuste" id="rel-ajuste"></p>
+      </div>
+      <p class="sr" id="rel-resumo"></p>
+    </div>
+    </div>
 
-<section>
-  <div class="close">
-    <div class="close-copy">
-      <h2>Quer ver o que os nossos agentes têm a dizer sobre a sua conta?</h2>
-      <div class="actions">
-        <a class="cta big" id="zap-fim" href="#" target="_blank" rel="noopener">Falar no WhatsApp com um humano</a>
+    <div class="mosaico">
+      <div class="card feed">
+        <div class="head"><span class="dot" aria-hidden="true"></span>operação de hoje<span class="chip">exemplo</span></div>
+        <div id="feed-lines"></div>
+        <button class="feed-mais" id="feed-mais" type="button" aria-expanded="false">Ver o dia inteiro</button>
+      </div>
+      <div class="card mail" id="mail">
+        <div class="h">
+          <div class="lbl">e-mail do agente</div>
+          <div class="subj">Pedido de verba · Conquista + Preço</div>
+        </div>
+        <div class="body">
+          <p>Posso aumentar a verba em <span class="hi">R$ 5.000</span> na campanha Conquista? Ela trouxe o dobro da meta esperada.</p>
+          <p>A projeção é trazer novas vendas ainda nesta quinzena.</p>
+        </div>
+        <div class="acts">
+          <span class="btn demo">Aprovar</span>
+          <span class="btn demo">Ver os números</span>
+        </div>
+      </div>
+
+
+    </div>
+    <div class="principios">
+      <div class="princ">
+        <span class="p-num">01</span>
+        <h3>O agente lê, calcula e otimiza</h3>
+        <p>Sozinho, todos os dias, dentro da estratégia combinada.</p>
+      </div>
+      <div class="princ aprova">
+        <span class="p-num">02</span>
+        <h3>Nada muda fora da estratégia sem a sua aprovação</h3>
+        <div class="aprovacao">
+          <button class="chave" id="chave-aprovacao" type="button" role="switch" aria-checked="true" aria-labelledby="rot-aprovacao" aria-describedby="status-aprovacao"></button>
+          <div class="rot"><b id="rot-aprovacao">Sua aprovação</b><span id="status-aprovacao" aria-live="polite">Ligada: o agente segue a estratégia</span></div>
+        </div>
+      </div>
+      <div class="princ">
+        <span class="p-num">03</span>
+        <h3>Limites combinados antes</h3>
+        <p>Os limites de verba e de risco são definidos com você e ficam registrados.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="comecar" class="cont" aria-labelledby="comecar-titulo">
+  <div class="passos-topo revela">
+    <h2 id="comecar-titulo">Como <strong>começamos</strong></h2>
+    <p>Do primeiro contato à operação rodando, sem surpresa no caminho.</p>
+  </div>
+  <ol class="passos">
+    <li class="passo vidro revela"><span class="p-num">01</span><h3>Conversa</h3><p>Você fala com uma pessoa do nosso time no WhatsApp e conta onde quer chegar.</p></li>
+    <li class="passo vidro revela"><span class="p-num">02</span><h3>Diagnóstico</h3><p>Olhamos anúncios, site, atendimento e funil para entender o que já funciona e o que está travando.</p></li>
+    <li class="passo vidro revela"><span class="p-num">03</span><h3>Estratégia e limites</h3><p>Combinamos juntos a estratégia, a verba e os limites de risco. Fica tudo registrado.</p></li>
+    <li class="passo vidro revela"><span class="p-num">04</span><h3>Operação 24/7</h3><p>Os agentes começam a trabalhar e você recebe o relatório toda semana. O que sai do combinado passa por você.</p></li>
+  </ol>
+</section>
+
+<section id="contato" class="cont">
+  <div class="fecho vidro revela">
+    <div class="card">
+      <h2>Quer ver o que os nossos agentes têm a dizer sobre a <strong>sua conta</strong>?</h2>
+      <p class="fecho-sub">Uma pessoa do nosso time responde. Sem robô na primeira conversa.</p>
+      <div class="acoes">
+        <a class="btn cta big" id="zap-fim" href="#" target="_blank" rel="noopener">Falar no WhatsApp<span class="so-desk">com um humano</span></a>
+        <a class="btn sec big" id="form-link" href="#lead-form">Deixar meu contato</a>
       </div>
       <form class="lead-form" id="lead-form" novalidate>
         <div class="row">
@@ -320,39 +813,64 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
           <label for="lead-mensagem">Mensagem (opcional)</label>
           <textarea id="lead-mensagem" name="mensagem"></textarea>
         </div>
-        <button type="submit" class="cta big">Deixar meu contato</button>
+        <button type="submit" class="btn cta big">Deixar meu contato</button>
         <p class="msg" id="lead-msg" role="status" aria-live="polite"></p>
       </form>
     </div>
-    <div class="close-art" aria-hidden="true"><canvas id="lupa"></canvas></div>
+    <div class="card escolha">
+      <p class="esc-tit">Por onde você quer começar?</p>
+      <a class="esc" href="#" data-zap="Oi! Quero começar pelo Tráfego Pago (Ads)." target="_blank" rel="noopener"><span>Tráfego Pago (Ads)</span><span aria-hidden="true">→</span></a>
+      <a class="esc" href="#" data-zap="Oi! Quero começar por um site ou landing page." target="_blank" rel="noopener"><span>Sites e Landing Pages</span><span aria-hidden="true">→</span></a>
+      <a class="esc" href="#" data-zap="Oi! Quero começar pelos Agentes de Atendimento no site e no WhatsApp." target="_blank" rel="noopener"><span>Agentes de Atendimento</span><span aria-hidden="true">→</span></a>
+      <a class="esc" href="#" data-zap="Oi! Quero começar pela implantação do RD Station CRM." target="_blank" rel="noopener"><span>CRM · RD Station</span><span aria-hidden="true">→</span></a>
+      <a class="esc todo" href="#" data-zap="Oi! Quero montar a operação completa: Ads, site, agentes de atendimento e CRM." target="_blank" rel="noopener"><span>O ciclo completo</span><span aria-hidden="true">→</span></a>
+    </div>
   </div>
 </section>
+</main>
 
-<footer>
-  <span>Agência 24/7</span>
-  <span>mídia paga · dados · agentes</span>
-  <span><a href="/privacidade">Privacidade</a> · <a href="/exclusao-de-dados">Exclusão de dados</a></span>
+<footer class="vidro">
+  <div class="rod-marca"><a class="mk" href="#topo" aria-label="Agência 24/7, voltar ao topo"><span class="num">24/7</span></a><span>Mídia paga, dados e agentes de IA</span></div>
+  <div class="rod-links" role="navigation" aria-label="Rodapé">
+    <a href="#solucoes">Soluções</a><a href="#operacao">Como funciona</a><a href="#contato">Contato</a>
+    <a href="#" id="zap-rodape" target="_blank" rel="noopener">WhatsApp</a>
+    <a href="#" id="insta-link" target="_blank" rel="noopener">Instagram</a>
+    <a href="#" id="privacidade-link">Política de privacidade</a>
+    <a href="/exclusao-de-dados">Exclusão de dados</a>
+  </div>
+  <span class="rod-copy">© 2026 Agência 24/7</span>
 </footer>
 
 <script>
+/* Configuração: igual ao landing_base.html. Troque o número e o formulário aqui. */
 (function () {
   var NUMERO = "5581992944339";
   var MENSAGEM = "Oi! Quero falar sobre a gestão da minha mídia.";
+  var FORMULARIO = "#lead-form";
+  var INSTAGRAM = "";
+  var PRIVACIDADE = "/privacidade";
   var link = "https://wa.me/" + NUMERO + "?text=" + encodeURIComponent(MENSAGEM);
-  ["zap-topo", "zap-hero", "zap-fim"].forEach(function (id) {
+  ["zap-topo", "zap-hero", "zap-fim", "zap-rodape"].forEach(function (id) {
     var el = document.getElementById(id);
     if (el) el.href = link;
   });
+  document.querySelectorAll("[data-zap]").forEach(function (el) {
+    el.href = "https://wa.me/" + NUMERO + "?text=" + encodeURIComponent(el.dataset.zap);
+  });
+  var insta = document.getElementById("insta-link"); if (insta) { if (INSTAGRAM) insta.href = INSTAGRAM; else insta.style.display = "none"; }
+  var priv = document.getElementById("privacidade-link"); if (priv) priv.href = PRIVACIDADE;
+  var form = document.getElementById("form-link");
+  if (form) form.href = FORMULARIO;
 
+  /* Feed "operação de hoje": mesma lógica do original */
   var eventos = [
-    ["04:12", "Google Ads", "custo por lead qualificado <i>312 → 268</i>", "verba realocada"],
+    ["04:12", "Google Ads", "custo por lead qualificado <i>312 \u2192 268</i>", "verba realocada"],
     ["07:03", "Meta", "criativo 4 saturado, frequência <i>4,8</i>", "pausado"],
     ["09:30", "CRM", "<i>3%</i> dos leads sem origem", "alerta aberto"],
     ["11:47", "Google Ads", "Conquista bate a meta pelo 3º dia", "e-mail de verba enviado", true],
     ["16:20", "Meta", "público frio abaixo do piso", "congelado"],
     ["23:58", "Fechamento", "leitura do dia concluída", "2 reports enviados"]
   ];
-
   var alvo = document.getElementById("feed-lines");
   var mail = document.getElementById("mail");
   var reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -366,22 +884,18 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
     el.innerHTML = '<span class="t">' + e[0] + '</span><span>' + e[1] + " · " + e[2] + " · <b>" + e[3] + "</b></span>";
     return el;
   }
-
   function abrirEmail() {
     if (!mail || reduz) return;
     mail.classList.remove("in");
     void mail.offsetWidth;
     mail.classList.add("in");
   }
-
   eventos.forEach(function (e, n) {
     var atraso = reduz ? 0 : n * 110;
     alvo.appendChild(linha(e, atraso));
     if (e[4]) setTimeout(abrirEmail, atraso + 250);
   });
-
   if (reduz) return;
-
   var i = eventos.length;
   setInterval(function () {
     var e = eventos[i % eventos.length];
@@ -391,8 +905,344 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
     if (alvo.children.length > eventos.length) alvo.removeChild(alvo.firstElementChild);
   }, 3600);
 })();
+
+/* Tema dia/noite: o botão alterna e a escolha fica salva. */
+(function () {
+  var btn = document.getElementById("tema");
+  function rotular() {
+    var noite = document.documentElement.dataset.tema === "noite";
+    btn.innerHTML = noite ? "☀ <span>Dia</span>" : "☾ <span>Noite</span>";
+    btn.setAttribute("aria-label", noite ? "Mudar para o tema dia" : "Mudar para o tema noite");
+  }
+  /* Baixa em segundo plano a cena do outro tema, para a troca ser imediata. */
+  window.addEventListener("load", function () {
+    var outra = document.documentElement.dataset.tema === "noite" ? "dia" : "noite";
+    var url = getComputedStyle(document.querySelector(".cena." + outra)).backgroundImage.slice(5, -2);
+    if (url) setTimeout(function () { var im = new Image(); im.src = url; }, 600);
+  });
+  btn.addEventListener("click", function () {
+    var novo = document.documentElement.dataset.tema === "noite" ? "dia" : "noite";
+    document.documentElement.dataset.tema = novo;
+    try { localStorage.setItem("tema-247", novo); } catch (e) {}
+    rotular();
+  });
+  rotular();
+})();
+
+/* Interruptor de aprovação */
+(function () {
+  var chave = document.getElementById("chave-aprovacao");
+  if (!chave) return;
+  var card = chave.closest(".princ"), status = document.getElementById("status-aprovacao");
+  chave.addEventListener("click", function () {
+    var ligada = chave.getAttribute("aria-checked") !== "true";
+    chave.setAttribute("aria-checked", String(ligada));
+    card.classList.toggle("pausado", !ligada);
+    status.textContent = ligada ? "Ligada: o agente segue a estratégia" : "Desligada: agente aguardando sua aprovação";
+  });
+})();
+
+/* Notificações vivas: cada aviso vem de um produto. Chega, a ação é tocada, sai, chega o próximo.
+   Para no hover/foco. Com "reduzir movimento", fica parado no primeiro. */
+(function () {
+  var AVISOS = [
+    { prod: "Tráfego Pago", meta: "pediu sua aprovação", tit: "Mais verba para a campanha Conquista", tags: ["2x a meta", "Conquista + Preço"], val: "+ R$ 5.000", acao: "Aprovar", feito: "Aprovado ✓" },
+    { prod: "Sites e Landing Pages", meta: "terminou um teste", tit: "A versão B da página converteu mais", tags: ["Teste A/B", "Landing page"], val: "+ 38% contatos", acao: "Publicar a B", feito: "Publicada ✓" },
+    { prod: "Agente de Atendimento", meta: "atendeu de madrugada", tit: "Lead respondido no WhatsApp às 02:14", tags: ["Qualificado", "Enviado ao comercial"], val: "8 s para responder", acao: "Ver conversa", feito: "Conversa aberta ✓" },
+    { prod: "CRM · RD Station", meta: "atualizou o funil", tit: "3 contatos avançaram para Proposta", tags: ["Origem: Meta Ads", "Funil de vendas"], val: "3 contatos", acao: "Abrir funil", feito: "Funil aberto ✓" }
+  ];
+  var card = document.querySelector(".notif"), b = document.getElementById("aprovar-hero");
+  if (!card || !b) return;
+  var el = function (id) { return document.getElementById(id); };
+  var brilho = document.querySelector(".brilho-cel");
+  var i = 0, pausa = false;
+  function feito(on) { b.setAttribute("aria-pressed", on); b.textContent = on ? AVISOS[i].feito : AVISOS[i].acao; }
+  function mostra(n) {
+    var a = AVISOS[n]; i = n;
+    el("n-prod").textContent = a.prod; el("n-meta").textContent = a.meta; el("n-tit").textContent = a.tit; el("n-val").textContent = a.val;
+    el("n-tags").innerHTML = a.tags.map(function (t) { return '<span class="pil">' + t + "</span>"; }).join("");
+    feito(false);
+    if (brilho) { brilho.classList.remove("pulso"); void brilho.offsetWidth; brilho.classList.add("pulso"); }
+  }
+  b.addEventListener("click", function () { feito(b.getAttribute("aria-pressed") !== "true"); });
+  card.addEventListener("animationend", function () { card.classList.remove("entra"); });
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  ["mouseenter", "focusin"].forEach(function (ev) { card.addEventListener(ev, function () { pausa = true; }); });
+  ["mouseleave", "focusout"].forEach(function (ev) { card.addEventListener(ev, function () { pausa = false; }); });
+  var t = 0;
+  setInterval(function () {
+    if (pausa || document.hidden || document.body.dataset.videoTocando) return;
+    t += 100;
+    if (t === 4600) feito(true);
+    if (t === 6400) card.classList.add("troca");
+    if (t >= 6900) { t = 0; mostra((i + 1) % AVISOS.length); card.classList.remove("troca"); }
+  }, 100);
+})();
+
+
+
+/* Animação do alfinete em loop (WebP animado embutido, ciclo de ~6,4 s que emenda o fim no começo).
+   O rótulo do negócio entra quando o prédio fica de pé e sai antes da mão voltar; o nome alterna a cada ciclo.
+   Com "reduzir movimento", fica a imagem final parada com o rótulo. */
+var PIN_CAPA = "assets/pin-capa.webp";
+(function () {
+  var fig = document.querySelector(".pin-video"), img = document.getElementById("pin-anim"), nome = document.getElementById("pin-nome");
+  if (!fig || !img || !nome) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { img.src = PIN_CAPA; fig.classList.add("mostra"); return; }
+  var NOMES = ["Sua empresa", "Sua clínica", "Sua loja", "Seu escritório", "Seu restaurante"], n = 0;
+  var CICLO = 5800, ENTRA = 1600, SAI = 5150, t0 = 0;
+  function quadro(agora) {
+    if (!t0) t0 = agora;
+    var t = (agora - t0) % CICLO, vis = t >= ENTRA && t < SAI;
+    if (vis !== fig.classList.contains("mostra")) {
+      fig.classList.toggle("mostra", vis);
+      if (!vis) nome.textContent = NOMES[++n % NOMES.length];
+    }
+    requestAnimationFrame(quadro);
+  }
+  function inicia() { requestAnimationFrame(quadro); }
+  if (img.complete) inicia(); else img.addEventListener("load", inicia, { once: true });
+})();
+
+/* Menu do celular */
+(function () {
+  var bt = document.getElementById("menu-bt"), m = document.getElementById("menu-cel");
+  if (!bt || !m) return;
+  function fecha() { m.hidden = true; bt.setAttribute("aria-expanded", "false"); bt.textContent = "Menu"; }
+  bt.addEventListener("click", function () {
+    var abre = m.hidden; m.hidden = !abre; bt.setAttribute("aria-expanded", String(abre)); bt.textContent = abre ? "Fechar" : "Menu";
+    if (abre) m.querySelector("a").focus();
+  });
+  m.addEventListener("click", function (e) { if (e.target.closest("a")) fecha(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !m.hidden) { fecha(); bt.focus(); } });
+})();
+
+/* Véu do fundo: some no hero e cresce conforme a rolagem */
+(function () {
+  var v = document.querySelector(".veu"); if (!v) return;
+  var pend = false;
+  function atualiza() { pend = false; v.style.opacity = Math.min(1, Math.max(0, (scrollY - innerHeight * 0.35) / (innerHeight * 0.5))).toFixed(3); }
+  addEventListener("scroll", function () { if (!pend) { pend = true; requestAnimationFrame(atualiza); } }, { passive: true });
+  atualiza();
+})();
+
+/* Feed no celular: 4 linhas e "Ver o dia inteiro" */
+(function () {
+  var b = document.getElementById("feed-mais"); if (!b) return;
+  b.addEventListener("click", function () {
+    var f = b.closest(".feed"), on = !f.classList.contains("aberto");
+    f.classList.toggle("aberto", on); b.setAttribute("aria-expanded", String(on)); b.textContent = on ? "Mostrar menos" : "Ver o dia inteiro";
+  });
+})();
+
+/* Seção de soluções: uma etapa aberta por vez */
+(function () {
+  var bts = document.querySelectorAll(".et-bt");
+  bts.forEach(function (bt) {
+    bt.addEventListener("click", function () {
+      bts.forEach(function (o) {
+        var on = o === bt;
+        o.setAttribute("aria-expanded", on);
+        document.getElementById(o.getAttribute("aria-controls")).hidden = !on;
+      });
+    });
+  });
+})();
+
+/* Brilho no vidro seguindo o mouse */
+(function () {
+  var vidros = document.querySelectorAll(".vidro"), pend = false, ex = 0, ey = 0;
+  window.addEventListener("pointermove", function (e) {
+    if (e.pointerType !== "mouse") return;
+    ex = e.clientX; ey = e.clientY;
+    if (pend) return; pend = true;
+    requestAnimationFrame(function () {
+      pend = false;
+      vidros.forEach(function (v) {
+        var r = v.getBoundingClientRect();
+        if (r.bottom < -300 || r.top > innerHeight + 300) return;
+        v.style.setProperty("--mx", (ex - r.left) + "px"); v.style.setProperty("--my", (ey - r.top) + "px");
+      });
+    });
+  }, { passive: true });
+})();
+/* Movimento: cards e cena acompanham o mouse; painéis revelam ao rolar. */
+(function () {
+  var reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var revelar = document.querySelectorAll(".revela");
+  if (reduz || !("IntersectionObserver" in window)) {
+    revelar.forEach(function (el) { el.classList.add("visivel"); });
+    return;
+  }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("visivel"); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  revelar.forEach(function (el) { io.observe(el); });
+
+  var pares = document.querySelectorAll(".par");
+  var cenas = document.querySelectorAll(".cena, .brilho-cel");
+  window.addEventListener("pointermove", function (e) {
+    if (e.pointerType !== "mouse") return;
+    var x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
+    pares.forEach(function (el) { var p = +el.dataset.p; el.style.translate = (-x * p) + "px " + (-y * p) + "px"; });
+    cenas.forEach(function (c) { c.style.transform = "translate(" + (x * 14) + "px," + (y * 10) + "px)"; });
+  }, { passive: true });
+})();
 </script>
 
+<script>
+/*
+ * O AGENTE
+ * Partículas que leem o relatório da semana, em loop:
+ * dados soltos -> o relatório inteiro de uma vez (os valores em partículas) -> o nome 24por7 sozinho
+ * -> dispersam e recomeçam. O mouse afasta as partículas, que voltam.
+ *
+ * Para trocar a campanha, edite só o RELATORIO abaixo. Os números aparecem com o selo "exemplo".
+ */
+var RELATORIO = {
+  titulo: "24por7 · Relatório semanal · 26/10 a 01/11",
+  metricas: [
+    { rotulo: "Contatos recebidos no WhatsApp", valor: "41" },
+    { rotulo: "Custo por contato", valor: "R$ 31" },
+    { rotulo: "Investimento no período", valor: "R$ 1.271" }
+  ],
+  ajuste: "Ajuste: anúncio sem retorno pausado; investimento realocado para o anúncio com maior geração de contato.",
+  nome: "24por7"
+};
+(function () {
+  var box = document.querySelector(".agente");
+  var cv = document.getElementById("nuvem");
+  var card = document.getElementById("relatorio");
+  if (!box || !cv || !card) return;
+  var ctx = cv.getContext("2d");
+  var reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var w = 0, h = 0, dpr = 1, pts = [], alvos = {}, ativo = true, faseAtual = "";
+  var mouse = { x: -9999, y: -9999 };
+
+  /* Ciclo: dados soltos -> o relatório inteiro de uma vez -> 24por7 sozinho -> dispersa (13,5 s) */
+  var FASES = [{ id: "dados", ms: 1800 }, { id: "relatorio", ms: 6500 }, { id: "nome", ms: 4000 }, { id: "dispersa", ms: 1200 }];
+  var CICLO = FASES.reduce(function (s, f) { return s + f.ms; }, 0);
+
+  /* Monta o card com os dados do RELATORIO */
+  document.getElementById("rel-titulo").textContent = RELATORIO.titulo;
+  document.getElementById("rel-ajuste").textContent = RELATORIO.ajuste;
+  var linhas = document.getElementById("rel-linhas");
+  RELATORIO.metricas.forEach(function (m) {
+    var l = document.createElement("div"); l.className = "linha";
+    l.innerHTML = '<span class="rot"></span><span class="val"></span>';
+    l.querySelector(".rot").textContent = m.rotulo;
+    if (reduz) l.querySelector(".val").textContent = m.valor;
+    linhas.appendChild(l);
+  });
+  document.getElementById("rel-resumo").textContent = RELATORIO.titulo + " (exemplo). " +
+    RELATORIO.metricas.map(function (m) { return m.rotulo + ": " + m.valor; }).join("; ") + ". " + RELATORIO.ajuste;
+
+  function aleatorio(n) {
+    var a = [];
+    for (var i = 0; i < n; i++) a.push({ x: w * (0.05 + Math.random() * 0.9), y: h * (0.08 + Math.random() * 0.84) });
+    return a;
+  }
+  /* Amostra os pixels de um texto desenhado num retângulo (em coordenadas do canvas) */
+  function amostrar(o, passo) {
+    var d = o.getImageData(0, 0, o.canvas.width, o.canvas.height).data, cand = [];
+    for (var y = 0; y < o.canvas.height; y += passo) for (var x = 0; x < o.canvas.width; x += passo) if (d[(y * o.canvas.width + x) * 4 + 3] > 128) cand.push({ x: x, y: y });
+    return cand;
+  }
+  function distribuir(cand, n, passo) {
+    var a = [];
+    for (var i = 0; i < n; i++) { var c = cand[Math.floor(Math.random() * cand.length)] || { x: w / 2, y: h / 2 }; a.push({ x: c.x + (Math.random() - 0.5) * passo * 0.6, y: c.y + (Math.random() - 0.5) * passo * 0.6 }); }
+    return a;
+  }
+  function tela() { var oc = document.createElement("canvas"); oc.width = Math.max(1, Math.round(w)); oc.height = Math.max(1, Math.round(h)); return oc.getContext("2d"); }
+
+  /* Os três valores, cada um exatamente no espaço .val da sua linha do card */
+  function valores(n) {
+    var o = tela(), rc = cv.getBoundingClientRect(), slots = card.querySelectorAll(".val");
+    o.fillStyle = "#000"; o.textAlign = "right"; o.textBaseline = "middle";
+    slots.forEach(function (sl, i) {
+      var r = sl.getBoundingClientRect(), tam = r.height * 0.82;
+      o.font = "800 " + tam + "px 'Nunito', system-ui, sans-serif";
+      o.fillText(RELATORIO.metricas[i].valor, r.right - rc.left, r.top - rc.top + r.height / 2);
+    });
+    var passo = 1;
+    return distribuir(amostrar(o, passo), n, passo);
+  }
+  function nome(n) {
+    var o = tela(), tam = h * 0.6;
+    o.font = "700 " + tam + "px 'Space Mono', ui-monospace, monospace";
+    var larg = o.measureText(RELATORIO.nome).width;
+    if (larg > w * 0.9) { tam *= (w * 0.9) / larg; o.font = "700 " + tam + "px 'Space Mono', ui-monospace, monospace"; }
+    o.fillStyle = "#000"; o.textAlign = "center"; o.textBaseline = "middle"; o.fillText(RELATORIO.nome, w / 2, h / 2);
+    var passo = Math.max(2, Math.round(tam / 30));
+    return distribuir(amostrar(o, passo), n, passo);
+  }
+  function montar() {
+    var n = Math.round(Math.min(w < 450 ? 1400 : 2400, w * h * 0.016));
+    /* o card precisa estar no layout (mesmo invisível) para medir os espaços dos valores */
+    alvos = { dados: aleatorio(n), relatorio: valores(n), nome: nome(n), dispersa: aleatorio(n) };
+    if (pts.length !== n) pts = alvos.dados.map(function (p) { return { x: p.x, y: p.y, vx: 0, vy: 0, fase: Math.random() * 6.28, atraso: Math.random() * 0.5, brilho: Math.random() > 0.93 }; });
+  }
+  function medir() {
+    var r = cv.getBoundingClientRect();
+    if (!r.width) return;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = r.width; h = r.height;
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    montar();
+  }
+  function faseEm(t) {
+    var m = t % CICLO, acc = 0;
+    for (var i = 0; i < FASES.length; i++) { if (m < acc + FASES[i].ms) return { f: FASES[i], p: (m - acc) / FASES[i].ms }; acc += FASES[i].ms; }
+    return { f: FASES[0], p: 0 };
+  }
+  function cor(p, f) {
+    var dia = false; /* vidro escuro nos dois temas */
+    if (f.id === "relatorio") return dia ? [15, 90, 78, 0.95] : [0, 255, 157, 0.92];
+    if (f.id === "nome") return p.brilho ? (dia ? [0, 175, 110, 1] : [214, 255, 233, 1]) : (dia ? [15, 90, 78, 0.92] : [0, 255, 157, 0.88]);
+    if (p.brilho) return dia ? [0, 175, 110, 0.9] : [226, 234, 255, 0.9];
+    return dia ? [15 + 30 * Math.sin(p.fase), 95, 85, 0.55] : [60, 110, 255, 0.6];
+  }
+  function desenhar(t) {
+    if (!w) return;
+    var fp = faseEm(t), f = fp.f, alvo = alvos[f.id];
+    if (f.id !== faseAtual) { faseAtual = f.id; card.classList.toggle("visivel", f.id === "relatorio"); }
+    ctx.clearRect(0, 0, w, h);
+    ctx.globalCompositeOperation = document.documentElement.dataset.tema === "noite" ? "lighter" : "source-over";
+    for (var i = 0; i < pts.length; i++) {
+      var p = pts[i], a = alvo[i];
+      var forca = fp.p > p.atraso * 0.3 ? (f.id === "dispersa" ? 0.02 : 0.085) : 0.012;
+      var flut = f.id === "dados" || f.id === "dispersa" ? 6 : (f.id === "relatorio" ? 0.25 : 0.7);
+      p.vx += (a.x + Math.sin(t * 0.0011 + p.fase) * flut - p.x) * forca;
+      p.vy += (a.y + Math.cos(t * 0.0013 + p.fase) * flut - p.y) * forca;
+      var dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy, raio = 70;
+      if (d2 < raio * raio) { var d = Math.sqrt(d2) || 1, emp = (1 - d / raio) * 4; p.vx += dx / d * emp; p.vy += dy / d * emp; }
+      p.vx *= 0.8; p.vy *= 0.8; p.x += p.vx; p.y += p.vy;
+      var c = cor(p, f), tam = f.id === "relatorio" ? 1.3 : (f.id === "nome" ? 1.9 : 1.6);
+      ctx.fillStyle = "rgba(" + (c[0] | 0) + "," + (c[1] | 0) + "," + (c[2] | 0) + "," + c[3] + ")";
+      ctx.fillRect(p.x, p.y, tam, tam);
+    }
+    ctx.globalCompositeOperation = "source-over";
+  }
+  box.addEventListener("pointermove", function (e) { var r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
+  box.addEventListener("pointerleave", function () { mouse.x = mouse.y = -9999; });
+  function iniciar() {
+    if (reduz) {
+      /* Movimento reduzido: o relatório parado, com os valores em texto, sem partículas */
+      cv.style.display = "none"; card.classList.add("visivel");
+      return;
+    }
+    medir();
+    (function laco(t) { if (ativo) desenhar(t); requestAnimationFrame(laco); })(0);
+  }
+  var fontes = document.fonts && document.fonts.load ? Promise.all([document.fonts.load("700 40px 'Space Mono'"), document.fonts.load("800 40px 'Nunito'")]) : Promise.resolve();
+  fontes.then(iniciar, iniciar);
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { ativo = es[0].isIntersecting; }).observe(box);
+  var tempo;
+  window.addEventListener("resize", function () { clearTimeout(tempo); tempo = setTimeout(function () { if (!reduz) medir(); }, 180); });
+})();
+
+</script>
 <!-- Formulário de contato: envia pro Cloud Function (Meta Conversions API + RD Station + e-mail) -->
 <script>
 (function () {
@@ -506,253 +1356,6 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
       .finally(function () {
         if (btn) { btn.disabled = false; btn.textContent = "Deixar meu contato"; }
       });
-  });
-})();
-</script>
-
-<script>
-(function () {
-  var box = document.querySelector(".hero-art");
-  var cv = document.getElementById("nuvem");
-  if (!box || !cv) return;
-  var ctx = cv.getContext("2d");
-  var reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var pts = [], w = 0, h = 0, dpr = 1, Rr = 0, rr = 0;
-  var TAU = Math.PI * 2, TILT = 1.12;
-
-  function montar() {
-    var base = Math.min(w, h);
-    Rr = base * 0.40;
-    rr = base * 0.135;
-    var n = Math.round(Math.min(9000, w * h * 0.034));
-    pts = [];
-    for (var i = 0; i < n; i++) {
-      var raio = rr * Math.sqrt(Math.random());
-      var casca = raio > rr * 0.76;
-      pts.push({
-        u: Math.random() * TAU,
-        v: Math.random() * TAU,
-        r: raio,
-        casca: casca,
-        w: Math.random() > 0.93
-      });
-    }
-  }
-
-  function medir() {
-    var r = box.getBoundingClientRect();
-    if (!r.width) return;
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    w = Math.round(r.width); h = Math.round(r.height);
-    cv.width = w * dpr; cv.height = h * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    montar();
-  }
-
-  function desenhar(ms) {
-    ctx.clearRect(0, 0, w, h);
-    var cx = w * 0.5, cy = h * 0.5;
-    var giro = reduz ? 0.6 : ms * 0.000075;
-    var pulso = reduz ? 1.1 : (ms * 0.00042) % TAU;
-    var tilt = TILT + (reduz ? 0 : Math.sin(ms * 0.00011) * 0.10);
-    var ct = Math.cos(tilt), st = Math.sin(tilt);
-
-    for (var i = 0; i < pts.length; i++) {
-      var p = pts[i];
-      var u = p.u + giro;
-      var cu = Math.cos(u), su = Math.sin(u);
-      var cvv = Math.cos(p.v), svv = Math.sin(p.v);
-
-      var anel = Rr + p.r * cvv;
-      var x = anel * cu;
-      var y = anel * su;
-      var z = p.r * svv;
-
-      var Y = y * ct - z * st;
-      var Z = y * st + z * ct;
-
-      var esc = 1 + Z / 900;
-      var px = cx + x * esc;
-      var py = cy + Y * esc;
-
-      var prof = 0.5 + Z / (Rr * 2.1);
-      if (prof < 0) prof = 0; else if (prof > 1) prof = 1;
-
-      var d = Math.abs(((u % TAU) + TAU) % TAU - pulso);
-      if (d > Math.PI) d = TAU - d;
-      var q = Math.exp(-(d * d) / 0.07);
-
-      var cr, cg, cb;
-      if (p.w) { cr = 226; cg = 234; cb = 255; }
-      else if (q > 0.35) { cr = 0 + (214 - 0) * (q - 0.35); cg = 255; cb = 157 + (233 - 157) * (q - 0.35); }
-      else { cr = 31 + 120 * prof; cg = 79 + 120 * prof; cb = 255; }
-
-      var al = ((p.casca ? 0.5 : 0.22) + prof * 0.4) * (1 + q * 1.5);
-      if (al > 1) al = 1;
-      var sz = (p.casca ? 1.7 : 1.2) * (0.78 + prof * 0.5) * (1 + q * 0.5);
-
-      ctx.fillStyle = "rgba(" + (cr | 0) + "," + (cg | 0) + "," + (cb | 0) + "," + al.toFixed(3) + ")";
-      ctx.fillRect(px, py, sz, sz);
-    }
-  }
-
-  function laco(ms) { desenhar(ms); requestAnimationFrame(laco); }
-
-  medir();
-  if (reduz) { desenhar(0); } else { requestAnimationFrame(laco); }
-
-  var tempo;
-  window.addEventListener("resize", function () {
-    clearTimeout(tempo);
-    tempo = setTimeout(function () { medir(); if (reduz) desenhar(0); }, 180);
-  });
-})();
-</script>
-
-
-<script>
-(function () {
-  var reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var TAU = Math.PI * 2;
-  var pecas = [];
-
-  function esfera(cv) {
-    var ctx = cv.getContext("2d");
-    var pts = [], w = 0, h = 0, dpr = 1, R = 0;
-
-    function montar() {
-      R = Math.min(w, h) * 0.38;
-      var n = Math.round(Math.min(7600, w * h * 0.03));
-      pts = [];
-      for (var i = 0; i < n; i++) {
-        var z = Math.random() * 2 - 1;
-        var a = Math.random() * TAU;
-        var s = Math.sqrt(1 - z * z);
-        var rr = R * (0.58 + 0.42 * Math.pow(Math.random(), 0.34));
-        pts.push({
-          x: rr * s * Math.cos(a), y: rr * z, z: rr * s * Math.sin(a),
-          casca: rr > R * 0.9,
-          w: Math.random() > 0.94
-        });
-      }
-    }
-
-    function medir() {
-      var r = cv.getBoundingClientRect();
-      if (!r.width) return;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = Math.round(r.width); h = Math.round(r.height);
-      cv.width = w * dpr; cv.height = h * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      montar();
-    }
-
-    function desenhar(ms) {
-      if (!w) return;
-      ctx.clearRect(0, 0, w, h);
-      var cx = w * 0.5, cy = h * 0.5;
-      var giro = reduz ? 0.5 : ms * 0.00009;
-      var cg = Math.cos(giro), sg = Math.sin(giro);
-      var varre = reduz ? -R * 0.2 : R * 1.02 * Math.sin(ms * 0.00032);
-      var faixa = R * 0.075;
-
-      for (var i = 0; i < pts.length; i++) {
-        var p = pts[i];
-        var X = p.x * cg + p.z * sg;
-        var Z = -p.x * sg + p.z * cg;
-        var esc = 1 + Z / 1000;
-        var px = cx + X * esc;
-        var py = cy + p.y * esc;
-
-        var prof = 0.5 + Z / (R * 2.2);
-        if (prof < 0) prof = 0; else if (prof > 1) prof = 1;
-
-        var d = (p.y - varre) / faixa;
-        var q = Math.exp(-d * d * 0.9);
-
-        var cr, cgc, cb;
-        if (p.w) { cr = 226; cgc = 234; cb = 255; }
-        else if (q > 0.3) { cr = 0; cgc = 255; cb = 157; }
-        else { cr = 31 + 110 * prof; cgc = 79 + 110 * prof; cb = 255; }
-
-        var al = ((p.casca ? 0.42 : 0.18) + prof * 0.34) * (1 + q * 2.1);
-        if (al > 1) al = 1;
-        var sz = (p.casca ? 1.5 : 1.1) * (0.8 + prof * 0.45) * (1 + q * 0.7);
-
-        ctx.fillStyle = "rgba(" + (cr | 0) + "," + (cgc | 0) + "," + cb + "," + al.toFixed(3) + ")";
-        ctx.fillRect(px, py, sz, sz);
-      }
-    }
-
-    return { medir: medir, desenhar: desenhar };
-  }
-
-  function fita(cv) {
-    var ctx = cv.getContext("2d");
-    var pts = [], w = 0, h = 0, dpr = 1;
-
-    function montar() {
-      var n = Math.round(Math.min(900, w * 1.1));
-      pts = [];
-      for (var i = 0; i < n; i++) {
-        var g = (Math.random() + Math.random() + Math.random()) / 3 - 0.5;
-        pts.push({
-          x: Math.random(), y: g * 2, v: 0.6 + Math.random() * 0.9,
-          f: Math.random() * TAU,
-          c: Math.random() > 0.97 ? "0,255,157" : (Math.random() > 0.9 ? "31,79,255" : "146,161,198")
-        });
-      }
-    }
-
-    function medir() {
-      var r = cv.getBoundingClientRect();
-      if (!r.width) return;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = Math.round(r.width); h = Math.round(r.height);
-      cv.width = w * dpr; cv.height = h * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      montar();
-    }
-
-    function desenhar(ms) {
-      if (!w) return;
-      ctx.clearRect(0, 0, w, h);
-      var cy = h * 0.5;
-      for (var i = 0; i < pts.length; i++) {
-        var p = pts[i];
-        var x = reduz ? p.x : (p.x + ms * 0.000012 * p.v) % 1;
-        var px = x * w;
-        var py = cy + p.y * h * 0.34 + (reduz ? 0 : Math.sin(ms * 0.0004 + p.f) * 1.6);
-        var queda = 1 - Math.min(1, Math.abs(p.y) * 1.15);
-        var al = 0.08 + queda * 0.42;
-        ctx.fillStyle = "rgba(" + p.c + "," + al.toFixed(3) + ")";
-        ctx.fillRect(px, py, 1.2, 1.2);
-      }
-    }
-
-    return { medir: medir, desenhar: desenhar };
-  }
-
-  var a = document.getElementById("lupa");
-  var f = document.getElementById("fita");
-  if (a) pecas.push(esfera(a));
-  if (f) pecas.push(fita(f));
-  if (!pecas.length) return;
-
-  function medirTodas() { for (var i = 0; i < pecas.length; i++) pecas[i].medir(); }
-  function desenharTodas(ms) { for (var i = 0; i < pecas.length; i++) pecas[i].desenhar(ms); }
-
-  medirTodas();
-  if (reduz) {
-    desenharTodas(0);
-  } else {
-    (function laco(ms) { desenharTodas(ms); requestAnimationFrame(laco); })(0);
-  }
-
-  var tempo;
-  window.addEventListener("resize", function () {
-    clearTimeout(tempo);
-    tempo = setTimeout(function () { medirTodas(); if (reduz) desenharTodas(0); }, 180);
   });
 })();
 </script>
