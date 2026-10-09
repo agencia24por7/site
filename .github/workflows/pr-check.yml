@@ -1,0 +1,62 @@
+name: PR check
+
+on:
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: write
+  checks: write
+
+env:
+  FIREBASE_PROJECT: agencia-24-7
+  NODE_VERSION: "20"
+
+jobs:
+  functions:
+    name: Valida functions
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: functions/package-lock.json
+
+      - name: Instala dependências
+        working-directory: functions
+        run: npm ci
+
+      - name: Verifica sintaxe
+        working-directory: functions
+        run: |
+          node --check index.js
+          node --check crmDealWebhook.js
+
+      - name: Auditoria de vulnerabilidades
+        working-directory: functions
+        run: npm audit --omit=dev --audit-level=high
+
+  preview:
+    name: Preview do hosting
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Publica canal de preview
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: ${{ env.FIREBASE_PROJECT }}
+          expires: 7d

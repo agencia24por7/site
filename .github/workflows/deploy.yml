@@ -1,0 +1,81 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  FIREBASE_PROJECT: agencia-24-7
+  NODE_VERSION: "20"
+
+jobs:
+  deploy:
+    name: Hosting + Functions
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://agencia-24-7.web.app
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Node ${{ env.NODE_VERSION }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: functions/package-lock.json
+
+      - name: Instala dependências das functions
+        working-directory: functions
+        run: npm ci --omit=dev
+
+      - name: Verifica sintaxe das functions
+        working-directory: functions
+        run: |
+          node --check index.js
+          node --check crmDealWebhook.js
+
+      - name: Gera functions/.env a partir do secret
+        env:
+          FUNCTIONS_ENV: ${{ secrets.FUNCTIONS_ENV }}
+        run: |
+          if [ -z "$FUNCTIONS_ENV" ]; then
+            echo "::error::Secret FUNCTIONS_ENV não configurado. Veja .github/workflows/README.md"
+            exit 1
+          fi
+          printf '%s\n' "$FUNCTIONS_ENV" > functions/.env
+
+      - name: Credencial do Firebase
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          if [ -z "$FIREBASE_SERVICE_ACCOUNT" ]; then
+            echo "::error::Secret FIREBASE_SERVICE_ACCOUNT não configurado. Veja .github/workflows/README.md"
+            exit 1
+          fi
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$RUNNER_TEMP/firebase-sa.json"
+          echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/firebase-sa.json" >> "$GITHUB_ENV"
+
+      - name: Deploy
+        run: |
+          npx --yes firebase-tools@13 deploy \
+            --only hosting,functions \
+            --project "$FIREBASE_PROJECT" \
+            --non-interactive \
+            --force \
+            --message "GitHub Actions ${{ github.sha }}"
+
+      - name: Limpa credenciais
+        if: always()
+        run: rm -f "$RUNNER_TEMP/firebase-sa.json" functions/.env
