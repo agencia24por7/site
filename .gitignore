@@ -1,0 +1,161 @@
+# ---------------------------------------------------------------------------
+# Segredos e credenciais — nunca versionar
+# ---------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*service-account*.json
+*serviceAccount*.json
+*-firebase-adminsdk-*.json
+google-credentials*.json
+credentials.json
+secrets.json
+.secret
+.secrets/
+
+# ---------------------------------------------------------------------------
+# Firebase
+# ---------------------------------------------------------------------------
+.firebase/
+firebase-debug.log
+firebase-debug.*.log
+firestore-debug.log
+ui-debug.log
+database-debug.log
+pubsub-debug.log
+functions-debug.log
+.firebaserc.local
+functions/lib/
+.runtimeconfig.json
+**/.runtimeconfig.json
+emulator-data/
+.emulator/
+
+# ---------------------------------------------------------------------------
+# Node.js
+# ---------------------------------------------------------------------------
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+.pnpm-store/
+.npm/
+.yarn/cache
+.yarn/unplugged
+.yarn/build-state.yml
+.yarn/install-state.gz
+.pnp.*
+.eslintcache
+.stylelintcache
+*.tsbuildinfo
+.cache/
+.parcel-cache/
+.turbo/
+coverage/
+.nyc_output/
+
+# ---------------------------------------------------------------------------
+# Builds e artefatos
+# ---------------------------------------------------------------------------
+dist/
+build/
+out/
+.output/
+.next/
+.nuxt/
+.vercel/
+.netlify/
+*.tgz
+*.zip
+*.tar.gz
+*.rar
+*.7z
+
+# ---------------------------------------------------------------------------
+# Backups, temporários e logs
+# ---------------------------------------------------------------------------
+*.bak
+*.bak-*
+*.backup
+*.old
+*.orig
+*.rej
+*.tmp
+*.temp
+*~
+*.swp
+*.swo
+*.log
+logs/
+tmp/
+temp/
+.fuse_hidden*
+.nfs*
+
+# ---------------------------------------------------------------------------
+# Sistema operacional
+# ---------------------------------------------------------------------------
+.DS_Store
+.DS_Store?
+._*
+.AppleDouble
+.LSOverride
+.Spotlight-V100
+.Trashes
+.TemporaryItems
+.fseventsd
+.VolumeIcon.icns
+Icon?
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# ---------------------------------------------------------------------------
+# Editores e IDEs
+# ---------------------------------------------------------------------------
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+.idea/
+*.iml
+*.sublime-workspace
+*.sublime-project
+.history/
+.vs/
+.fleet/
+*.code-workspace
+
+# ---------------------------------------------------------------------------
+# Ferramentas de IA e agentes
+# ---------------------------------------------------------------------------
+.claude/settings.local.json
+.claude/*.local.*
+.cursor/
+.aider*
+.copilot/
+.codex/
+CLAUDE.local.md
+
+# ---------------------------------------------------------------------------
+# Python (scripts auxiliares)
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/

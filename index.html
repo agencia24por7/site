@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agência 24/7</title>
+<meta name="description" content="Cuidamos do seu investimento em mídia 24 horas por dia, com agentes lendo os números e loops decidindo.">
+<meta name="facebook-domain-verification" content="s5akf6kmh5gx1y40lopj4thg85yaw9" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap">
+<style>
+:root{
+  --ground:#070f26; --surface:#0c1733; --rule:#1c2a4d;
+  --ink:#e8ebf5; --ink-2:#a1a8bf; --ink-3:#646b86;
+  --blue:#1f4fff; --blue-core:#dbe0ff; --green:#00ff9d; --green-core:#d6ffe9;
+  --mark:clamp(30px,7vw,54px);
+  --gutter:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0; background:var(--ground); color:var(--ink);
+  font-family:"IBM Plex Sans",system-ui,-apple-system,sans-serif; font-size:16px; line-height:1.5;
+  -webkit-font-smoothing:antialiased}
+a{color:inherit; text-decoration:none}
+:focus-visible{outline:2px solid var(--green); outline-offset:3px}
+
+.mono{font-family:"Space Mono",ui-monospace,SFMono-Regular,monospace}
+.lbl{font-family:"Space Mono",ui-monospace,monospace; font-size:11px; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--ink-3)}
+
+.mk{font-family:"Space Mono",ui-monospace,monospace; font-weight:700; font-size:var(--mark);
+  line-height:1; text-transform:uppercase; white-space:nowrap; color:transparent; display:inline-block}
+.mk .name{letter-spacing:-.097em; -webkit-text-stroke:.022em var(--blue-core);
+  filter:drop-shadow(0 0 .028em rgba(31,79,255,.95)) drop-shadow(0 0 .139em rgba(31,79,255,.6)) drop-shadow(0 0 .36em rgba(31,79,255,.3))}
+.mk .num{letter-spacing:-.139em; padding-right:.139em; -webkit-text-stroke:.022em var(--green-core);
+  filter:drop-shadow(0 0 .028em rgba(0,255,157,.95)) drop-shadow(0 0 .139em rgba(0,255,157,.55)) drop-shadow(0 0 .36em rgba(0,235,145,.28))}
+.mk.flick{animation:flick 6s infinite}
+@keyframes flick{0%,42%,44.5%,47%,88%,90.5%,100%{opacity:1} 43%,46%{opacity:.72} 89%{opacity:.82}}
+
+nav{position:sticky; top:0; z-index:20; display:flex; align-items:center; justify-content:space-between;
+  gap:16px; padding:14px var(--gutter); background:rgba(7,15,38,.84);
+  backdrop-filter:blur(10px); border-bottom:1px solid var(--rule)}
+nav .brand{--mark:23px}
+.dot{width:7px; height:7px; border-radius:50%; background:var(--green);
+  box-shadow:0 0 8px rgba(0,255,157,.9); animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1} 50%{opacity:.35}}
+
+.cta{display:inline-flex; align-items:center; gap:10px; padding:11px 20px;
+  font-family:"Space Mono",ui-monospace,monospace; font-size:12.5px; letter-spacing:.06em;
+  color:var(--ground); background:var(--green); border-radius:2px; border:0;
+  transition:transform .15s ease, box-shadow .15s ease}
+.cta:hover{transform:translateY(-1px); box-shadow:0 0 24px rgba(0,255,157,.35)}
+.cta.ghost{background:transparent; color:var(--ink); border:1px solid var(--rule)}
+.cta.ghost:hover{border-color:var(--ink-3); box-shadow:none}
+.cta.big{padding:16px 28px; font-size:14px}
+
+section{position:relative; padding-inline:var(--gutter); border-bottom:1px solid var(--rule)}
+.pixrule{position:relative; height:52px; overflow:hidden}
+.pixrule canvas{position:absolute; inset:0; width:100%; height:100%; display:block}
+.hero{padding-block:clamp(72px,14vw,150px) clamp(60px,10vw,110px);
+  display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+  align-items:center; gap:clamp(26px,3vw,40px); max-width:1180px; margin:0 auto}
+.hero-copy{display:grid; justify-items:start; gap:clamp(26px,4vw,40px)}
+.hero-art{position:relative; width:100%; aspect-ratio:1/.96}
+.hero-art canvas{display:block; width:100%; height:100%}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr; gap:clamp(28px,6vw,44px)}
+  .hero-art{aspect-ratio:1/.82; max-width:560px}
+}
+h1{margin:0; font-size:clamp(30px,5.4vw,56px); line-height:1.08; letter-spacing:-.03em;
+  font-weight:600; max-width:28ch; text-wrap:balance}
+h1 em{font-style:normal; color:var(--ink-3); display:block}
+.hero-mark{display:flex; flex-direction:column; align-items:stretch; width:max-content;
+  max-width:100%; gap:clamp(6px,1.2vw,14px);
+  margin-bottom:clamp(4px,1.6vw,16px)}
+.hero-mark .top .name{display:flex; justify-content:space-between; letter-spacing:0}
+.hero-mark .top i{font-style:normal}
+.hero p{margin:0; color:var(--ink-2); font-size:clamp(15.5px,1.8vw,18px);
+  max-width:56ch; text-wrap:balance}
+.hero .actions{display:flex; flex-wrap:wrap; gap:12px; align-items:center;
+  margin-top:clamp(4px,1.4vw,12px)}
+
+.lead-block{display:grid; gap:14px; max-width:1180px; margin:0 auto 34px}
+.lead-block h2{margin:0; font-size:clamp(23px,3.8vw,38px); line-height:1.12;
+  letter-spacing:-.025em; font-weight:600; max-width:24ch; text-wrap:balance}
+.lead-block p{margin:0; color:var(--ink-2); max-width:58ch;
+  font-size:clamp(15px,1.7vw,17px); text-wrap:balance}
+
+.op{display:grid; grid-template-columns:minmax(0,1fr) minmax(280px,360px); gap:18px;
+  align-items:start; max-width:1180px; margin:0 auto}
+@media (max-width:900px){.op{grid-template-columns:1fr}}
+.feed{background:var(--surface); border:1px solid var(--rule); border-radius:3px;
+  padding:0; overflow:hidden}
+.feed .head{display:flex; align-items:center; gap:10px; padding:11px 16px;
+  border-bottom:1px solid var(--rule)}
+.feed .line{display:grid; grid-template-columns:62px 1fr; gap:14px; padding:13px 16px;
+  font-family:"Space Mono",ui-monospace,monospace; font-size:13px; color:var(--ink-2);
+  border-bottom:1px solid var(--rule); opacity:0; animation:in .5s ease forwards}
+.feed .line:last-child{border-bottom:0}
+.feed .t{color:var(--ink-3); font-variant-numeric:tabular-nums}
+.feed .line b{color:var(--green); font-weight:400}
+.feed .line i{color:var(--blue-core); font-style:normal}
+.feed .line.hit{box-shadow:inset 2px 0 0 var(--green); background:rgba(0,255,157,.035)}
+@media (max-width:560px){.feed .line{grid-template-columns:1fr; gap:3px; font-size:12px}}
+.mailwrap{display:grid; gap:10px; position:sticky; top:82px}
+.mail{background:var(--surface); border:1px solid var(--rule); border-radius:3px; overflow:hidden}
+.mail .h{padding:13px 15px; border-bottom:1px solid var(--rule); display:grid; gap:5px}
+.mail .subj{margin-top:7px; font-size:15px; font-weight:600; letter-spacing:-.01em}
+.mail .body{padding:14px 15px; display:grid; gap:9px; font-size:13.5px; color:var(--ink-2)}
+.mail .body p{margin:0}
+.mail .hi{color:var(--ink); font-variant-numeric:tabular-nums}
+.mail .acts{display:flex; flex-wrap:wrap; gap:8px; padding:0 15px 15px}
+.mail .btn{font-family:"Space Mono",ui-monospace,monospace; font-size:11.5px; letter-spacing:.05em;
+  padding:8px 13px; border-radius:2px; border:1px solid var(--rule); color:var(--ink-3)}
+.mail .btn.ok{background:var(--green); color:var(--ground); border-color:transparent}
+.mail.in{animation:mailin .6s cubic-bezier(.2,.7,.3,1)}
+@keyframes mailin{from{opacity:0; transform:translateY(14px) scale(.98)} to{opacity:1; transform:none}}
+@keyframes in{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
+
+.band{max-width:1180px; margin:0 auto; padding-block:clamp(56px,9vw,104px)}
+.statement{max-width:52ch; margin:clamp(38px,5.5vw,62px) 0 0;
+  font-size:clamp(20px,2.9vw,31px); line-height:1.28; letter-spacing:-.02em;
+  font-weight:500; color:var(--ink-3); text-wrap:balance}
+.statement span{color:var(--ink)}
+
+
+.close{position:relative; z-index:1; max-width:1180px; margin:0 auto;
+  padding-block:clamp(76px,12vw,132px);
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.9fr);
+  align-items:center; gap:clamp(30px,4vw,52px)}
+.close-copy{display:grid; gap:clamp(24px,3.4vw,36px); justify-items:start}
+.close-art{width:100%; aspect-ratio:1/.92}
+.close-art canvas{display:block; width:100%; height:100%}
+@media (max-width:900px){
+  .close{grid-template-columns:1fr; gap:clamp(30px,6vw,44px)}
+  .close-art{aspect-ratio:1/.8; max-width:520px}
+}
+.close h2{margin:0; font-size:clamp(28px,4.8vw,48px); line-height:1.1; letter-spacing:-.028em;
+  font-weight:600; max-width:22ch; text-wrap:balance}
+.close .actions{display:flex; flex-wrap:wrap; gap:12px; align-items:center}
+
+.lead-form{display:grid; gap:12px; max-width:420px; margin-top:6px}
+.lead-form .row{display:grid; gap:6px}
+.lead-form label{font-family:"Space Mono",ui-monospace,monospace; font-size:11px;
+  letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3)}
+.lead-form input,.lead-form textarea{width:100%; background:var(--surface); border:1px solid var(--rule);
+  border-radius:2px; color:var(--ink); font-family:"IBM Plex Sans",sans-serif; font-size:14.5px;
+  padding:11px 13px}
+.lead-form input:focus,.lead-form textarea:focus{border-color:var(--green); outline:none}
+.lead-form textarea{resize:vertical; min-height:64px}
+.lead-form .msg{font-size:13px; color:var(--ink-2); min-height:1.2em}
+.lead-form .msg.ok{color:var(--green)}
+.lead-form .msg.err{color:#ff6d6d}
+.lead-form button[type=submit]{justify-self:start}
+.lead-form button[disabled]{opacity:.6; cursor:default}
+
+footer{padding:26px var(--gutter) 40px; display:flex; flex-wrap:wrap; gap:14px 28px;
+  align-items:center; justify-content:space-between;
+  font-family:"Space Mono",ui-monospace,monospace; font-size:11px; letter-spacing:.08em;
+  color:var(--ink-3); text-transform:uppercase}
+footer a{color:var(--ink-2)}
+footer a:hover{color:var(--ink); text-decoration:underline}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important; transition:none !important}
+  html{scroll-behavior:auto}
+}
+
+/* ===== Balão de chat / assistente SDR digital ===== */
+.wa-fab{position:fixed; right:20px; bottom:20px; z-index:60; width:60px; height:60px; border-radius:50%;
+  background:var(--green); display:flex; align-items:center; justify-content:center; cursor:pointer;
+  box-shadow:0 6px 24px rgba(0,255,157,.35); border:0; transition:transform .15s ease}
+.wa-fab:hover{transform:scale(1.06)}
+.wa-fab svg{width:28px; height:28px}
+.wa-fab .wa-dot{position:absolute; top:4px; right:4px; width:12px; height:12px; border-radius:50%;
+  background:#ff5b5b; border:2px solid var(--ground); display:none}
+.wa-fab .wa-dot.show{display:block}
+.wa-panel{position:fixed; right:20px; bottom:92px; z-index:60; width:min(360px,calc(100vw - 40px));
+  height:min(520px,calc(100vh - 140px)); background:var(--surface); border:1px solid var(--rule);
+  border-radius:8px; display:none; flex-direction:column; overflow:hidden;
+  box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.wa-panel.open{display:flex}
+.wa-panel .wa-head{background:#0a3d2e; padding:14px 16px; display:flex; align-items:center; gap:10px;
+  border-bottom:1px solid var(--rule)}
+.wa-panel .wa-head b{font-size:14px}
+.wa-panel .wa-head span{display:block; font-size:11.5px; color:var(--ink-2)}
+.wa-panel .wa-close{margin-left:auto; cursor:pointer; color:var(--ink-2); font-size:20px; line-height:1;
+  background:none; border:0; padding:4px}
+.wa-body{flex:1; overflow-y:auto; padding:14px; display:flex; flex-direction:column; gap:8px}
+.wa-msg{max-width:82%; padding:9px 12px; border-radius:10px; font-size:13.5px; line-height:1.42; white-space:pre-wrap}
+.wa-msg.bot{align-self:flex-start; background:var(--rule); color:var(--ink); border-bottom-left-radius:2px}
+.wa-msg.user{align-self:flex-end; background:var(--green); color:var(--ground); border-bottom-right-radius:2px}
+.wa-msg.typing{align-self:flex-start; background:var(--rule); color:var(--ink-3); font-style:italic}
+.wa-options{display:flex; flex-wrap:wrap; gap:6px; align-self:flex-start; max-width:92%; margin-top:-2px}
+.wa-option-btn{font-family:"IBM Plex Sans",sans-serif; font-size:12.5px; line-height:1.3; padding:7px 12px;
+  border-radius:14px; border:1px solid var(--green); background:transparent; color:var(--green); cursor:pointer;
+  transition:background .15s ease, color .15s ease}
+.wa-option-btn:hover{background:var(--green); color:var(--ground)}
+.wa-option-btn:disabled{opacity:.45; cursor:default}
+.wa-pre{padding:14px; display:grid; gap:10px; border-top:1px solid var(--rule)}
+.wa-pre input{width:100%; background:var(--ground); border:1px solid var(--rule); border-radius:4px;
+  color:var(--ink); font-family:"IBM Plex Sans",sans-serif; font-size:13.5px; padding:10px 12px}
+.wa-pre button{font-family:"Space Mono",ui-monospace,monospace; font-size:12px; letter-spacing:.05em;
+  padding:10px; border-radius:4px; border:0; background:var(--green); color:var(--ground); cursor:pointer}
+.wa-form{display:flex; gap:8px; padding:12px; border-top:1px solid var(--rule)}
+.wa-form input{flex:1; background:var(--ground); border:1px solid var(--rule); border-radius:20px;
+  color:var(--ink); font-family:"IBM Plex Sans",sans-serif; font-size:13.5px; padding:9px 14px}
+.wa-form button{width:38px; height:38px; border-radius:50%; border:0; background:var(--green);
+  color:var(--ground); cursor:pointer; display:flex; align-items:center; justify-content:center; flex-shrink:0}
+.wa-form button:disabled{opacity:.5}
+@media (max-width:480px){.wa-panel{right:10px; bottom:82px} .wa-fab{right:14px; bottom:14px}}
+</style>
+<!-- Google tag (gtag.js) - GA4 property da Agência 24/7 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HCG53EWM1E"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HCG53EWM1E');
+  gtag('config', 'AW-18456597202');
+</script>
+
+<!-- Meta Pixel Code - Agência 24/7 -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1842425873858751');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+
+<!-- RD Station - script de rastreamento/loader -->
+<script type="text/javascript" async src="https://d335luupugsy2.cloudfront.net/js/loader-scripts/b0f17603-1ff4-4a81-a38c-b41a90aba0b5-loader.js" ></script>
+</head>
+<body>
+
+<nav>
+  <a class="mk brand" href="#topo" aria-label="24/7"><span class="num">24/7</span></a>
+  <a class="cta" id="zap-topo" href="#" target="_blank" rel="noopener">WhatsApp</a>
+</nav>
+
+<section id="topo">
+  <div class="hero">
+    <div class="hero-copy">
+    <div class="hero-mark">
+      <div class="mk top" style="--mark:clamp(30px,7vw,72px)"><span class="name"><i>A</i><i>G</i><i>Ê</i><i>N</i><i>C</i><i>I</i><i>A</i></span></div>
+      <div class="mk flick" style="--mark:clamp(72px,18vw,200px)"><span class="num">24/7</span></div>
+    </div>
+    <h1>A agência de mídia AI-native que te ajuda a crescer.</h1>
+    <div class="actions">
+      <a class="cta big" id="zap-hero" href="#" target="_blank" rel="noopener">Falar no WhatsApp com um humano</a>
+      <a class="cta big ghost" href="#operacao">Como funciona</a>
+    </div>
+    </div>
+    <div class="hero-art" aria-hidden="true"><canvas id="nuvem"></canvas></div>
+  </div>
+</section>
+
+<section id="operacao">
+  <div class="band" style="padding-block:clamp(52px,8vw,88px)">
+    <div class="lead-block">
+      <h2>A estratégia é lida, calculada e decidida todos os dias.</h2>
+    </div>
+    <div class="op">
+      <div class="feed">
+        <div class="head"><span class="dot" aria-hidden="true"></span><span class="lbl">operação de hoje</span></div>
+        <div id="feed-lines"></div>
+      </div>
+      <aside class="mailwrap">
+        <div class="mail" id="mail">
+          <div class="h">
+            <div class="subj">Pedido de verba · Conquista + Preço</div>
+          </div>
+          <div class="body">
+            <p>Posso aumentar a verba em <span class="hi">R$ 5.000</span> na campanha Conquista? Ela trouxe o dobro da meta esperada.</p>
+            <p>A projeção é trazer novas vendas ainda nesta quinzena.</p>
+          </div>
+          <div class="acts">
+            <span class="btn ok">Aprovar</span>
+            <span class="btn">Ver os números</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <p class="statement">O agente lê, calcula e otimiza sozinho dentro da estratégia. <span>Nada muda fora dela sem a sua aprovação</span> — os limites de verba e de risco são combinados antes e ficam registrados.</p>
+  </div>
+</section>
+
+<div class="pixrule" aria-hidden="true"><canvas id="fita"></canvas></div>
+
+<section>
+  <div class="close">
+    <div class="close-copy">
+      <h2>Quer ver o que os nossos agentes têm a dizer sobre a sua conta?</h2>
+      <div class="actions">
+        <a class="cta big" id="zap-fim" href="#" target="_blank" rel="noopener">Falar no WhatsApp com um humano</a>
+      </div>
+      <form class="lead-form" id="lead-form" novalidate>
+        <div class="row">
+          <label for="lead-nome">Nome</label>
+          <input type="text" id="lead-nome" name="nome" autocomplete="name" required>
+        </div>
+        <div class="row">
+          <label for="lead-email">E-mail</label>
+          <input type="email" id="lead-email" name="email" autocomplete="email" required>
+        </div>
+        <div class="row">
+          <label for="lead-telefone">WhatsApp</label>
+          <input type="tel" id="lead-telefone" name="telefone" autocomplete="tel" placeholder="(81) 9 9999-9999" required>
+        </div>
+        <div class="row">
+          <label for="lead-mensagem">Mensagem (opcional)</label>
+          <textarea id="lead-mensagem" name="mensagem"></textarea>
+        </div>
+        <button type="submit" class="cta big">Deixar meu contato</button>
+        <p class="msg" id="lead-msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <div class="close-art" aria-hidden="true"><canvas id="lupa"></canvas></div>
+  </div>
+</section>
+
+<footer>
+  <span>Agência 24/7</span>
+  <span>mídia paga · dados · agentes</span>
+  <span><a href="/privacidade">Privacidade</a> · <a href="/exclusao-de-dados">Exclusão de dados</a></span>
+</footer>
+
+<script>
+(function () {
+  var NUMERO = "5581992944339";
+  var MENSAGEM = "Oi! Quero falar sobre a gestão da minha mídia.";
+  var link = "https://wa.me/" + NUMERO + "?text=" + encodeURIComponent(MENSAGEM);
+  ["zap-topo", "zap-hero", "zap-fim"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.href = link;
+  });
+
+  var eventos = [
+    ["04:12", "Google Ads", "custo por lead qualificado <i>312 → 268</i>", "verba realocada"],
+    ["07:03", "Meta", "criativo 4 saturado, frequência <i>4,8</i>", "pausado"],
+    ["09:30", "CRM", "<i>3%</i> dos leads sem origem", "alerta aberto"],
+    ["11:47", "Google Ads", "Conquista bate a meta pelo 3º dia", "e-mail de verba enviado", true],
+    ["16:20", "Meta", "público frio abaixo do piso", "congelado"],
+    ["23:58", "Fechamento", "leitura do dia concluída", "2 reports enviados"]
+  ];
+
+  var alvo = document.getElementById("feed-lines");
+  var mail = document.getElementById("mail");
+  var reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!alvo) return;
+
+  function linha(e, atraso) {
+    var el = document.createElement("div");
+    el.className = "line";
+    el.style.animationDelay = atraso + "ms";
+    if (e[4]) el.classList.add("hit");
+    el.innerHTML = '<span class="t">' + e[0] + '</span><span>' + e[1] + " · " + e[2] + " · <b>" + e[3] + "</b></span>";
+    return el;
+  }
+
+  function abrirEmail() {
+    if (!mail || reduz) return;
+    mail.classList.remove("in");
+    void mail.offsetWidth;
+    mail.classList.add("in");
+  }
+
+  eventos.forEach(function (e, n) {
+    var atraso = reduz ? 0 : n * 110;
+    alvo.appendChild(linha(e, atraso));
+    if (e[4]) setTimeout(abrirEmail, atraso + 250);
+  });
+
+  if (reduz) return;
+
+  var i = eventos.length;
+  setInterval(function () {
+    var e = eventos[i % eventos.length];
+    i++;
+    alvo.appendChild(linha(e, 0));
+    if (e[4]) setTimeout(abrirEmail, 250);
+    if (alvo.children.length > eventos.length) alvo.removeChild(alvo.firstElementChild);
+  }, 3600);
+})();
+</script>
+
+<!-- Formulário de contato: envia pro Cloud Function (Meta Conversions API + RD Station + e-mail) -->
+<script>
+(function () {
+  var ENDPOINT = "https://us-central1-agencia-24-7.cloudfunctions.net/submitLead";
+  var form = document.getElementById("lead-form");
+  var msg = document.getElementById("lead-msg");
+  if (!form) return;
+
+  function cookie(nome) {
+    var m = document.cookie.match(new RegExp("(?:^|; )" + nome + "=([^;]*)"));
+    return m ? decodeURIComponent(m[1]) : "";
+  }
+
+  // Captura de origem (gclid/fbclid/UTMs) — grava na primeira visita e mantém
+  // durante toda a sessão do visitante, mesmo navegando entre páginas/seções.
+  function capturarOrigem() {
+    var CHAVE = "origem_247";
+    var params = new URLSearchParams(window.location.search);
+    var atual = {
+      gclid: params.get("gclid") || "",
+      fbclid: params.get("fbclid") || "",
+      utm_source: params.get("utm_source") || "",
+      utm_medium: params.get("utm_medium") || "",
+      utm_campaign: params.get("utm_campaign") || "",
+      utm_content: params.get("utm_content") || "",
+      utm_term: params.get("utm_term") || ""
+    };
+    var temAlgo = Object.keys(atual).some(function (k) { return atual[k]; });
+    try {
+      if (temAlgo) {
+        sessionStorage.setItem(CHAVE, JSON.stringify(atual));
+        return atual;
+      }
+      var salvo = sessionStorage.getItem(CHAVE);
+      if (salvo) return JSON.parse(salvo);
+    } catch (e) { /* sessionStorage indisponível — segue sem persistir */ }
+    return atual;
+  }
+
+  var origem = capturarOrigem();
+
+  function uuid() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
+      var r = (Math.random() * 16) | 0, v = c === "x" ? r : (r & 0x3) | 0x8;
+      return v.toString(16);
+    });
+  }
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var btn = form.querySelector("button[type=submit]");
+    var eventId = uuid();
+
+    var dados = {
+      nome: form.nome.value.trim(),
+      email: form.email.value.trim(),
+      telefone: form.telefone.value.trim(),
+      mensagem: form.mensagem.value.trim(),
+      eventId: eventId,
+      fbc: cookie("_fbc"),
+      fbp: cookie("_fbp"),
+      gclid: origem.gclid,
+      fbclid: origem.fbclid,
+      utm_source: origem.utm_source,
+      utm_medium: origem.utm_medium,
+      utm_campaign: origem.utm_campaign,
+      utm_content: origem.utm_content,
+      utm_term: origem.utm_term
+    };
+
+    if (!dados.email) {
+      msg.textContent = "Preencha o e-mail pra gente conseguir te responder.";
+      msg.className = "msg err";
+      return;
+    }
+
+    // Pixel do navegador — mesmo eventId da chamada de servidor, pra deduplicar.
+    if (window.fbq) fbq("track", "Lead", { content_name: "Formulário — Landing Page" }, { eventID: eventId });
+    // Conversão do Google Ads — acionada no momento do clique/envio do formulário.
+    if (window.gtag) gtag("event", "conversion", { "send_to": "AW-18456597202/hLl8CK7V1vscENKl5eBE" });
+
+    if (btn) { btn.disabled = true; btn.textContent = "Enviando…"; }
+    msg.textContent = "";
+    msg.className = "msg";
+
+    fetch(ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(dados)
+    })
+      .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+      .then(function () {
+        msg.textContent = "Recebemos seu contato — a gente te chama em breve!";
+        msg.className = "msg ok";
+        window.dispatchEvent(new CustomEvent("sdr247:novoLead", {
+          detail: { nome: dados.nome, telefone: dados.telefone, mensagem: dados.mensagem }
+        }));
+        form.reset();
+      })
+      .catch(function () {
+        // Rede de segurança: se o backend ainda não estiver no ar, manda por e-mail direto.
+        var assunto = encodeURIComponent("Contato via site — " + (dados.nome || "sem nome"));
+        var corpo = encodeURIComponent(
+          "Nome: " + dados.nome + "\nE-mail: " + dados.email + "\nTelefone: " + dados.telefone + "\nMensagem: " + dados.mensagem
+        );
+        window.location.href = "mailto:contato@agencia24por7.com?subject=" + assunto + "&body=" + corpo;
+        msg.textContent = "Abrindo seu e-mail pra concluir o envio…";
+        msg.className = "msg ok";
+      })
+      .finally(function () {
+        if (btn) { btn.disabled = false; btn.textContent = "Deixar meu contato"; }
+      });
+  });
+})();
+</script>
+
+<script>
+(function () {
+  var box = document.querySelector(".hero-art");
+  var cv = document.getElementById("nuvem");
+  if (!box || !cv) return;
+  var ctx = cv.getContext("2d");
+  var reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var pts = [], w = 0, h = 0, dpr = 1, Rr = 0, rr = 0;
+  var TAU = Math.PI * 2, TILT = 1.12;
+
+  function montar() {
+    var base = Math.min(w, h);
+    Rr = base * 0.40;
+    rr = base * 0.135;
+    var n = Math.round(Math.min(9000, w * h * 0.034));
+    pts = [];
+    for (var i = 0; i < n; i++) {
+      var raio = rr * Math.sqrt(Math.random());
+      var casca = raio > rr * 0.76;
+      pts.push({
+        u: Math.random() * TAU,
+        v: Math.random() * TAU,
+        r: raio,
+        casca: casca,
+        w: Math.random() > 0.93
+      });
+    }
+  }
+
+  function medir() {
+    var r = box.getBoundingClientRect();
+    if (!r.width) return;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = Math.round(r.width); h = Math.round(r.height);
+    cv.width = w * dpr; cv.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    montar();
+  }
+
+  function desenhar(ms) {
+    ctx.clearRect(0, 0, w, h);
+    var cx = w * 0.5, cy = h * 0.5;
+    var giro = reduz ? 0.6 : ms * 0.000075;
+    var pulso = reduz ? 1.1 : (ms * 0.00042) % TAU;
+    var tilt = TILT + (reduz ? 0 : Math.sin(ms * 0.00011) * 0.10);
+    var ct = Math.cos(tilt), st = Math.sin(tilt);
+
+    for (var i = 0; i < pts.length; i++) {
+      var p = pts[i];
+      var u = p.u + giro;
+      var cu = Math.cos(u), su = Math.sin(u);
+      var cvv = Math.cos(p.v), svv = Math.sin(p.v);
+
+      var anel = Rr + p.r * cvv;
+      var x = anel * cu;
+      var y = anel * su;
+      var z = p.r * svv;
+
+      var Y = y * ct - z * st;
+      var Z = y * st + z * ct;
+
+      var esc = 1 + Z / 900;
+      var px = cx + x * esc;
+      var py = cy + Y * esc;
+
+      var prof = 0.5 + Z / (Rr * 2.1);
+      if (prof < 0) prof = 0; else if (prof > 1) prof = 1;
+
+      var d = Math.abs(((u % TAU) + TAU) % TAU - pulso);
+      if (d > Math.PI) d = TAU - d;
+      var q = Math.exp(-(d * d) / 0.07);
+
+      var cr, cg, cb;
+      if (p.w) { cr = 226; cg = 234; cb = 255; }
+      else if (q > 0.35) { cr = 0 + (214 - 0) * (q - 0.35); cg = 255; cb = 157 + (233 - 157) * (q - 0.35); }
+      else { cr = 31 + 120 * prof; cg = 79 + 120 * prof; cb = 255; }
+
+      var al = ((p.casca ? 0.5 : 0.22) + prof * 0.4) * (1 + q * 1.5);
+      if (al > 1) al = 1;
+      var sz = (p.casca ? 1.7 : 1.2) * (0.78 + prof * 0.5) * (1 + q * 0.5);
+
+      ctx.fillStyle = "rgba(" + (cr | 0) + "," + (cg | 0) + "," + (cb | 0) + "," + al.toFixed(3) + ")";
+      ctx.fillRect(px, py, sz, sz);
+    }
+  }
+
+  function laco(ms) { desenhar(ms); requestAnimationFrame(laco); }
+
+  medir();
+  if (reduz) { desenhar(0); } else { requestAnimationFrame(laco); }
+
+  var tempo;
+  window.addEventListener("resize", function () {
+    clearTimeout(tempo);
+    tempo = setTimeout(function () { medir(); if (reduz) desenhar(0); }, 180);
+  });
+})();
+</script>
+
+
+<script>
+(function () {
+  var reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var TAU = Math.PI * 2;
+  var pecas = [];
+
+  function esfera(cv) {
+    var ctx = cv.getContext("2d");
+    var pts = [], w = 0, h = 0, dpr = 1, R = 0;
+
+    function montar() {
+      R = Math.min(w, h) * 0.38;
+      var n = Math.round(Math.min(7600, w * h * 0.03));
+      pts = [];
+      for (var i = 0; i < n; i++) {
+        var z = Math.random() * 2 - 1;
+        var a = Math.random() * TAU;
+        var s = Math.sqrt(1 - z * z);
+        var rr = R * (0.58 + 0.42 * Math.pow(Math.random(), 0.34));
+        pts.push({
+          x: rr * s * Math.cos(a), y: rr * z, z: rr * s * Math.sin(a),
+          casca: rr > R * 0.9,
+          w: Math.random() > 0.94
+        });
+      }
+    }
+
+    function medir() {
+      var r = cv.getBoundingClientRect();
+      if (!r.width) return;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = Math.round(r.width); h = Math.round(r.height);
+      cv.width = w * dpr; cv.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      montar();
+    }
+
+    function desenhar(ms) {
+      if (!w) return;
+      ctx.clearRect(0, 0, w, h);
+      var cx = w * 0.5, cy = h * 0.5;
+      var giro = reduz ? 0.5 : ms * 0.00009;
+      var cg = Math.cos(giro), sg = Math.sin(giro);
+      var varre = reduz ? -R * 0.2 : R * 1.02 * Math.sin(ms * 0.00032);
+      var faixa = R * 0.075;
+
+      for (var i = 0; i < pts.length; i++) {
+        var p = pts[i];
+        var X = p.x * cg + p.z * sg;
+        var Z = -p.x * sg + p.z * cg;
+        var esc = 1 + Z / 1000;
+        var px = cx + X * esc;
+        var py = cy + p.y * esc;
+
+        var prof = 0.5 + Z / (R * 2.2);
+        if (prof < 0) prof = 0; else if (prof > 1) prof = 1;
+
+        var d = (p.y - varre) / faixa;
+        var q = Math.exp(-d * d * 0.9);
+
+        var cr, cgc, cb;
+        if (p.w) { cr = 226; cgc = 234; cb = 255; }
+        else if (q > 0.3) { cr = 0; cgc = 255; cb = 157; }
+        else { cr = 31 + 110 * prof; cgc = 79 + 110 * prof; cb = 255; }
+
+        var al = ((p.casca ? 0.42 : 0.18) + prof * 0.34) * (1 + q * 2.1);
+        if (al > 1) al = 1;
+        var sz = (p.casca ? 1.5 : 1.1) * (0.8 + prof * 0.45) * (1 + q * 0.7);
+
+        ctx.fillStyle = "rgba(" + (cr | 0) + "," + (cgc | 0) + "," + cb + "," + al.toFixed(3) + ")";
+        ctx.fillRect(px, py, sz, sz);
+      }
+    }
+
+    return { medir: medir, desenhar: desenhar };
+  }
+
+  function fita(cv) {
+    var ctx = cv.getContext("2d");
+    var pts = [], w = 0, h = 0, dpr = 1;
+
+    function montar() {
+      var n = Math.round(Math.min(900, w * 1.1));
+      pts = [];
+      for (var i = 0; i < n; i++) {
+        var g = (Math.random() + Math.random() + Math.random()) / 3 - 0.5;
+        pts.push({
+          x: Math.random(), y: g * 2, v: 0.6 + Math.random() * 0.9,
+          f: Math.random() * TAU,
+          c: Math.random() > 0.97 ? "0,255,157" : (Math.random() > 0.9 ? "31,79,255" : "146,161,198")
+        });
+      }
+    }
+
+    function medir() {
+      var r = cv.getBoundingClientRect();
+      if (!r.width) return;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = Math.round(r.width); h = Math.round(r.height);
+      cv.width = w * dpr; cv.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      montar();
+    }
+
+    function desenhar(ms) {
+      if (!w) return;
+      ctx.clearRect(0, 0, w, h);
+      var cy = h * 0.5;
+      for (var i = 0; i < pts.length; i++) {
+        var p = pts[i];
+        var x = reduz ? p.x : (p.x + ms * 0.000012 * p.v) % 1;
+        var px = x * w;
+        var py = cy + p.y * h * 0.34 + (reduz ? 0 : Math.sin(ms * 0.0004 + p.f) * 1.6);
+        var queda = 1 - Math.min(1, Math.abs(p.y) * 1.15);
+        var al = 0.08 + queda * 0.42;
+        ctx.fillStyle = "rgba(" + p.c + "," + al.toFixed(3) + ")";
+        ctx.fillRect(px, py, 1.2, 1.2);
+      }
+    }
+
+    return { medir: medir, desenhar: desenhar };
+  }
+
+  var a = document.getElementById("lupa");
+  var f = document.getElementById("fita");
+  if (a) pecas.push(esfera(a));
+  if (f) pecas.push(fita(f));
+  if (!pecas.length) return;
+
+  function medirTodas() { for (var i = 0; i < pecas.length; i++) pecas[i].medir(); }
+  function desenharTodas(ms) { for (var i = 0; i < pecas.length; i++) pecas[i].desenhar(ms); }
+
+  medirTodas();
+  if (reduz) {
+    desenharTodas(0);
+  } else {
+    (function laco(ms) { desenharTodas(ms); requestAnimationFrame(laco); })(0);
+  }
+
+  var tempo;
+  window.addEventListener("resize", function () {
+    clearTimeout(tempo);
+    tempo = setTimeout(function () { medirTodas(); if (reduz) desenharTodas(0); }, 180);
+  });
+})();
+</script>
+
+
+<!-- Balão / chat do assistente SDR digital -->
+<button class="wa-fab" id="wa-fab" aria-label="Falar com o assistente" type="button">
+  <span class="wa-dot" id="wa-dot"></span>
+  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2C6.48 2 2 6.28 2 11.5c0 2.02.67 3.9 1.8 5.44L2.6 21.4a.6.6 0 0 0 .76.76l4.6-1.47A10.6 10.6 0 0 0 12 21c5.52 0 10-4.28 10-9.5S17.52 2 12 2Z" fill="#070f26"/></svg>
+</button>
+
+<div class="wa-panel" id="wa-panel" role="dialog" aria-label="Chat com o assistente da Agência 24/7">
+  <div class="wa-head">
+    <div>
+      <b>Agência 24/7</b>
+      <span>assistente digital · costuma responder na hora</span>
+    </div>
+    <button class="wa-close" id="wa-close" aria-label="Fechar" type="button">&times;</button>
+  </div>
+  <div class="wa-body" id="wa-body"></div>
+  <div class="wa-pre" id="wa-pre">
+    <input type="text" id="wa-nome" placeholder="Seu nome" autocomplete="name">
+    <input type="tel" id="wa-tel" placeholder="Seu WhatsApp (com DDD)" autocomplete="tel">
+    <button type="button" id="wa-iniciar">Começar conversa</button>
+  </div>
+  <form class="wa-form" id="wa-form" style="display:none">
+    <input type="text" id="wa-msg-input" placeholder="Digite sua mensagem…" autocomplete="off">
+    <button type="submit" aria-label="Enviar">&#10148;</button>
+  </form>
+</div>
+
+<script>
+(function () {
+  var ENDPOINT = "https://hook.us2.make.com/q3e3k4kqwj8ygpl718atv2bh6lqdkkwn";
+  var fab = document.getElementById("wa-fab");
+  var panel = document.getElementById("wa-panel");
+  var closeBtn = document.getElementById("wa-close");
+  var body = document.getElementById("wa-body");
+  var pre = document.getElementById("wa-pre");
+  var form = document.getElementById("wa-form");
+  var inputMsg = document.getElementById("wa-msg-input");
+  var inputNome = document.getElementById("wa-nome");
+  var inputTel = document.getElementById("wa-tel");
+  var btnIniciar = document.getElementById("wa-iniciar");
+  var dot = document.getElementById("wa-dot");
+  if (!fab || !panel) return;
+
+  function sessionId() {
+    var k = "sdr247_session";
+    try {
+      var s = sessionStorage.getItem(k);
+      if (s) return s;
+      s = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (String(Date.now()) + Math.random());
+      sessionStorage.setItem(k, s);
+      return s;
+    } catch (e) { return String(Date.now()); }
+  }
+
+  function getLead() {
+    try { return JSON.parse(sessionStorage.getItem("sdr247_lead") || "{}"); } catch (e) { return {}; }
+  }
+  function setLead(l) {
+    try { sessionStorage.setItem("sdr247_lead", JSON.stringify(l)); } catch (e) {}
+  }
+
+  // Histórico da conversa (memória) — enviado em toda chamada pro Make, pra o
+  // agente nunca perder o contexto e ficar repetindo pergunta já respondida.
+  function getHistory() {
+    try { return JSON.parse(sessionStorage.getItem("sdr247_historico") || "[]"); } catch (e) { return []; }
+  }
+  function pushHistory(role, texto) {
+    try {
+      var h = getHistory();
+      h.push({ role: role, texto: texto });
+      if (h.length > 40) h = h.slice(h.length - 40);
+      sessionStorage.setItem("sdr247_historico", JSON.stringify(h));
+    } catch (e) {}
+  }
+  function formatarHistorico(hist) {
+    return hist.map(function (h) {
+      return (h.role === "bot" ? "Agente" : "Lead") + ": " + h.texto;
+    }).join("\n");
+  }
+
+  function addMsg(texto, quem) {
+    var el = document.createElement("div");
+    el.className = "wa-msg " + quem;
+    el.textContent = texto;
+    body.appendChild(el);
+    body.scrollTop = body.scrollHeight;
+    pushHistory(quem, texto);
+    return el;
+  }
+
+  function addTyping() {
+    var el = document.createElement("div");
+    el.className = "wa-msg bot typing";
+    el.textContent = "digitando…";
+    body.appendChild(el);
+    body.scrollTop = body.scrollHeight;
+    return el;
+  }
+
+  // Renderiza as opções sugeridas pelo agente (quando a pergunta é fechada)
+  // como botões clicáveis, em vez do lead ter que digitar a resposta.
+  function addOptions(options) {
+    if (!options || !options.length) return;
+    var wrap = document.createElement("div");
+    wrap.className = "wa-options";
+    options.forEach(function (opt) {
+      var texto = String(opt).trim();
+      if (!texto) return;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "wa-option-btn";
+      btn.textContent = texto;
+      btn.addEventListener("click", function () {
+        var botoes = wrap.querySelectorAll(".wa-option-btn");
+        for (var i = 0; i < botoes.length; i++) botoes[i].disabled = true;
+        wrap.remove();
+        addMsg(texto, "user");
+        enviar(texto, "site-chat-balao");
+      });
+      wrap.appendChild(btn);
+    });
+    body.appendChild(wrap);
+    body.scrollTop = body.scrollHeight;
+  }
+
+  function abrirPainel() {
+    panel.classList.add("open");
+    if (dot) dot.classList.remove("show");
+  }
+  function fecharPainel() { panel.classList.remove("open"); }
+
+  fab.addEventListener("click", function () {
+    if (panel.classList.contains("open")) { fecharPainel(); return; }
+    abrirPainel();
+    var lead = getLead();
+    if (lead.nome && lead.telefone && pre.style.display !== "none" && !body.children.length) {
+      pre.style.display = "none";
+      form.style.display = "flex";
+    }
+  });
+  closeBtn.addEventListener("click", fecharPainel);
+
+  function enviar(mensagem, origem) {
+    var lead = getLead();
+    if (!lead.nome || !lead.telefone) {
+      // Proteção extra: nunca manda mensagem pro agente sem nome + WhatsApp
+      // coletados antes — é isso que garante o lead cair certo no RD Station
+      // e a reunião poder ser confirmada de verdade.
+      pre.style.display = "flex";
+      form.style.display = "none";
+      abrirPainel();
+      return Promise.resolve();
+    }
+    var typingEl = addTyping();
+    return fetch(ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        session_id: sessionId(),
+        name: lead.nome || "",
+        phone: lead.telefone || "",
+        message: mensagem,
+        history: getHistory(),
+        history_texto: formatarHistorico(getHistory()),
+        source: origem,
+        page_url: window.location.href
+      })
+    })
+      .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+      .then(function (data) {
+        typingEl.remove();
+        addMsg((data && data.reply) || "Recebi sua mensagem! Já te retorno.", "bot");
+        addOptions(data && data.options);
+      })
+      .catch(function () {
+        typingEl.remove();
+        addMsg("Tivemos uma instabilidade agora — pode mandar de novo em alguns segundos? Se preferir, chama a gente direto pelo WhatsApp.", "bot");
+      });
+  }
+
+  btnIniciar.addEventListener("click", function () {
+    var nome = inputNome.value.trim();
+    var tel = inputTel.value.trim();
+    if (!nome || !tel) return;
+    setLead({ nome: nome, telefone: tel });
+    pre.style.display = "none";
+    form.style.display = "flex";
+    addMsg("Oi " + nome + "! Sou o assistente digital da Agência 24/7. Me conta o que você precisa que eu te ajudo — inclusive já posso marcar uma conversa com o time.", "bot");
+    addOptions(["Conhecer mais", "Marcar reunião com o time"]);
+  });
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var texto = inputMsg.value.trim();
+    if (!texto) return;
+    addMsg(texto, "user");
+    inputMsg.value = "";
+    enviar(texto, "site-chat-balao");
+  });
+
+  // Gatilho: quando o lead se cadastra pelo formulário de contato do site, o
+  // assistente já abre o balão e tenta puxar assunto pra marcar uma reunião —
+  // sem o visitante precisar clicar em nada.
+  window.addEventListener("sdr247:novoLead", function (ev) {
+    var d = ev.detail || {};
+    var nome = d.nome || "";
+    var telefone = d.telefone || "";
+    body.innerHTML = "";
+    if (dot) dot.classList.add("show");
+    if (nome && telefone) {
+      setLead({ nome: nome, telefone: telefone });
+      pre.style.display = "none";
+      form.style.display = "flex";
+      abrirPainel();
+      var mensagemInicial = "Acabei de me cadastrar pelo formulário do site." + (d.mensagem ? (" Mensagem: " + d.mensagem) : "");
+      enviar(mensagemInicial, "site-form-auto");
+    } else {
+      // Formulário sem telefone preenchido — não dá pra registrar o lead nem
+      // confirmar reunião sem WhatsApp, então pedimos aqui antes de tudo.
+      setLead({ nome: nome, telefone: "" });
+      if (inputNome) inputNome.value = nome;
+      pre.style.display = "flex";
+      form.style.display = "none";
+      abrirPainel();
+      if (inputTel) setTimeout(function () { inputTel.focus(); }, 200);
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
