@@ -1151,18 +1151,27 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
   }, { passive: true });
 })();
 
-/* FAB condicional: esconde quando um CTA primario grande esta visivel */
+/* FAB condicional: esconde quando um CTA primario esta visivel */
 (function () {
   var fab = document.getElementById("wa-fab");
   if (!fab || !("IntersectionObserver" in window)) return;
   var ctas = document.querySelectorAll(".btn.cta.big");
-  if (!ctas.length) return;
-  var visiveis = 0;
+  var menuZap = document.querySelector(".menu-cel a[href*='solucoes']");
+  var visiveis = new Set();
+  function atualiza() {
+    fab.style.opacity = visiveis.size > 0 ? "0" : "";
+    fab.style.pointerEvents = visiveis.size > 0 ? "none" : "";
+  }
   var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { visiveis += e.isIntersecting ? 1 : -1; });
-    fab.style.display = visiveis > 0 ? "none" : "";
-  }, { threshold: 0.1 });
+    es.forEach(function (e) {
+      if (e.isIntersecting) visiveis.add(e.target); else visiveis.delete(e.target);
+    });
+    atualiza();
+  }, { threshold: 0.5 });
   ctas.forEach(function (el) { io.observe(el); });
+  /* No mobile, tambem observa o hero inteiro para esconder o FAB enquanto ele estiver na tela */
+  var hero = document.getElementById("topo");
+  if (hero && window.matchMedia("(max-width:760px)").matches) io.observe(hero);
 })();
 </script>
 
