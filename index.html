@@ -1,11 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-design="deserto-digital">
-<!--
-  DESERTO DIGITAL · design do site da Agência 24/7 (2026)
-  A mídia paga é um deserto de números. A 24por7 é o oásis: onde os dados viram decisão, dia e noite.
-  Cena: jardim com a pessoa lendo o pedido do agente no celular, de dia e de noite. Interface: cards de vidro. O agente: partículas
-  que leem o relatório da semana e terminam no nome 24por7.
--->
+<html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -22,7 +16,30 @@
 <meta property="og:image:alt" content="Mulher num jardim lendo no celular, com o título: A agência de mídia AI-native que te ajuda a crescer.">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.agencia24por7.com/">
+<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+<meta name="theme-color" content="#1d2a24" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070f26" media="(prefers-color-scheme: dark)">
 <meta name="facebook-domain-verification" content="s5akf6kmh5gx1y40lopj4thg85yaw9" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Agência 24/7",
+  "url": "https://www.agencia24por7.com",
+  "logo": "https://www.agencia24por7.com/assets/brand/logo-24por7-512.png",
+  "sameAs": ["https://www.instagram.com/sou24por7"],
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+55-81-99294-4339",
+    "contactType": "sales",
+    "areaServed": "BR",
+    "availableLanguage": "Portuguese"
+  }
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&family=Space+Mono:wght@400;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
@@ -71,7 +88,6 @@
   --deserto-rosa-a:#FF7DB5; --deserto-rosa-b:#9E2A63; --deserto-rosa-txt:#fff;
   --deserto-pilula:rgba(255,255,255,.08);
   --deserto-mk-nome:#dbe0ff; --deserto-mk-num:#d6ffe9;
-  color-scheme:dark;
 }
 
 *{box-sizing:border-box}
@@ -91,7 +107,7 @@ a{color:inherit;text-decoration:none}
 .cena.dia::after{background:linear-gradient(90deg,rgba(6,14,11,.5) 0%,rgba(6,14,11,.22) 38%,rgba(6,14,11,0) 56%),linear-gradient(0deg,rgba(6,14,11,.35),rgba(6,14,11,0) 30%)}
 .cena.noite::after{background:linear-gradient(90deg,rgba(2,5,10,.35),rgba(2,5,10,0) 50%)}
 /* Celular: a foto horizontal enquadrada nela */
-@media (max-width:760px){.cena{background-position:70% 0}}
+/* Mobile: ver bloco consolidado abaixo */
 
 /* Logotipo neon do site atual, mantido. De dia vira contorno colorido sobre o vidro claro. */
 .mk{font-family:"Space Mono",ui-monospace,monospace;font-weight:700;font-size:var(--mark,32px);line-height:1;text-transform:uppercase;white-space:nowrap;color:transparent;display:inline-block}
@@ -165,9 +181,8 @@ h1 strong{font-weight:800;color:var(--deserto-destaque)}
 .notif .n-base .chip{margin-top:4px}
 .notif .btn{padding:10px 18px}
 .notif .btn[aria-pressed="true"]{background:rgba(255,255,255,.1);color:var(--deserto-txt);border-color:rgba(139,255,169,.6);box-shadow:none}
-.agente canvas{display:block;width:100%;height:100%}
+.agente canvas{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
 [data-tema="noite"] .agente canvas{mix-blend-mode:screen}
-.agente canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
 /* Relatório: aparece inteiro de uma vez. Os valores (.val) são desenhados pelas partículas por cima. */
 .relatorio{position:absolute;left:50%;top:50%;width:min(100%,560px);transform:translate(-50%,-50%);opacity:0;z-index:1;border-radius:26px;padding:24px 26px;transition:opacity .7s ease;pointer-events:none}
 .relatorio.visivel{opacity:1}
@@ -231,7 +246,13 @@ h1 strong{font-weight:800;color:var(--deserto-destaque)}
 .fecho h2 strong{font-weight:800}
 .fecho .acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 
-footer{width:min(1320px,calc(100% - 28px));margin:0 auto 28px;padding:28px 0 14px;border-top:1px solid var(--deserto-linha);display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:space-between;font-size:13px;color:var(--deserto-txt-2)}
+footer{width:min(1320px,calc(100% - 28px));margin:0 auto 28px;padding:28px 0 14px;border-top:1px solid var(--deserto-linha);display:grid;grid-template-columns:1fr auto auto;gap:10px 28px;align-items:center;font-size:13px;color:var(--deserto-txt-2)}
+.rod-contato{display:flex;flex-wrap:wrap;gap:4px 18px}
+.rod-contato a{color:var(--deserto-txt-2);text-decoration:none;font-weight:600;min-height:32px;display:inline-flex;align-items:center}
+.rod-contato a:hover{color:var(--deserto-txt)}
+.rod-legal{display:flex;flex-wrap:wrap;gap:4px 18px;grid-column:1/-1}
+.rod-legal a{color:var(--deserto-txt-2);text-decoration:none;font-weight:600;min-height:32px;display:inline-flex;align-items:center}
+.rod-legal a:hover{color:var(--deserto-txt)}
 
 
 /* SOLUÇÕES: o ciclo Atrair → Converter → Atender → Organizar. Uma etapa aberta por vez. */
@@ -311,7 +332,7 @@ button.btn.demo{cursor:pointer}
 .pin-video img{display:block;width:100%;height:100%;object-fit:cover}
 .pin-video figcaption{position:absolute;left:10px;right:60px;bottom:10px;padding:10px 12px;border-radius:18px;font-size:13px;line-height:1.3;color:var(--deserto-txt);background:rgba(8,12,18,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.16)}
 .pin-video figcaption b{color:#FF8CC0}
-.pin-video .rever{position:absolute;z-index:3;bottom:10px;right:10px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(8,12,18,.5);color:#fff;font-size:18px;cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+
 
 /* Princípios: três itens em vidro, a cor só num detalhe */
 .principios{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
@@ -375,16 +396,14 @@ button.btn.demo{cursor:pointer}
   .feed{grid-column:auto}
   .feed .line{grid-template-columns:1fr;gap:3px;font-size:12px}
   .principios{grid-template-columns:1fr}
-  .fecho{grid-template-columns:1fr}
   .op-topo,.sol-topo{grid-template-columns:1fr}
-  .agente{justify-self:center}
   .ciclo{display:flex;flex-direction:column;gap:10px}
   .etapa{display:block}
   .ciclo::before,.ciclo::after{display:none}
   .et-bt{width:100%}
   .et-painel{grid-template-columns:1fr;margin-top:10px;padding:22px}
   .et-lado{padding-left:0;border-left:0;padding-top:18px;border-top:1px solid var(--deserto-linha)}
-  footer{flex-direction:column;align-items:flex-start}
+  footer{grid-template-columns:1fr}
   .lead-form{max-width:100%}
   .passo{border-left:0;border-bottom:1px solid var(--deserto-linha);padding:18px 0}
   .passo:last-child{border-bottom:0}
@@ -420,6 +439,9 @@ button.btn.demo{cursor:pointer}
   .princ h3{font-size:16px}
   .princ p{font-size:13.5px}
   .et-painel{padding:16px}
+  .cena{background-position:70% 0}
+  .pin-video img{object-position:50% 30%}
+  .pin-rotulo{top:3%}
 }
 
 /* Rótulo preso ao prédio do vídeo: aparece quando ele termina de subir */
@@ -432,11 +454,6 @@ button.btn.demo{cursor:pointer}
 .pr-txt span{font-size:11.5px;color:var(--deserto-txt-2)}
 .pin-rotulo .chip{font-size:9.5px;padding:2px 6px}
 .pin-video img{background:#0b1210}
-@media (max-width:760px){
-  .pin-video img{object-position:50% 30%}
-  .pin-rotulo{top:3%}
-}
-
 /* Entrada e movimento */
 .entra{opacity:0;transform:translateY(24px);animation:entra .9s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes entra{to{opacity:1;transform:none}}
@@ -475,6 +492,8 @@ button.btn.demo{cursor:pointer}
 .lead-form .msg.err{color:#ff8aa6}
 .lead-form button[type=submit]{justify-self:start}
 .lead-form button[disabled]{opacity:.6;cursor:default;transform:none}
+.lead-consent{font-size:12.5px;line-height:1.45;color:var(--deserto-txt-3);margin:0}
+.lead-consent a{color:var(--deserto-txt-2);text-decoration:underline;text-underline-offset:2px}
 
 /* ===== Balão de chat / assistente SDR digital ===== */
 .wa-fab{position:fixed; right:20px; bottom:20px; z-index:60; width:60px; height:60px; border-radius:50%;
@@ -567,7 +586,7 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
   <div class="acoes-nav">
     <button class="btn sec" id="tema" type="button"></button>
     <button class="btn sec menu-bt" id="menu-bt" type="button" aria-expanded="false" aria-controls="menu-cel">Menu</button>
-    <a class="btn cta" id="zap-topo" href="#" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="btn sec" id="zap-topo" href="#" target="_blank" rel="noopener">WhatsApp</a>
   </div>
 </nav>
 <div class="menu-cel vidro" id="menu-cel" hidden>
@@ -581,7 +600,7 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
 <section id="topo" class="cont hero">
   <div class="card vidro entra par" data-p="10" style="animation-delay:.1s">
     <h1>A agência de mídia AI-native que te ajuda a <strong>crescer</strong>.</h1>
-    <p class="sub">Cuidamos do seu investimento em mídia 24 horas por dia, com agentes lendo os números e loops decidindo.</p>
+    <p class="sub">Agentes de IA leem seus números, otimizam campanhas e pedem sua aprovação antes de mudar a estratégia.</p>
     <div class="acoes">
       <a class="btn cta big" id="zap-hero" href="#" target="_blank" rel="noopener">Falar no WhatsApp<span class="so-desk">com um humano</span></a>
       <a class="btn sec big" href="#solucoes">Conhecer as soluções</a>
@@ -590,7 +609,7 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
 
 
   <figure class="pin-video vidro" data-pronto aria-label="Vídeo: uma mão finca um alfinete no mapa e a sua empresa surge no ponto marcado, com o alcance se espalhando em volta.">
-    <img id="pin-anim" alt="" aria-hidden="true" src="assets/pin-anim.webp">
+    <img id="pin-anim" alt="" aria-hidden="true" src="assets/pin-capa.webp" width="540" height="960" loading="lazy">
     <div class="pin-rotulo" aria-hidden="true">
       <span class="dot"></span>
       <span class="pr-txt"><b id="pin-nome">Sua empresa</b><span>12 contatos esta semana · exemplo</span></span>
@@ -598,6 +617,7 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
     <figcaption>Seu negócio no mapa de <b>quem procura</b>.</figcaption>
   </figure>
 
+  <!-- Fallback sem JS: valores de AVISOS[0]. Se editar AVISOS[], atualize aqui tambem. -->
   <article class="notif vidro entra par" data-p="16" style="animation-delay:.45s" aria-label="Exemplos de avisos do agente" aria-live="polite">
     <div class="n-corpo">
     <div class="n-topo">
@@ -632,10 +652,10 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
             <h3>Anúncios que melhoram sozinhos, todos os dias</h3>
             <p>Gestão de Meta Ads e Google Ads com agentes lendo os números diariamente, dentro de uma estratégia e de limites de verba combinados com você antes.</p>
             <ul><li>Estratégia, verba e limites de risco definidos juntos no início</li><li>Otimização diária: o que não traz retorno é pausado, o que funciona ganha espaço</li><li>Relatório semanal em linguagem simples, com o que foi feito e por quê</li></ul>
-            <a class="btn cta" href="#" data-zap="Oi! Quero conversar sobre Tráfego Pago (Ads)." target="_blank" rel="noopener">Conversar sobre Ads</a>
+            <a class="btn sec" href="#" data-zap="Oi! Quero conversar sobre Tráfego Pago (Ads)." target="_blank" rel="noopener">Conversar sobre Ads</a>
           </div>
           <div class="et-lado">
-            <p class="et-rot">O agente nesta etapa</p>
+            <p class="et-rot">O agente de mídia</p>
             <p>Lê o custo por contato de cada anúncio, realoca a verba dentro do combinado e pede a sua aprovação quando a mudança sai da estratégia.</p>
             <div class="mini vidro">
               <span class="n-icone" aria-hidden="true"><span class="mk"><span class="num">24/7</span></span></span>
@@ -655,10 +675,10 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
             <h3>Páginas feitas para transformar clique em contato</h3>
             <p>Sites e landing pages rápidos no celular, pensados para cada campanha e já ligados ao WhatsApp, ao agente de atendimento e ao CRM.</p>
             <ul><li>Página desenhada para a oferta e o público da campanha</li><li>Formulário e botão de WhatsApp integrados ao seu funil</li><li>Testes entre versões para descobrir o que converte mais</li></ul>
-            <a class="btn cta" href="#" data-zap="Oi! Quero conversar sobre Sites e Landing Pages." target="_blank" rel="noopener">Conversar sobre sites</a>
+            <a class="btn sec" href="#" data-zap="Oi! Quero conversar sobre Sites e Landing Pages." target="_blank" rel="noopener">Conversar sobre sites</a>
           </div>
           <div class="et-lado">
-            <p class="et-rot">O agente nesta etapa</p>
+            <p class="et-rot">O agente de conversão</p>
             <p>Acompanha a taxa de conversão de cada versão da página e avisa quando uma delas vence o teste.</p>
             <div class="mini vidro">
               <span class="n-icone" aria-hidden="true"><span class="mk"><span class="num">24/7</span></span></span>
@@ -678,10 +698,10 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
             <h3>Ninguém fica sem resposta, nem de madrugada</h3>
             <p>Agentes de IA que atendem no seu site e no seu WhatsApp, a qualquer hora, e passam a conversa para uma pessoa do seu time quando é a hora certa.</p>
             <ul><li>Resposta em segundos no site e no WhatsApp, 24 horas por dia</li><li>Perguntas de qualificação combinadas com você</li><li>Conversa entregue ao seu time com um resumo do que o cliente quer</li></ul>
-            <a class="btn cta" href="#" data-zap="Oi! Quero conversar sobre Agentes de Atendimento no site e no WhatsApp." target="_blank" rel="noopener">Conversar sobre agentes</a>
+            <a class="btn sec" href="#" data-zap="Oi! Quero conversar sobre Agentes de Atendimento no site e no WhatsApp." target="_blank" rel="noopener">Conversar sobre agentes</a>
           </div>
           <div class="et-lado">
-            <p class="et-rot">O agente nesta etapa</p>
+            <p class="et-rot">O agente de atendimento</p>
             <p>Responde, qualifica e registra cada conversa no CRM, para o comercial já chegar sabendo o contexto.</p>
             <div class="mini vidro">
               <span class="n-icone" aria-hidden="true"><span class="mk"><span class="num">24/7</span></span></span>
@@ -701,10 +721,10 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
             <h3>Seu funil de vendas organizado no RD Station</h3>
             <p>Implantação do RD Station CRM configurado para a sua venda: etapas do funil, origem de cada contato e o caminho de volta dos dados para a mídia.</p>
             <ul><li>Funil montado com as etapas reais da sua venda</li><li>Contatos do site, do WhatsApp e dos anúncios entrando sozinhos</li><li>Dados de venda voltando para os anúncios, que aprendem com quem compra de verdade</li></ul>
-            <a class="btn cta" href="#" data-zap="Oi! Quero conversar sobre a implantação do RD Station CRM." target="_blank" rel="noopener">Conversar sobre CRM</a>
+            <a class="btn sec" href="#" data-zap="Oi! Quero conversar sobre a implantação do RD Station CRM." target="_blank" rel="noopener">Conversar sobre CRM</a>
           </div>
           <div class="et-lado">
-            <p class="et-rot">O agente nesta etapa</p>
+            <p class="et-rot">O agente de dados</p>
             <p>Cruza o que foi vendido com a origem de cada contato e mostra quais campanhas trazem cliente, não só clique.</p>
             <div class="mini vidro">
               <span class="n-icone" aria-hidden="true"><span class="mk"><span class="num">24/7</span></span></span>
@@ -749,7 +769,7 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
       </div>
       <div class="card mail" id="mail">
         <div class="h">
-          <div class="lbl">e-mail do agente</div>
+          <div class="lbl">e-mail do agente <span class="chip">exemplo</span></div>
           <div class="subj">Pedido de verba · Conquista + Preço</div>
         </div>
         <div class="body">
@@ -827,6 +847,7 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
           <textarea id="lead-mensagem" name="mensagem"></textarea>
         </div>
         <button type="submit" class="btn cta big">Deixar meu contato</button>
+        <p class="lead-consent">Ao enviar, você concorda com a nossa <a href="/privacidade" target="_blank" rel="noopener">Política de Privacidade</a> e autoriza o contato pelo e-mail e WhatsApp informados.</p>
         <p class="msg" id="lead-msg" role="status" aria-live="polite"></p>
       </form>
     </div>
@@ -842,16 +863,30 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
 </section>
 </main>
 
-<footer>
-  <div class="rod-marca"><a class="mk" href="#topo" aria-label="Agência 24/7, voltar ao topo"><span class="num">24/7</span></a><span>Mídia paga, dados e agentes de IA</span></div>
-  <div class="rod-links" role="navigation" aria-label="Rodapé">
-    <a href="#solucoes">Soluções</a><a href="#operacao">Como funciona</a><a href="#contato">Contato</a>
+<footer role="contentinfo">
+  <div class="rod-marca">
+    <a class="mk" href="#topo" aria-label="Agência 24/7, voltar ao topo"><span class="num">24/7</span></a>
+    <span>Sua mídia paga trabalhando enquanto você dorme.</span>
+  </div>
+  <div class="rod-contato">
     <a href="#" id="zap-rodape" target="_blank" rel="noopener">WhatsApp</a>
-    <a href="#" id="insta-link" target="_blank" rel="noopener">Instagram</a>
-    <a href="#" id="privacidade-link">Política de privacidade</a>
+    <a href="mailto:contato@agencia24por7.com">contato@agencia24por7.com</a>
+    <a href="https://www.instagram.com/sou24por7" id="insta-link" target="_blank" rel="noopener">@sou24por7</a>
+  </div>
+  <div class="rod-links" role="navigation" aria-label="Rodapé">
+    <a href="#solucoes">Soluções</a>
+    <a href="#operacao">Como funciona</a>
+    <a href="#contato">Contato</a>
+  </div>
+  <div class="rod-legal">
+    <span class="rod-copy"></span>
+    <a href="/privacidade" id="privacidade-link">Política de Privacidade</a>
     <a href="/exclusao-de-dados">Exclusão de dados</a>
   </div>
-  <span class="rod-copy">© 2026 Agência 24/7</span>
+  <!-- Ponto de inserção futuro: razão social, CNPJ e endereço.
+       Descomentar quando a empresa estiver constituída.
+       <p class="rod-empresa">Razão Social · CNPJ 00.000.000/0001-00 · Endereço</p>
+  -->
 </footer>
 
 <script>
@@ -860,7 +895,7 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
   var NUMERO = "5581992944339";
   var MENSAGEM = "Oi! Quero falar sobre a gestão da minha mídia.";
   var FORMULARIO = "#lead-form";
-  var INSTAGRAM = "";
+  var INSTAGRAM = "https://www.instagram.com/sou24por7";
   var PRIVACIDADE = "/privacidade";
   var link = "https://wa.me/" + NUMERO + "?text=" + encodeURIComponent(MENSAGEM);
   ["zap-topo", "zap-hero", "zap-fim", "zap-rodape"].forEach(function (id) {
@@ -874,6 +909,8 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
   var priv = document.getElementById("privacidade-link"); if (priv) priv.href = PRIVACIDADE;
   var form = document.getElementById("form-link");
   if (form) form.href = FORMULARIO;
+  var copy = document.querySelector(".rod-copy");
+  if (copy) copy.textContent = "\u00A9 " + new Date().getFullYear() + " Agência 24/7";
 
   /* Feed "operação de hoje": mesma lógica do original */
   var eventos = [
@@ -911,6 +948,7 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
   if (reduz) return;
   var i = eventos.length;
   setInterval(function () {
+    if (document.hidden) return;
     var e = eventos[i % eventos.length];
     i++;
     alvo.appendChild(linha(e, 0));
@@ -994,27 +1032,10 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
 
 
 
-/* Animação do alfinete em loop (WebP animado embutido, ciclo de ~6,4 s que emenda o fim no começo).
-   O rótulo do negócio entra quando o prédio fica de pé e sai antes da mão voltar; o nome alterna a cada ciclo.
-   Com "reduzir movimento", fica a imagem final parada com o rótulo. */
-var PIN_CAPA = "assets/pin-capa.webp";
+/* Pin-video: poster estatico com rotulo sempre visivel */
 (function () {
-  var fig = document.querySelector(".pin-video"), img = document.getElementById("pin-anim"), nome = document.getElementById("pin-nome");
-  if (!fig || !img || !nome) return;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { img.src = PIN_CAPA; fig.classList.add("mostra"); return; }
-  var NOMES = ["Sua empresa", "Sua clínica", "Sua loja", "Seu escritório", "Seu restaurante"], n = 0;
-  var CICLO = 5800, ENTRA = 1600, SAI = 5150, t0 = 0;
-  function quadro(agora) {
-    if (!t0) t0 = agora;
-    var t = (agora - t0) % CICLO, vis = t >= ENTRA && t < SAI;
-    if (vis !== fig.classList.contains("mostra")) {
-      fig.classList.toggle("mostra", vis);
-      if (!vis) nome.textContent = NOMES[++n % NOMES.length];
-    }
-    requestAnimationFrame(quadro);
-  }
-  function inicia() { requestAnimationFrame(quadro); }
-  if (img.complete) inicia(); else img.addEventListener("load", inicia, { once: true });
+  var fig = document.querySelector(".pin-video");
+  if (fig) fig.classList.add("mostra");
 })();
 
 /* Menu do celular */
@@ -1100,6 +1121,20 @@ var PIN_CAPA = "assets/pin-capa.webp";
     pares.forEach(function (el) { var p = +el.dataset.p; el.style.translate = (-x * p) + "px " + (-y * p) + "px"; });
     cenas.forEach(function (c) { c.style.transform = "translate(" + (x * 14) + "px," + (y * 10) + "px)"; });
   }, { passive: true });
+})();
+
+/* FAB condicional: esconde quando um CTA primario grande esta visivel */
+(function () {
+  var fab = document.getElementById("wa-fab");
+  if (!fab || !("IntersectionObserver" in window)) return;
+  var ctas = document.querySelectorAll(".btn.cta.big");
+  if (!ctas.length) return;
+  var visiveis = 0;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { visiveis += e.isIntersecting ? 1 : -1; });
+    fab.style.display = visiveis > 0 ? "none" : "";
+  }, { threshold: 0.1 });
+  ctas.forEach(function (el) { io.observe(el); });
 })();
 </script>
 
