@@ -427,9 +427,9 @@ button.btn.demo{cursor:pointer}
   .brilho-cel{display:none}
   .hero{padding-top:47svh;padding-bottom:24px}
   /* Notificacao: balao ancorado perto do celular na foto */
-  .notif{position:absolute;z-index:5;top:max(95px, calc(47svh - 130px));left:7%;width:86%;padding:12px 14px;border-radius:22px;
+  .notif{position:absolute;z-index:5;left:7%;width:86%;padding:12px 14px;border-radius:22px;
     transform-origin:75% 100%;animation:notif-entra .35s cubic-bezier(.2,.8,.2,1) forwards}
-  .notif::after{content:"";position:absolute;bottom:-8px;right:18%;width:16px;height:16px;background:inherit;border:inherit;border-top:0;border-left:0;transform:rotate(45deg);border-radius:0 0 4px 0;clip-path:polygon(0 0,100% 0,100% 100%)}
+  .notif::after{content:"";position:absolute;bottom:-8px;left:var(--rabicho-pos,75%);transform:translateX(-50%) rotate(45deg);width:16px;height:16px;background:inherit;border:inherit;border-top:0;border-left:0;border-radius:0 0 4px 0;clip-path:polygon(0 0,100% 0,100% 100%)}
   .notif .n-corpo{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px}
   .notif .n-topo{display:contents}
   .notif .n-icone{width:38px;height:38px;--mark:11px;grid-column:1;grid-row:1/3}
@@ -1172,6 +1172,73 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
   /* No mobile, tambem observa o hero inteiro para esconder o FAB enquanto ele estiver na tela */
   var hero = document.getElementById("topo");
   if (hero && window.matchMedia("(max-width:760px)").matches) io.observe(hero);
+})();
+/* Posiciona a notificacao mobile em relacao ao celular na foto */
+(function () {
+  if (!window.matchMedia("(max-width:760px)").matches) return;
+  var notif = document.querySelector(".notif");
+  var hero = document.querySelector(".hero");
+  if (!notif || !hero) return;
+
+  /* Posicao do centro do celular na imagem original (% da largura e altura) */
+  var CEL_X = 0.635;
+  var CEL_Y = 0.35;
+  /* Dimensoes da imagem original */
+  var IMG_W = 2560;
+  var IMG_H = 1429;
+  var IMG_RATIO = IMG_W / IMG_H;
+
+  function posicionar() {
+    /* A .cena tem position:fixed, inset:-24px, background-size:cover, background-position:68% 20% */
+    var vw = window.innerWidth + 48; /* inset:-24px em cada lado */
+    var vh = window.innerHeight + 48;
+    var escala, offX, offY;
+
+    if (vw / vh > IMG_RATIO) {
+      /* Imagem mais larga que a viewport: escala pela largura */
+      escala = vw / IMG_W;
+      var imgH = IMG_H * escala;
+      offX = 0;
+      offY = (vh - imgH) * 0.20; /* background-position-y: 20% */
+    } else {
+      /* Imagem mais alta: escala pela altura */
+      escala = vh / IMG_H;
+      var imgW = IMG_W * escala;
+      offX = (vw - imgW) * 0.68; /* background-position-x: 68% */
+      offY = 0;
+    }
+
+    /* Posicao do celular em pixels da viewport (ajustar pelo inset -24px) */
+    var celTop = offY + CEL_Y * IMG_H * escala - 24;
+
+    /* Borda inferior do balao = 12px acima do topo do celular */
+    var notifH = notif.offsetHeight;
+    var targetTop = celTop - notifH - 12;
+
+    /* Limites: min 16px abaixo do menu (nav bottom ~79px), min 16px acima do card hero */
+    var menuBottom = 95; /* nav bottom com margem */
+    var heroCard = hero.querySelector(".card");
+    var cardTop = heroCard ? heroCard.getBoundingClientRect().top : window.innerHeight;
+    var maxTop = cardTop - notifH - 16;
+
+    targetTop = Math.max(menuBottom, Math.min(targetTop, maxTop));
+
+    notif.style.top = targetTop + "px";
+
+    /* Rabicho: alinhar ao centro do celular */
+    var celLeft = offX + CEL_X * IMG_W * escala - 24;
+    var notifLeft = window.innerWidth * 0.07; /* left:7% */
+    var notifWidth = window.innerWidth * 0.86; /* width:86% */
+    var rabichoPos = ((celLeft - notifLeft) / notifWidth) * 100;
+    rabichoPos = Math.max(10, Math.min(90, rabichoPos));
+    notif.style.setProperty("--rabicho-pos", rabichoPos + "%");
+  }
+
+  function raf() { requestAnimationFrame(posicionar); }
+  window.addEventListener("load", raf);
+  window.addEventListener("resize", raf);
+  window.addEventListener("orientationchange", raf);
+  raf();
 })();
 </script>
 
