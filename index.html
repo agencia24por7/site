@@ -618,6 +618,7 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
     <figcaption>Seu negócio no mapa de <b>quem procura</b>.</figcaption>
   </figure>
 
+  <!-- Fallback sem JS: valores de AVISOS[0]. Se editar AVISOS[], atualize aqui tambem. -->
   <article class="notif vidro entra par" data-p="16" style="animation-delay:.45s" aria-label="Exemplos de avisos do agente" aria-live="polite">
     <div class="n-corpo">
     <div class="n-topo">
@@ -948,6 +949,7 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
   if (reduz) return;
   var i = eventos.length;
   setInterval(function () {
+    if (document.hidden) return;
     var e = eventos[i % eventos.length];
     i++;
     alvo.appendChild(linha(e, 0));
