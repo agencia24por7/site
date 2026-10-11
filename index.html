@@ -123,6 +123,7 @@ a{color:inherit;text-decoration:none}
 
 /* Vidro */
 .vidro{background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.015) 40%),var(--deserto-vidro);border:1px solid var(--deserto-borda);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),var(--deserto-sombra);backdrop-filter:blur(22px) saturate(125%);-webkit-backdrop-filter:blur(22px) saturate(125%)}
+.vidro:not(nav):not(.notif){backdrop-filter:blur(12px) saturate(120%);-webkit-backdrop-filter:blur(12px) saturate(120%)}
 
 /* Nav */
 nav{position:sticky;top:14px;z-index:20;margin:14px auto 0;width:min(1320px,calc(100% - 28px));display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 8px 8px 22px;border-radius:999px}
@@ -442,7 +443,15 @@ button.btn.demo{cursor:pointer}
   .cena{background-position:70% 0}
   .pin-video img{object-position:50% 30%}
   .pin-rotulo{top:3%}
+  .par{translate:none!important;transition:none!important}
+  .vidro{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(12,20,16,.82);border:1px solid var(--deserto-borda);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),var(--deserto-sombra)}
+  [data-tema="noite"] .vidro{background:rgba(6,10,18,.85)}
+  nav.vidro,.notif.vidro{backdrop-filter:blur(10px) saturate(120%);-webkit-backdrop-filter:blur(10px) saturate(120%);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.01) 40%),var(--deserto-vidro)}
+  .veu{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(6,12,10,.7)}
+  .et-bt{backdrop-filter:none;-webkit-backdrop-filter:none}
+  .btn.sec{backdrop-filter:none;-webkit-backdrop-filter:none}
 }
+@media (pointer:coarse){.par{translate:none!important;transition:none!important}}
 
 /* Rótulo preso ao prédio do vídeo: aparece quando ele termina de subir */
 .pin-rotulo{position:absolute;z-index:2;left:50%;top:7%;transform:translate(-50%,6px);display:flex;align-items:center;gap:9px;max-width:88%;padding:8px 12px 8px 10px;border-radius:16px;background:rgba(8,12,18,.62);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;transition:opacity .5s ease,transform .5s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
@@ -462,6 +471,7 @@ button.btn.demo{cursor:pointer}
 .mosaico .card{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
 .mosaico .card:hover{transform:translateY(-4px)}
 .par{transition:translate .3s ease-out}
+#solucoes,#operacao,#comecar,#contato{content-visibility:auto;contain-intrinsic-size:auto 800px}
 
 @media (max-width:420px){#tema span{display:none}#tema{min-width:0}nav{padding-left:16px}}
 
@@ -1115,11 +1125,16 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
 
   var pares = document.querySelectorAll(".par");
   var cenas = document.querySelectorAll(".cena, .brilho-cel");
+  var parPend = false;
   window.addEventListener("pointermove", function (e) {
     if (e.pointerType !== "mouse") return;
-    var x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
-    pares.forEach(function (el) { var p = +el.dataset.p; el.style.translate = (-x * p) + "px " + (-y * p) + "px"; });
-    cenas.forEach(function (c) { c.style.transform = "translate(" + (x * 14) + "px," + (y * 10) + "px)"; });
+    var mx = e.clientX / innerWidth - 0.5, my = e.clientY / innerHeight - 0.5;
+    if (parPend) return; parPend = true;
+    requestAnimationFrame(function () {
+      parPend = false;
+      pares.forEach(function (el) { var p = +el.dataset.p; el.style.translate = (-mx * p) + "px " + (-my * p) + "px"; });
+      cenas.forEach(function (c) { c.style.transform = "translate(" + (mx * 14) + "px," + (my * 10) + "px)"; });
+    });
   }, { passive: true });
 })();
 
