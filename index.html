@@ -513,8 +513,11 @@ button.btn.demo{cursor:pointer}
 /* ===== Balão de chat / assistente SDR digital ===== */
 .wa-fab{position:fixed; right:20px; bottom:20px; z-index:60; width:60px; height:60px; border-radius:50%;
   background:var(--green); display:flex; align-items:center; justify-content:center; cursor:pointer;
-  box-shadow:0 6px 24px rgba(0,255,157,.35); border:0; transition:transform .15s ease}
-.wa-fab:hover{transform:scale(1.06)}
+  box-shadow:0 6px 24px rgba(0,255,157,.35); border:0;
+  opacity:0; pointer-events:none; transform:translateY(8px);
+  transition:opacity .2s ease, transform .2s ease}
+.wa-fab.visivel{opacity:1; pointer-events:auto; transform:translateY(0)}
+.wa-fab.visivel:hover{transform:scale(1.06)}
 .wa-fab svg{width:28px; height:28px}
 .wa-fab .wa-dot{position:absolute; top:4px; right:4px; width:12px; height:12px; border-radius:50%;
   background:#ff5b5b; border:2px solid var(--ground); display:none}
@@ -1151,27 +1154,53 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
   }, { passive: true });
 })();
 
-/* FAB condicional: esconde quando um CTA primario esta visivel */
+/* FAB condicional: escondido por padrao, aparece apos o hero sair da tela */
 (function () {
   var fab = document.getElementById("wa-fab");
-  if (!fab || !("IntersectionObserver" in window)) return;
+  if (!fab) return;
   var ctas = document.querySelectorAll(".btn.cta.big");
-  var menuZap = document.querySelector(".menu-cel a[href*='solucoes']");
-  var visiveis = new Set();
-  function atualiza() {
-    fab.style.opacity = visiveis.size > 0 ? "0" : "";
-    fab.style.pointerEvents = visiveis.size > 0 ? "none" : "";
-  }
-  var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) {
-      if (e.isIntersecting) visiveis.add(e.target); else visiveis.delete(e.target);
-    });
-    atualiza();
-  }, { threshold: 0.5 });
-  ctas.forEach(function (el) { io.observe(el); });
-  /* No mobile, tambem observa o hero inteiro para esconder o FAB enquanto ele estiver na tela */
   var hero = document.getElementById("topo");
-  if (hero && window.matchMedia("(max-width:760px)").matches) io.observe(hero);
+  var mobile = window.matchMedia("(max-width:760px)").matches;
+  var visiveis = new Set();
+  var scrollPend = false;
+
+  function checar() {
+    /* getBoundingClientRect: estado imediato sem esperar o observer */
+    var esconder = false;
+    ctas.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      var visivel = r.top < innerHeight && r.bottom > 0 && (r.bottom - Math.max(r.top, 0)) / r.height >= 0.5;
+      if (visivel) esconder = true;
+    });
+    if (hero) {
+      var hr = hero.getBoundingClientRect();
+      if (hr.bottom > 0 && hr.top < innerHeight) esconder = true;
+    }
+    fab.classList.toggle("visivel", !esconder);
+  }
+
+  /* Observer para manter o estado atualizado */
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) visiveis.add(e.target); else visiveis.delete(e.target);
+      });
+      var heroVis = hero && visiveis.has(hero);
+      var ctaVis = false;
+      ctas.forEach(function (el) { if (visiveis.has(el)) ctaVis = true; });
+      fab.classList.toggle("visivel", !heroVis && !ctaVis);
+    }, { threshold: 0.5 });
+    ctas.forEach(function (el) { io.observe(el); });
+    if (hero) io.observe(hero);
+  }
+
+  /* Checagem sincrona no scroll, load e resize */
+  addEventListener("scroll", function () {
+    if (scrollPend) return; scrollPend = true;
+    requestAnimationFrame(function () { scrollPend = false; checar(); });
+  }, { passive: true });
+  addEventListener("resize", checar);
+  checar();
 })();
 /* Posiciona a notificacao mobile em relacao ao celular na foto */
 (function () {
