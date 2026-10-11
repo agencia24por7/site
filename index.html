@@ -306,7 +306,8 @@ footer{width:min(1320px,calc(100% - 28px));margin:0 auto 28px;padding:28px 0 14p
 @keyframes notif-entra{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
 
 /* Notificação viva: troca de conteúdo */
-.notif .n-corpo{transition:opacity .45s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+.notif .n-corpo{transition:opacity .35s ease,transform .35s cubic-bezier(.2,.8,.2,1)}
+.notif{min-height:var(--notif-h,auto)}
 .notif.troca .n-corpo{opacity:0;transform:translateY(8px)}
 
 /* Menu do celular */
@@ -1035,13 +1036,21 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
   ["mouseenter", "focusin"].forEach(function (ev) { card.addEventListener(ev, function () { pausa = true; }); });
   ["mouseleave", "focusout"].forEach(function (ev) { card.addEventListener(ev, function () { pausa = false; }); });
   var t = 0;
-  setInterval(function () {
-    if (pausa || document.hidden || document.body.dataset.videoTocando) return;
-    t += 100;
-    if (t === 4600) feito(true);
-    if (t === 6400) card.classList.add("troca");
-    if (t >= 6900) { t = 0; mostra((i + 1) % AVISOS.length); card.classList.remove("troca"); }
-  }, 100);
+  requestAnimationFrame(function() {
+    var maxH = 0;
+    AVISOS.forEach(function(a, idx) { mostra(idx); maxH = Math.max(maxH, card.scrollHeight); });
+    card.style.setProperty("--notif-h", maxH + "px");
+    mostra(0);
+  });
+  setTimeout(function() {
+    setInterval(function () {
+      if (pausa || document.hidden || document.body.dataset.videoTocando) return;
+      t += 100;
+      if (t === 3200) feito(true);
+      if (t === 3650) card.classList.add("troca");
+      if (t >= 4000) { t = 0; mostra((i + 1) % AVISOS.length); card.classList.remove("troca"); }
+    }, 100);
+  }, 800);
 })();
 
 
