@@ -125,9 +125,6 @@ a{color:inherit;text-decoration:none}
 .vidro{background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.015) 40%),var(--deserto-vidro);border:1px solid var(--deserto-borda);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),var(--deserto-sombra);backdrop-filter:blur(22px) saturate(125%);-webkit-backdrop-filter:blur(22px) saturate(125%)}
 /* Desktop: blur 22px somente no menu e na notificacao; resto em 12px ou sem blur */
 .vidro:not(nav):not(.notif){backdrop-filter:blur(12px) saturate(120%);-webkit-backdrop-filter:blur(12px) saturate(120%)}
-/* Superficies sem blur (fundo opaco): mini-cards, pin-rotulo, pin-video figcaption, btn.sec */
-.mini.vidro,.pin-rotulo,.pin-video figcaption{backdrop-filter:none;-webkit-backdrop-filter:none}
-.btn.sec{backdrop-filter:none;-webkit-backdrop-filter:none}
 
 /* Nav */
 nav{position:sticky;top:14px;z-index:20;margin:14px auto 0;width:min(1320px,calc(100% - 28px));display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 8px 8px 22px;border-radius:999px}
@@ -144,7 +141,7 @@ nav .mk{--mark:22px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:999px;border:1px solid transparent;font:700 14px "Nunito",sans-serif;cursor:pointer;white-space:nowrap;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
 .btn:hover{transform:translateY(-2px)}
 .btn.cta{background:var(--deserto-cta);color:var(--deserto-cta-txt);box-shadow:var(--deserto-cta-brilho)}
-.btn.sec{background:var(--deserto-pilula);color:var(--deserto-txt);border-color:rgba(255,255,255,.3);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.btn.sec{background:var(--deserto-pilula);color:var(--deserto-txt);border-color:rgba(255,255,255,.3)}
 .btn.sec:hover{border-color:rgba(255,255,255,.55)}
 .btn.big{padding:15px 24px;font-size:15px}
 #tema{min-width:92px}
@@ -292,6 +289,7 @@ footer{width:min(1320px,calc(100% - 28px));margin:0 auto 28px;padding:28px 0 14p
 .et-rot{margin:0;font-size:12.5px;font-weight:700;color:var(--deserto-txt-3)}
 .et-lado > p:not(.et-rot){margin:0;color:var(--deserto-txt-2);font-size:15px}
 .mini{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;margin-top:auto;padding:12px 14px;border-radius:20px}
+.mini.vidro{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--deserto-vidro-forte)}
 .mini .n-icone{width:40px;height:40px;--mark:12px}
 .mini b{display:block;font-size:13.5px}
 .mini b + span{display:block;font-size:13px;color:var(--deserto-txt-2)}
@@ -339,7 +337,7 @@ button.btn.demo{cursor:pointer}
 .pin-video{position:absolute;z-index:4;margin:0;overflow:hidden;border-radius:28px;width:min(280px,calc(var(--ela-x) - var(--cont-l) - 494px));aspect-ratio:9/16;left:calc(var(--ela-x) - min(280px,calc(var(--ela-x) - var(--cont-l) - 494px)));bottom:max(24px,calc(50vh - 0.43 * var(--foto-h)));padding:0;isolation:isolate;-webkit-mask-image:-webkit-radial-gradient(white,black)}
 .pin-video:not([data-pronto]){display:none}
 .pin-video img{display:block;width:100%;height:100%;object-fit:cover}
-.pin-video figcaption{position:absolute;left:10px;right:60px;bottom:10px;padding:10px 12px;border-radius:18px;font-size:13px;line-height:1.3;color:var(--deserto-txt);background:rgba(8,12,18,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.16)}
+.pin-video figcaption{position:absolute;left:10px;right:60px;bottom:10px;padding:10px 12px;border-radius:18px;font-size:13px;line-height:1.3;color:var(--deserto-txt);background:rgba(8,12,18,.75);border:1px solid rgba(255,255,255,.16)}
 .pin-video figcaption b{color:#FF8CC0}
 
 
@@ -460,13 +458,11 @@ button.btn.demo{cursor:pointer}
   [data-tema="noite"] .vidro{background:rgba(6,10,18,.85)}
   nav.vidro,.notif.vidro{backdrop-filter:blur(10px) saturate(120%);-webkit-backdrop-filter:blur(10px) saturate(120%);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.01) 40%),var(--deserto-vidro)}
   .veu{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(6,12,10,.7)}
-  .et-bt{backdrop-filter:none;-webkit-backdrop-filter:none}
-  .btn.sec{backdrop-filter:none;-webkit-backdrop-filter:none}
 }
 @media (pointer:coarse){.par{translate:none!important;transition:none!important}}
 
 /* Rótulo preso ao prédio do vídeo: aparece quando ele termina de subir */
-.pin-rotulo{position:absolute;z-index:2;left:50%;top:7%;transform:translate(-50%,6px);display:flex;align-items:center;gap:9px;max-width:88%;padding:8px 12px 8px 10px;border-radius:16px;background:rgba(8,12,18,.62);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;transition:opacity .5s ease,transform .5s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
+.pin-rotulo{position:absolute;z-index:2;left:50%;top:7%;transform:translate(-50%,6px);display:flex;align-items:center;gap:9px;max-width:88%;padding:8px 12px 8px 10px;border-radius:16px;background:rgba(8,12,18,.82);border:1px solid rgba(255,255,255,.2);opacity:0;transition:opacity .5s ease,transform .5s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
 .pin-rotulo::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:calc(var(--linha,5%) * 9);background:linear-gradient(rgba(255,140,192,.9),rgba(255,140,192,0))}
 .pin-video.mostra .pin-rotulo{opacity:1;transform:translate(-50%,0)}
 .pin-rotulo .dot{width:9px;height:9px;border-radius:50%;background:#FF4F9A;box-shadow:0 0 10px #FF4F9A;flex:none}
