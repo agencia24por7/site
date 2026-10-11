@@ -610,7 +610,7 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
 
 
   <figure class="pin-video vidro" data-pronto aria-label="Vídeo: uma mão finca um alfinete no mapa e a sua empresa surge no ponto marcado, com o alcance se espalhando em volta.">
-    <img id="pin-anim" alt="" aria-hidden="true" src="assets/pin-anim.webp">
+    <img id="pin-anim" alt="" aria-hidden="true" src="assets/pin-capa.webp" width="540" height="960" loading="lazy">
     <div class="pin-rotulo" aria-hidden="true">
       <span class="dot"></span>
       <span class="pr-txt"><b id="pin-nome">Sua empresa</b><span>12 contatos esta semana · exemplo</span></span>
@@ -770,7 +770,7 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
       </div>
       <div class="card mail" id="mail">
         <div class="h">
-          <div class="lbl">e-mail do agente</div>
+          <div class="lbl">e-mail do agente <span class="chip">exemplo</span></div>
           <div class="subj">Pedido de verba · Conquista + Preço</div>
         </div>
         <div class="body">
@@ -1033,27 +1033,10 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
 
 
 
-/* Animação do alfinete em loop (WebP animado embutido, ciclo de ~6,4 s que emenda o fim no começo).
-   O rótulo do negócio entra quando o prédio fica de pé e sai antes da mão voltar; o nome alterna a cada ciclo.
-   Com "reduzir movimento", fica a imagem final parada com o rótulo. */
-var PIN_CAPA = "assets/pin-capa.webp";
+/* Pin-video: poster estatico com rotulo sempre visivel */
 (function () {
-  var fig = document.querySelector(".pin-video"), img = document.getElementById("pin-anim"), nome = document.getElementById("pin-nome");
-  if (!fig || !img || !nome) return;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { img.src = PIN_CAPA; fig.classList.add("mostra"); return; }
-  var NOMES = ["Sua empresa", "Sua clínica", "Sua loja", "Seu escritório", "Seu restaurante"], n = 0;
-  var CICLO = 5800, ENTRA = 1600, SAI = 5150, t0 = 0;
-  function quadro(agora) {
-    if (!t0) t0 = agora;
-    var t = (agora - t0) % CICLO, vis = t >= ENTRA && t < SAI;
-    if (vis !== fig.classList.contains("mostra")) {
-      fig.classList.toggle("mostra", vis);
-      if (!vis) nome.textContent = NOMES[++n % NOMES.length];
-    }
-    requestAnimationFrame(quadro);
-  }
-  function inicia() { requestAnimationFrame(quadro); }
-  if (img.complete) inicia(); else img.addEventListener("load", inicia, { once: true });
+  var fig = document.querySelector(".pin-video");
+  if (fig) fig.classList.add("mostra");
 })();
 
 /* Menu do celular */
