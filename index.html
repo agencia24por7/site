@@ -108,7 +108,7 @@ a{color:inherit;text-decoration:none}
 .cena.dia::after{background:linear-gradient(90deg,rgba(6,14,11,.5) 0%,rgba(6,14,11,.22) 38%,rgba(6,14,11,0) 56%),linear-gradient(0deg,rgba(6,14,11,.35),rgba(6,14,11,0) 30%)}
 .cena.noite::after{background:linear-gradient(90deg,rgba(2,5,10,.35),rgba(2,5,10,0) 50%)}
 /* Celular: a foto horizontal enquadrada nela */
-@media (max-width:760px){.cena{background-position:70% 0}}
+/* Mobile: ver bloco consolidado abaixo */
 
 /* Logotipo neon do site atual, mantido. De dia vira contorno colorido sobre o vidro claro. */
 .mk{font-family:"Space Mono",ui-monospace,monospace;font-weight:700;font-size:var(--mark,32px);line-height:1;text-transform:uppercase;white-space:nowrap;color:transparent;display:inline-block}
@@ -397,9 +397,7 @@ button.btn.demo{cursor:pointer}
   .feed{grid-column:auto}
   .feed .line{grid-template-columns:1fr;gap:3px;font-size:12px}
   .principios{grid-template-columns:1fr}
-  .fecho{grid-template-columns:1fr}
   .op-topo,.sol-topo{grid-template-columns:1fr}
-  .agente{justify-self:center}
   .ciclo{display:flex;flex-direction:column;gap:10px}
   .etapa{display:block}
   .ciclo::before,.ciclo::after{display:none}
@@ -442,6 +440,9 @@ button.btn.demo{cursor:pointer}
   .princ h3{font-size:16px}
   .princ p{font-size:13.5px}
   .et-painel{padding:16px}
+  .cena{background-position:70% 0}
+  .pin-video img{object-position:50% 30%}
+  .pin-rotulo{top:3%}
 }
 
 /* Rótulo preso ao prédio do vídeo: aparece quando ele termina de subir */
@@ -454,11 +455,6 @@ button.btn.demo{cursor:pointer}
 .pr-txt span{font-size:11.5px;color:var(--deserto-txt-2)}
 .pin-rotulo .chip{font-size:9.5px;padding:2px 6px}
 .pin-video img{background:#0b1210}
-@media (max-width:760px){
-  .pin-video img{object-position:50% 30%}
-  .pin-rotulo{top:3%}
-}
-
 /* Entrada e movimento */
 .entra{opacity:0;transform:translateY(24px);animation:entra .9s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes entra{to{opacity:1;transform:none}}
