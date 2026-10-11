@@ -569,7 +569,7 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
   <div class="acoes-nav">
     <button class="btn sec" id="tema" type="button"></button>
     <button class="btn sec menu-bt" id="menu-bt" type="button" aria-expanded="false" aria-controls="menu-cel">Menu</button>
-    <a class="btn cta" id="zap-topo" href="#" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="btn sec" id="zap-topo" href="#" target="_blank" rel="noopener">WhatsApp</a>
   </div>
 </nav>
 <div class="menu-cel vidro" id="menu-cel" hidden>
@@ -634,7 +634,7 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
             <h3>Anúncios que melhoram sozinhos, todos os dias</h3>
             <p>Gestão de Meta Ads e Google Ads com agentes lendo os números diariamente, dentro de uma estratégia e de limites de verba combinados com você antes.</p>
             <ul><li>Estratégia, verba e limites de risco definidos juntos no início</li><li>Otimização diária: o que não traz retorno é pausado, o que funciona ganha espaço</li><li>Relatório semanal em linguagem simples, com o que foi feito e por quê</li></ul>
-            <a class="btn cta" href="#" data-zap="Oi! Quero conversar sobre Tráfego Pago (Ads)." target="_blank" rel="noopener">Conversar sobre Ads</a>
+            <a class="btn sec" href="#" data-zap="Oi! Quero conversar sobre Tráfego Pago (Ads)." target="_blank" rel="noopener">Conversar sobre Ads</a>
           </div>
           <div class="et-lado">
             <p class="et-rot">O agente nesta etapa</p>
@@ -657,7 +657,7 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
             <h3>Páginas feitas para transformar clique em contato</h3>
             <p>Sites e landing pages rápidos no celular, pensados para cada campanha e já ligados ao WhatsApp, ao agente de atendimento e ao CRM.</p>
             <ul><li>Página desenhada para a oferta e o público da campanha</li><li>Formulário e botão de WhatsApp integrados ao seu funil</li><li>Testes entre versões para descobrir o que converte mais</li></ul>
-            <a class="btn cta" href="#" data-zap="Oi! Quero conversar sobre Sites e Landing Pages." target="_blank" rel="noopener">Conversar sobre sites</a>
+            <a class="btn sec" href="#" data-zap="Oi! Quero conversar sobre Sites e Landing Pages." target="_blank" rel="noopener">Conversar sobre sites</a>
           </div>
           <div class="et-lado">
             <p class="et-rot">O agente nesta etapa</p>
@@ -680,7 +680,7 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
             <h3>Ninguém fica sem resposta, nem de madrugada</h3>
             <p>Agentes de IA que atendem no seu site e no seu WhatsApp, a qualquer hora, e passam a conversa para uma pessoa do seu time quando é a hora certa.</p>
             <ul><li>Resposta em segundos no site e no WhatsApp, 24 horas por dia</li><li>Perguntas de qualificação combinadas com você</li><li>Conversa entregue ao seu time com um resumo do que o cliente quer</li></ul>
-            <a class="btn cta" href="#" data-zap="Oi! Quero conversar sobre Agentes de Atendimento no site e no WhatsApp." target="_blank" rel="noopener">Conversar sobre agentes</a>
+            <a class="btn sec" href="#" data-zap="Oi! Quero conversar sobre Agentes de Atendimento no site e no WhatsApp." target="_blank" rel="noopener">Conversar sobre agentes</a>
           </div>
           <div class="et-lado">
             <p class="et-rot">O agente nesta etapa</p>
@@ -703,7 +703,7 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
             <h3>Seu funil de vendas organizado no RD Station</h3>
             <p>Implantação do RD Station CRM configurado para a sua venda: etapas do funil, origem de cada contato e o caminho de volta dos dados para a mídia.</p>
             <ul><li>Funil montado com as etapas reais da sua venda</li><li>Contatos do site, do WhatsApp e dos anúncios entrando sozinhos</li><li>Dados de venda voltando para os anúncios, que aprendem com quem compra de verdade</li></ul>
-            <a class="btn cta" href="#" data-zap="Oi! Quero conversar sobre a implantação do RD Station CRM." target="_blank" rel="noopener">Conversar sobre CRM</a>
+            <a class="btn sec" href="#" data-zap="Oi! Quero conversar sobre a implantação do RD Station CRM." target="_blank" rel="noopener">Conversar sobre CRM</a>
           </div>
           <div class="et-lado">
             <p class="et-rot">O agente nesta etapa</p>
@@ -1103,6 +1103,20 @@ var PIN_CAPA = "assets/pin-capa.webp";
     pares.forEach(function (el) { var p = +el.dataset.p; el.style.translate = (-x * p) + "px " + (-y * p) + "px"; });
     cenas.forEach(function (c) { c.style.transform = "translate(" + (x * 14) + "px," + (y * 10) + "px)"; });
   }, { passive: true });
+})();
+
+/* FAB condicional: esconde quando um CTA primario grande esta visivel */
+(function () {
+  var fab = document.getElementById("wa-fab");
+  if (!fab || !("IntersectionObserver" in window)) return;
+  var ctas = document.querySelectorAll(".btn.cta.big");
+  if (!ctas.length) return;
+  var visiveis = 0;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { visiveis += e.isIntersecting ? 1 : -1; });
+    fab.style.display = visiveis > 0 ? "none" : "";
+  }, { threshold: 0.1 });
+  ctas.forEach(function (el) { io.observe(el); });
 })();
 </script>
 
