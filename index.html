@@ -547,28 +547,7 @@ button.btn.demo{cursor:pointer}
   text-decoration:none; font-weight:700; cursor:pointer; min-height:44px; text-align:center}
 .wa-panel .wa-close{margin-left:auto; cursor:pointer; color:var(--ink-2); font-size:20px; line-height:1;
   background:none; border:0; padding:4px}
-.wa-body{flex:1; overflow-y:auto; padding:14px; display:flex; flex-direction:column; gap:8px}
-.wa-msg{max-width:82%; padding:9px 12px; border-radius:10px; font-size:13.5px; line-height:1.42; white-space:pre-wrap}
-.wa-msg.bot{align-self:flex-start; background:var(--rule); color:var(--ink); border-bottom-left-radius:2px}
-.wa-msg.user{align-self:flex-end; background:var(--green); color:var(--ground); border-bottom-right-radius:2px}
-.wa-msg.typing{align-self:flex-start; background:var(--rule); color:var(--ink-3); font-style:italic}
-.wa-options{display:flex; flex-wrap:wrap; gap:6px; align-self:flex-start; max-width:92%; margin-top:-2px}
-.wa-option-btn{font-family:"IBM Plex Sans",sans-serif; font-size:12.5px; line-height:1.3; padding:7px 12px;
-  border-radius:14px; border:1px solid var(--green); background:transparent; color:var(--green); cursor:pointer;
-  transition:background .15s ease, color .15s ease}
-.wa-option-btn:hover{background:var(--green); color:var(--ground)}
-.wa-option-btn:disabled{opacity:.45; cursor:default}
-.wa-pre{padding:14px; display:grid; gap:10px; border-top:1px solid var(--rule)}
-.wa-pre input{width:100%; background:var(--ground); border:1px solid var(--rule); border-radius:4px;
-  color:var(--ink); font-family:"IBM Plex Sans",sans-serif; font-size:13.5px; padding:10px 12px}
-.wa-pre button{font-family:"Space Mono",ui-monospace,monospace; font-size:12px; letter-spacing:.05em;
-  padding:10px; border-radius:4px; border:0; background:var(--green); color:var(--ground); cursor:pointer}
-.wa-form{display:flex; gap:8px; padding:12px; border-top:1px solid var(--rule)}
-.wa-form input{flex:1; background:var(--ground); border:1px solid var(--rule); border-radius:20px;
-  color:var(--ink); font-family:"IBM Plex Sans",sans-serif; font-size:13.5px; padding:9px 14px}
-.wa-form button{width:38px; height:38px; border-radius:50%; border:0; background:var(--green);
-  color:var(--ground); cursor:pointer; display:flex; align-items:center; justify-content:center; flex-shrink:0}
-.wa-form button:disabled{opacity:.5}
+.wa-body-simple{padding:16px}
 @media (max-width:480px){.wa-panel{right:10px; bottom:82px} .wa-fab{right:14px; bottom:14px}}
 </style>
 <!-- Google tag (gtag.js) - GA4 property da Agência 24/7 -->
@@ -1220,47 +1199,43 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
   }, { passive: true });
 })();
 
-/* FAB condicional: escondido por padrao, aparece apos o hero sair da tela */
+/* FAB condicional: visivel entre o hero e a secao de contato */
 (function () {
   var fab = document.getElementById("wa-fab");
-  if (!fab) return;
-  var ctas = document.querySelectorAll(".btn.cta.big");
+  if (!fab || !("IntersectionObserver" in window)) return;
   var hero = document.getElementById("topo");
-  var mobile = window.matchMedia("(max-width:760px)").matches;
-  var visiveis = new Set();
+  var contato = document.getElementById("contato");
+  var heroVis = true, contatoVis = false;
   var scrollPend = false;
 
-  function checar() {
-    /* getBoundingClientRect: estado imediato sem esperar o observer */
-    var esconder = false;
-    ctas.forEach(function (el) {
-      var r = el.getBoundingClientRect();
-      var visivel = r.top < innerHeight && r.bottom > 0 && (r.bottom - Math.max(r.top, 0)) / r.height >= 0.5;
-      if (visivel) esconder = true;
-    });
-    if (hero) {
-      var hr = hero.getBoundingClientRect();
-      if (hr.bottom > 0 && hr.top < innerHeight) esconder = true;
-    }
-    fab.classList.toggle("visivel", !esconder);
+  function atualiza() {
+    fab.classList.toggle("visivel", !heroVis && !contatoVis);
   }
 
-  /* Observer para manter o estado atualizado */
+  function checar() {
+    if (hero) {
+      var hr = hero.getBoundingClientRect();
+      heroVis = hr.bottom > 0 && hr.top < innerHeight;
+    }
+    if (contato) {
+      var cr = contato.getBoundingClientRect();
+      contatoVis = cr.top < innerHeight && cr.bottom > 0;
+    }
+    atualiza();
+  }
+
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
-        if (e.isIntersecting) visiveis.add(e.target); else visiveis.delete(e.target);
+        if (e.target === hero) heroVis = e.isIntersecting;
+        if (e.target === contato) contatoVis = e.isIntersecting;
       });
-      var heroVis = hero && visiveis.has(hero);
-      var ctaVis = false;
-      ctas.forEach(function (el) { if (visiveis.has(el)) ctaVis = true; });
-      fab.classList.toggle("visivel", !heroVis && !ctaVis);
-    }, { threshold: 0.5 });
-    ctas.forEach(function (el) { io.observe(el); });
+      atualiza();
+    }, { threshold: 0.1 });
     if (hero) io.observe(hero);
+    if (contato) io.observe(contato);
   }
 
-  /* Checagem sincrona no scroll, load e resize */
   addEventListener("scroll", function () {
     if (scrollPend) return; scrollPend = true;
     requestAnimationFrame(function () { scrollPend = false; checar(); });
@@ -1575,22 +1550,13 @@ var RELATORIO = {
     })
       .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
       .then(function () {
-        msg.textContent = "Recebemos seu contato — a gente te chama em breve!";
+        msg.textContent = "Recebemos seu contato. Uma pessoa do time te chama no WhatsApp em até 6h.";
         msg.className = "msg ok";
-        window.dispatchEvent(new CustomEvent("sdr247:novoLead", {
-          detail: { nome: dados.nome, telefone: dados.telefone, mensagem: dados.mensagem }
-        }));
         form.reset();
       })
       .catch(function () {
-        // Rede de segurança: se o backend ainda não estiver no ar, manda por e-mail direto.
-        var assunto = encodeURIComponent("Contato via site — " + (dados.nome || "sem nome"));
-        var corpo = encodeURIComponent(
-          "Nome: " + dados.nome + "\nE-mail: " + dados.email + "\nTelefone: " + dados.telefone + "\nMensagem: " + dados.mensagem
-        );
-        window.location.href = "mailto:contato@agencia24por7.com?subject=" + assunto + "&body=" + corpo;
-        msg.textContent = "Abrindo seu e-mail pra concluir o envio…";
-        msg.className = "msg ok";
+        msg.innerHTML = 'Não conseguimos enviar agora. <a href="https://wa.me/5581992944339?text=Oi!%20Vim%20pelo%20site%20da%2024%2F7%20e%20quero%20entender%20como%20voc%C3%AAs%20podem%20ajudar%20a%20minha%20empresa." target="_blank" rel="noopener" style="color:var(--deserto-destaque);text-decoration:underline">Falar com uma pessoa no WhatsApp</a>';
+        msg.className = "msg err";
       })
       .finally(function () {
         if (btn) { btn.disabled = false; btn.textContent = "Deixar meu contato"; }
@@ -1615,218 +1581,23 @@ var RELATORIO = {
     </div>
     <button class="wa-close" id="wa-close" aria-label="Fechar" type="button">&times;</button>
   </div>
-  <div class="wa-body" id="wa-body"></div>
-  <div class="wa-pre" id="wa-pre">
-    <input type="text" id="wa-nome" placeholder="Seu nome" autocomplete="name">
-    <input type="tel" id="wa-tel" placeholder="Seu WhatsApp (com DDD)" autocomplete="tel">
-    <button type="button" id="wa-iniciar">Começar conversa</button>
+  <div class="wa-body-simple">
     <a class="wa-zap-link" id="wa-zap-widget" href="https://wa.me/5581992944339?text=Oi!%20Vim%20pelo%20site%20da%2024%2F7%20e%20quero%20entender%20como%20voc%C3%AAs%20podem%20ajudar%20a%20minha%20empresa." target="_blank" rel="noopener">Falar com uma pessoa no WhatsApp</a>
   </div>
-  <form class="wa-form" id="wa-form" style="display:none">
-    <input type="text" id="wa-msg-input" placeholder="Digite sua mensagem…" autocomplete="off">
-    <button type="submit" aria-label="Enviar">&#10148;</button>
-  </form>
 </div>
 
 <script>
+/* Widget: abre/fecha o painel de contato */
 (function () {
-  var ENDPOINT = "https://hook.us2.make.com/q3e3k4kqwj8ygpl718atv2bh6lqdkkwn";
   var fab = document.getElementById("wa-fab");
   var panel = document.getElementById("wa-panel");
   var closeBtn = document.getElementById("wa-close");
-  var body = document.getElementById("wa-body");
-  var pre = document.getElementById("wa-pre");
-  var form = document.getElementById("wa-form");
-  var inputMsg = document.getElementById("wa-msg-input");
-  var inputNome = document.getElementById("wa-nome");
-  var inputTel = document.getElementById("wa-tel");
-  var btnIniciar = document.getElementById("wa-iniciar");
-  var dot = document.getElementById("wa-dot");
   if (!fab || !panel) return;
-
-  function sessionId() {
-    var k = "sdr247_session";
-    try {
-      var s = sessionStorage.getItem(k);
-      if (s) return s;
-      s = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (String(Date.now()) + Math.random());
-      sessionStorage.setItem(k, s);
-      return s;
-    } catch (e) { return String(Date.now()); }
-  }
-
-  function getLead() {
-    try { return JSON.parse(sessionStorage.getItem("sdr247_lead") || "{}"); } catch (e) { return {}; }
-  }
-  function setLead(l) {
-    try { sessionStorage.setItem("sdr247_lead", JSON.stringify(l)); } catch (e) {}
-  }
-
-  // Histórico da conversa (memória) — enviado em toda chamada pro Make, pra o
-  // agente nunca perder o contexto e ficar repetindo pergunta já respondida.
-  function getHistory() {
-    try { return JSON.parse(sessionStorage.getItem("sdr247_historico") || "[]"); } catch (e) { return []; }
-  }
-  function pushHistory(role, texto) {
-    try {
-      var h = getHistory();
-      h.push({ role: role, texto: texto });
-      if (h.length > 40) h = h.slice(h.length - 40);
-      sessionStorage.setItem("sdr247_historico", JSON.stringify(h));
-    } catch (e) {}
-  }
-  function formatarHistorico(hist) {
-    return hist.map(function (h) {
-      return (h.role === "bot" ? "Agente" : "Lead") + ": " + h.texto;
-    }).join("\n");
-  }
-
-  function addMsg(texto, quem) {
-    var el = document.createElement("div");
-    el.className = "wa-msg " + quem;
-    el.textContent = texto;
-    body.appendChild(el);
-    body.scrollTop = body.scrollHeight;
-    pushHistory(quem, texto);
-    return el;
-  }
-
-  function addTyping() {
-    var el = document.createElement("div");
-    el.className = "wa-msg bot typing";
-    el.textContent = "digitando…";
-    body.appendChild(el);
-    body.scrollTop = body.scrollHeight;
-    return el;
-  }
-
-  // Renderiza as opções sugeridas pelo agente (quando a pergunta é fechada)
-  // como botões clicáveis, em vez do lead ter que digitar a resposta.
-  function addOptions(options) {
-    if (!options || !options.length) return;
-    var wrap = document.createElement("div");
-    wrap.className = "wa-options";
-    options.forEach(function (opt) {
-      var texto = String(opt).trim();
-      if (!texto) return;
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "wa-option-btn";
-      btn.textContent = texto;
-      btn.addEventListener("click", function () {
-        var botoes = wrap.querySelectorAll(".wa-option-btn");
-        for (var i = 0; i < botoes.length; i++) botoes[i].disabled = true;
-        wrap.remove();
-        addMsg(texto, "user");
-        enviar(texto, "site-chat-balao");
-      });
-      wrap.appendChild(btn);
-    });
-    body.appendChild(wrap);
-    body.scrollTop = body.scrollHeight;
-  }
-
-  function abrirPainel() {
-    panel.classList.add("open");
-    if (dot) dot.classList.remove("show");
-  }
-  function fecharPainel() { panel.classList.remove("open"); }
-
   fab.addEventListener("click", function () {
-    if (panel.classList.contains("open")) { fecharPainel(); return; }
-    abrirPainel();
-    var lead = getLead();
-    if (lead.nome && lead.telefone && pre.style.display !== "none" && !body.children.length) {
-      pre.style.display = "none";
-      form.style.display = "flex";
-    }
+    panel.classList.toggle("open");
   });
-  closeBtn.addEventListener("click", fecharPainel);
-
-  function enviar(mensagem, origem) {
-    var lead = getLead();
-    if (!lead.nome || !lead.telefone) {
-      // Proteção extra: nunca manda mensagem pro agente sem nome + WhatsApp
-      // coletados antes — é isso que garante o lead cair certo no RD Station
-      // e a reunião poder ser confirmada de verdade.
-      pre.style.display = "flex";
-      form.style.display = "none";
-      abrirPainel();
-      return Promise.resolve();
-    }
-    var typingEl = addTyping();
-    return fetch(ENDPOINT, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        session_id: sessionId(),
-        name: lead.nome || "",
-        phone: lead.telefone || "",
-        message: mensagem,
-        history: getHistory(),
-        history_texto: formatarHistorico(getHistory()),
-        source: origem,
-        page_url: window.location.href
-      })
-    })
-      .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
-      .then(function (data) {
-        typingEl.remove();
-        addMsg((data && data.reply) || "Recebi sua mensagem! Já te retorno.", "bot");
-        addOptions(data && data.options);
-      })
-      .catch(function () {
-        typingEl.remove();
-        addMsg("Tivemos uma instabilidade agora — pode mandar de novo em alguns segundos? Se preferir, chama a gente direto pelo WhatsApp.", "bot");
-      });
-  }
-
-  btnIniciar.addEventListener("click", function () {
-    var nome = inputNome.value.trim();
-    var tel = inputTel.value.trim();
-    if (!nome || !tel) return;
-    setLead({ nome: nome, telefone: tel });
-    pre.style.display = "none";
-    form.style.display = "flex";
-    addMsg("Oi " + nome + "! Me conta o que você precisa. Posso te ajudar ou marcar uma conversa com o time.", "bot");
-    addOptions(["Conhecer mais", "Marcar reunião com o time"]);
-  });
-
-  form.addEventListener("submit", function (ev) {
-    ev.preventDefault();
-    var texto = inputMsg.value.trim();
-    if (!texto) return;
-    addMsg(texto, "user");
-    inputMsg.value = "";
-    enviar(texto, "site-chat-balao");
-  });
-
-  // Gatilho: quando o lead se cadastra pelo formulário de contato do site, o
-  // assistente já abre o balão e tenta puxar assunto pra marcar uma reunião —
-  // sem o visitante precisar clicar em nada.
-  window.addEventListener("sdr247:novoLead", function (ev) {
-    var d = ev.detail || {};
-    var nome = d.nome || "";
-    var telefone = d.telefone || "";
-    body.innerHTML = "";
-    if (dot) dot.classList.add("show");
-    if (nome && telefone) {
-      setLead({ nome: nome, telefone: telefone });
-      pre.style.display = "none";
-      form.style.display = "flex";
-      abrirPainel();
-      var mensagemInicial = "Acabei de me cadastrar pelo formulário do site." + (d.mensagem ? (" Mensagem: " + d.mensagem) : "");
-      enviar(mensagemInicial, "site-form-auto");
-    } else {
-      // Formulário sem telefone preenchido — não dá pra registrar o lead nem
-      // confirmar reunião sem WhatsApp, então pedimos aqui antes de tudo.
-      setLead({ nome: nome, telefone: "" });
-      if (inputNome) inputNome.value = nome;
-      pre.style.display = "flex";
-      form.style.display = "none";
-      abrirPainel();
-      if (inputTel) setTimeout(function () { inputTel.focus(); }, 200);
-    }
+  if (closeBtn) closeBtn.addEventListener("click", function () {
+    panel.classList.remove("open");
   });
 })();
 </script>
