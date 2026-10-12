@@ -1581,11 +1581,6 @@ var RELATORIO = {
       return;
     }
 
-    // Pixel do navegador — mesmo eventId da chamada de servidor, pra deduplicar.
-    if (window.fbq) fbq("track", "Lead", { content_name: "Formulário — Landing Page" }, { eventID: eventId });
-    // Conversão do Google Ads — acionada no momento do clique/envio do formulário.
-    if (window.gtag) gtag("event", "conversion", { "send_to": "AW-18456597202/hLl8CK7V1vscENKl5eBE" });
-
     if (btn) { btn.disabled = true; btn.textContent = "Enviando…"; }
     msg.textContent = "";
     msg.className = "msg";
@@ -1597,6 +1592,9 @@ var RELATORIO = {
     })
       .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
       .then(function () {
+        // Conversoes disparam somente apos sucesso da Cloud Function (2xx)
+        if (window.fbq) fbq("track", "Lead", { content_name: "Formulário — Landing Page" }, { eventID: eventId });
+        if (window.gtag) gtag("event", "conversion", { "send_to": "AW-18456597202/hLl8CK7V1vscENKl5eBE" });
         msg.textContent = "Recebemos seu contato. Uma pessoa do time te chama no WhatsApp em até 6h.";
         msg.className = "msg ok";
         form.reset();
