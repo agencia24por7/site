@@ -1250,27 +1250,35 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
   }, { passive: true });
 })();
 
-/* FAB condicional: visivel entre o hero e a secao de contato */
+/* FAB condicional: visivel entre o hero e a secao de contato.
+   IntersectionObserver como fonte principal; scroll+rAF como fallback. */
 (function () {
   var fab = document.getElementById("wa-fab");
   if (!fab) return;
   var hero = document.getElementById("topo");
   var contato = document.getElementById("contato");
-  var scrollPend = false;
+  var heroVis = true, contatoVis = false, scrollPend = false;
 
-  function checar() {
-    var heroVis = false, contatoVis = false;
-    if (hero) {
-      var hr = hero.getBoundingClientRect();
-      heroVis = hr.bottom > 0 && hr.top < innerHeight;
-    }
-    if (contato) {
-      var cr = contato.getBoundingClientRect();
-      contatoVis = cr.top < innerHeight && cr.bottom > 0;
-    }
-    fab.classList.toggle("visivel", !heroVis && !contatoVis);
+  function atualiza() { fab.classList.toggle("visivel", !heroVis && !contatoVis); }
+
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.target === hero) heroVis = e.isIntersecting;
+        else if (e.target === contato) contatoVis = e.isIntersecting;
+      });
+      atualiza();
+    }, { threshold: 0.05 });
+    if (hero) io.observe(hero);
+    if (contato) io.observe(contato);
   }
 
+  /* Fallback: scroll passive + rAF para ambientes sem IO ou com IO lento */
+  function checar() {
+    if (hero) { var hr = hero.getBoundingClientRect(); heroVis = hr.bottom > 0 && hr.top < innerHeight; }
+    if (contato) { var cr = contato.getBoundingClientRect(); contatoVis = cr.top < innerHeight && cr.bottom > 0; }
+    atualiza();
+  }
   addEventListener("scroll", function () {
     if (scrollPend) return; scrollPend = true;
     requestAnimationFrame(function () { scrollPend = false; checar(); });
