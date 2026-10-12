@@ -168,7 +168,7 @@ html,body{overflow-x:clip}
 
 /* HERO: a foto é a protagonista. Título à esquerda; à direita ela lê no celular o pedido do agente,
    que aparece como uma notificação de vidro (fora do rosto e do celular). */
-.hero{min-height:calc(100svh - 72px);display:grid;grid-template-columns:minmax(0,470px) minmax(var(--pin-min-w),var(--pin-max-w)) 1fr;grid-template-rows:1fr auto;grid-template-areas:"card phone .""status status status";align-items:center;gap:var(--hero-gap);padding-block:24px 26px}
+.hero{min-height:calc(100svh - 72px);display:grid;grid-template-columns:minmax(0,470px) minmax(var(--pin-min-w),var(--pin-max-w)) 1fr;grid-template-rows:auto auto;grid-template-areas:"card phone .""status status status";align-items:end;gap:var(--hero-gap);padding-block:24px 26px;overflow:clip}
 .hero > .par-wrap{grid-area:card}
 .hero > .pin-video{grid-area:phone;position:relative;justify-self:center;align-self:end}
 .hero > .notif-wrap{position:absolute;z-index:5}
@@ -399,7 +399,6 @@ button.btn.demo{cursor:pointer}
 
 @media (min-width:1440px){
   .cena{background-position:55% center}
-  .hero > .pin-video{transform:translateY(clamp(100px,20vh,240px))}
 }
 @media (max-width:1439px){
   .hero{grid-template-columns:minmax(0,470px) 1fr;grid-template-rows:1fr auto auto;grid-template-areas:"card .""phone .""status status";gap:16px}
