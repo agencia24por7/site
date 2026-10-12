@@ -43,3 +43,8 @@ Tempo estimado: 15-20 min
 - [ ] Nenhum "Deserto Digital" visível
 - [ ] Nenhum travessão nos textos
 - [ ] Scroll horizontal: nenhum em 360px, 390px, 430px
+
+## 7. Hero no celular (3 min)
+- [ ] Card 3D (prédio) não cobre rosto, mãos nem celular da modelo
+- [ ] Headline + 2 CTAs inteiros na primeira dobra em 375x667 (iPhone SE)
+- [ ] Notificação (balão) não sobrepõe o rosto da modelo
