@@ -157,6 +157,7 @@ nav .mk{--mark:22px}
 .btn.sec{background:var(--deserto-pilula);color:var(--deserto-txt);border-color:rgba(255,255,255,.3)}
 .btn.sec:hover{border-color:rgba(255,255,255,.55)}
 .btn.big{padding:15px 24px;font-size:15px}
+.icone-zap{flex:none}
 #tema{min-width:92px}
 .dot{width:7px;height:7px;border-radius:50%;background:#00C36E;box-shadow:0 0 8px rgba(0,255,157,.9);animation:pulse 2.6s ease-in-out infinite;flex:none}
 [data-tema="noite"] .dot{background:#00ff9d}
@@ -443,18 +444,18 @@ button.btn.demo{cursor:pointer}
   .mini .chip{grid-column:2;justify-self:start}
   .btn{min-height:44px}
   .notif .btn{min-height:40px}
-  .pin-video{width:100%;aspect-ratio:4/5}
+  .hero > .pin-video{width:100%;aspect-ratio:4/5;justify-self:stretch}
   .feed-mais{display:inline-flex;align-items:center}
   .feed:not(.aberto) #feed-lines > :nth-child(n+5){display:none}
   .passos{grid-template-columns:1fr}
   .fecho .acoes .btn{width:100%;justify-content:center}
   .brilho-cel{display:none}
-  .hero{padding-top:47svh;padding-bottom:24px}
-  /* Notificacao: wrapper assume posicao absoluta, balao ocupa 100% */
-  .notif-wrap{position:absolute;z-index:5;left:7%;width:86%;top:max(95px, calc(47svh - 130px))}
-  .notif{position:relative;width:100%;padding:12px 14px;border-radius:22px;
-    transform-origin:75% 100%;animation:notif-entra .35s cubic-bezier(.2,.8,.2,1) forwards}
-  .notif::after{content:"";position:absolute;bottom:-8px;left:var(--rabicho-pos,75%);transform:translateX(-50%) rotate(45deg);width:16px;height:16px;background:inherit;border:inherit;border-top:0;border-left:0;border-radius:0 0 4px 0;clip-path:polygon(0 0,100% 0,100% 100%)}
+  /* Mobile: blocos empilhados com mesma largura e margens */
+  .hero{padding-top:clamp(120px, 35svh, 47svh);padding-bottom:24px;
+    grid-template-areas:"notif""card""phone""status"}
+  .hero > .notif-wrap{position:relative;left:auto;top:auto;grid-area:notif;width:100%;z-index:auto}
+  .notif{position:relative;width:100%;padding:12px 14px;border-radius:22px}
+  .notif::after{display:none}
   .notif .n-corpo{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px}
   .notif .n-topo{display:contents}
   .notif .n-icone{width:38px;height:38px;--mark:11px;grid-column:1;grid-row:1/3}
@@ -470,7 +471,7 @@ button.btn.demo{cursor:pointer}
   .princ h3{font-size:16px}
   .princ p{font-size:13.5px}
   .et-painel{padding:16px}
-  .cena{background-position:68% 20%;background-size:cover}
+  .cena{background-position:68% 15%;background-size:cover}
   .pin-video img{object-position:50% 30%}
   .pin-rotulo{top:3%}
   .par{translate:none!important;transition:none!important}
@@ -664,7 +665,7 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
     <h1>A agência de mídia AI-native que te ajuda a <strong>crescer</strong>.</h1>
     <p class="sub">Agentes de IA acompanham seus anúncios 24 horas por dia e otimizam as campanhas. Nossos especialistas validam cada mudança de estratégia.</p>
     <div class="acoes">
-      <a class="btn cta big" id="zap-hero" href="https://wa.me/5581992944339?text=Oi!%20Quero%20falar%20sobre%20a%20gest%C3%A3o%20da%20minha%20m%C3%ADdia." target="_blank" rel="noopener">Falar no WhatsApp<span class="so-desk"> com um humano</span></a>
+      <a class="btn cta big" id="zap-hero" href="https://wa.me/5581992944339?text=Oi!%20Quero%20falar%20sobre%20a%20gest%C3%A3o%20da%20minha%20m%C3%ADdia." target="_blank" rel="noopener" aria-label="Falar com um humano no WhatsApp"><svg class="icone-zap" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path fill="currentColor" d="M12 0C5.373 0 0 5.373 0 12c0 2.025.507 3.932 1.395 5.608L.05 23.708a.6.6 0 00.734.734l6.1-1.345A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.6a9.56 9.56 0 01-4.972-1.392l-.357-.213-3.69.813.827-3.632-.234-.372A9.565 9.565 0 012.4 12 9.6 9.6 0 0112 2.4 9.6 9.6 0 0121.6 12 9.6 9.6 0 0112 21.6z"/></svg>Falar com um humano</a>
       <a class="btn sec big" href="#solucoes">Conhecer as soluções</a>
     </div>
   </div>
@@ -895,7 +896,7 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
       <h2>Quer ver o que os nossos agentes têm a dizer sobre a <strong>sua conta</strong>?</h2>
       <p class="fecho-sub">Uma pessoa do nosso time responde. Sem robô na primeira conversa.</p>
       <div class="acoes">
-        <a class="btn cta big" id="zap-fim" href="https://wa.me/5581992944339?text=Oi!%20Quero%20falar%20sobre%20a%20gest%C3%A3o%20da%20minha%20m%C3%ADdia." target="_blank" rel="noopener">Falar no WhatsApp<span class="so-desk"> com um humano</span></a>
+        <a class="btn cta big" id="zap-fim" href="https://wa.me/5581992944339?text=Oi!%20Quero%20falar%20sobre%20a%20gest%C3%A3o%20da%20minha%20m%C3%ADdia." target="_blank" rel="noopener" aria-label="Falar com um humano no WhatsApp"><svg class="icone-zap" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path fill="currentColor" d="M12 0C5.373 0 0 5.373 0 12c0 2.025.507 3.932 1.395 5.608L.05 23.708a.6.6 0 00.734.734l6.1-1.345A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.6a9.56 9.56 0 01-4.972-1.392l-.357-.213-3.69.813.827-3.632-.234-.372A9.565 9.565 0 012.4 12 9.6 9.6 0 0112 2.4 9.6 9.6 0 0121.6 12 9.6 9.6 0 0112 21.6z"/></svg>Falar com um humano</a>
         <a class="btn sec big" id="form-link" href="#lead-form">Deixar meu contato</a>
       </div>
       <form class="lead-form" id="lead-form" novalidate>
@@ -1285,65 +1286,7 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
   addEventListener("resize", checar);
   checar();
 })();
-/* Posiciona o wrapper da notificacao mobile em relacao ao celular na foto */
-(function () {
-  if (!window.matchMedia("(max-width:760px)").matches) return;
-  var wrap = document.querySelector(".notif-wrap");
-  var notif = document.querySelector(".notif");
-  var hero = document.querySelector(".hero");
-  if (!wrap || !notif || !hero) return;
-
-  /* Posicao do centro do celular na imagem original (% da largura e altura) */
-  var CEL_X = 0.635;
-  var CEL_Y = 0.35;
-  /* Dimensoes da imagem original */
-  var IMG_W = 2560;
-  var IMG_H = 1429;
-  var IMG_RATIO = IMG_W / IMG_H;
-
-  function posicionar() {
-    /* A .cena tem position:fixed, inset:-24px, background-size:cover, background-position:68% 20% */
-    var vw = window.innerWidth + 48;
-    var vh = window.innerHeight + 48;
-    var escala, offX, offY;
-
-    if (vw / vh > IMG_RATIO) {
-      escala = vw / IMG_W;
-      offX = 0;
-      offY = (vh - IMG_H * escala) * 0.20;
-    } else {
-      escala = vh / IMG_H;
-      offX = (vw - IMG_W * escala) * 0.68;
-      offY = 0;
-    }
-
-    var celTop = offY + CEL_Y * IMG_H * escala - 24;
-    var notifH = notif.offsetHeight || wrap.offsetHeight;
-    var targetTop = celTop - notifH - 12;
-
-    var menuBottom = 95;
-    var heroCard = hero.querySelector(".card");
-    var cardTop = heroCard ? heroCard.getBoundingClientRect().top : window.innerHeight;
-    var maxTop = cardTop - notifH - 16;
-
-    targetTop = Math.max(menuBottom, Math.min(targetTop, maxTop));
-    wrap.style.top = targetTop + "px";
-
-    /* Rabicho: alinhar ao centro do celular */
-    var celLeft = offX + CEL_X * IMG_W * escala - 24;
-    var notifLeft = window.innerWidth * 0.07;
-    var notifWidth = window.innerWidth * 0.86;
-    var rabichoPos = ((celLeft - notifLeft) / notifWidth) * 100;
-    rabichoPos = Math.max(10, Math.min(90, rabichoPos));
-    wrap.style.setProperty("--rabicho-pos", rabichoPos + "%");
-  }
-
-  function raf() { requestAnimationFrame(posicionar); }
-  window.addEventListener("load", raf);
-  window.addEventListener("resize", raf);
-  window.addEventListener("orientationchange", raf);
-  raf();
-})();
+/* Notificacao mobile: no grid, sem posicionamento JS */
 </script>
 
 <script>
