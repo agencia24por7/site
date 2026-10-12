@@ -563,7 +563,6 @@ button.btn.demo{cursor:pointer}
 @media (max-width:480px){.wa-panel{right:10px; bottom:82px} .wa-fab{right:14px; bottom:14px}}
 </style>
 <!-- Google tag (gtag.js) - GA4 property da Agência 24/7 -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-HCG53EWM1E"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -578,9 +577,7 @@ button.btn.demo{cursor:pointer}
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};
 if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
+n.queue=[];}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '1842425873858751');
 fbq('track', 'PageView');
@@ -590,8 +587,42 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
 
-<!-- RD Station - script de rastreamento/loader -->
-<script type="text/javascript" async src="https://d335luupugsy2.cloudfront.net/js/loader-scripts/b0f17603-1ff4-4a81-a38c-b41a90aba0b5-loader.js" ></script>
+<script>
+/* Carregamento adiado dos rastreadores: stubs ja enfileiram eventos */
+(function(){
+  var loaded = false;
+  function loadTrackers(){
+    if(loaded) return; loaded = true;
+    /* gtag.js */
+    var g = document.createElement('script');
+    g.src = 'https://www.googletagmanager.com/gtag/js?id=G-HCG53EWM1E';
+    g.async = true;
+    document.head.appendChild(g);
+    /* fbevents.js */
+    var f = document.createElement('script');
+    f.src = 'https://connect.facebook.net/en_US/fbevents.js';
+    f.async = true;
+    document.head.appendChild(f);
+    /* RD Station */
+    var r = document.createElement('script');
+    r.src = 'https://d335luupugsy2.cloudfront.net/js/loader-scripts/b0f17603-1ff4-4a81-a38c-b41a90aba0b5-loader.js';
+    r.async = true;
+    document.head.appendChild(r);
+  }
+  /* (a) primeira interacao */
+  ['pointerdown','keydown','scroll'].forEach(function(evt){
+    addEventListener(evt, loadTrackers, {once:true, passive:true});
+  });
+  /* (b) load + idle com timeout 2s */
+  addEventListener('load', function(){
+    if('requestIdleCallback' in window){
+      requestIdleCallback(loadTrackers, {timeout:2000});
+    } else {
+      setTimeout(loadTrackers, 2000);
+    }
+  });
+})();
+</script>
 </head>
 <body>
 <div class="cena dia" aria-hidden="true"></div>
