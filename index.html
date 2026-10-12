@@ -337,6 +337,7 @@ button.btn.demo{cursor:pointer}
 .pin-video{position:absolute;z-index:4;margin:0;overflow:hidden;border-radius:28px;width:min(280px,calc(var(--ela-x) - var(--cont-l) - 494px));aspect-ratio:9/16;left:calc(var(--ela-x) - min(280px,calc(var(--ela-x) - var(--cont-l) - 494px)));bottom:max(24px,calc(50vh - 0.43 * var(--foto-h)));padding:0;isolation:isolate;-webkit-mask-image:-webkit-radial-gradient(white,black)}
 .pin-video:not([data-pronto]){display:none}
 .pin-video img{display:block;width:100%;height:100%;object-fit:cover}
+.pin-video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s ease}
 .pin-video figcaption{position:absolute;left:10px;right:60px;bottom:10px;padding:10px 12px;border-radius:18px;font-size:13px;line-height:1.3;color:var(--deserto-txt);background:rgba(8,12,18,.75);border:1px solid rgba(255,255,255,.16)}
 .pin-video figcaption b{color:#FF8CC0}
 
@@ -633,7 +634,11 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
 
 
   <figure class="pin-video vidro" data-pronto aria-label="Vídeo: uma mão finca um alfinete no mapa e a sua empresa surge no ponto marcado, com o alcance se espalhando em volta.">
-    <img id="pin-anim" alt="" aria-hidden="true" src="assets/pin-capa.webp" width="540" height="960" loading="lazy">
+    <img id="pin-poster" alt="" aria-hidden="true" src="assets/pin-capa.webp" width="540" height="960" loading="lazy">
+    <video id="pin-video" muted playsinline preload="none" width="432" height="768" aria-hidden="true">
+      <source src="assets/pin-loop.webm" type="video/webm">
+      <source src="assets/pin-loop.mp4" type="video/mp4">
+    </video>
     <div class="pin-rotulo" aria-hidden="true">
       <span class="dot"></span>
       <span class="pr-txt"><b id="pin-nome">Sua empresa</b><span>12 contatos esta semana · exemplo</span></span>
@@ -1066,10 +1071,54 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
 
 
 
-/* Pin-video: poster estatico com rotulo sempre visivel */
+/* Pin-video: video do predio 3D com poster como fallback */
 (function () {
   var fig = document.querySelector(".pin-video");
-  if (fig) fig.classList.add("mostra");
+  var vid = document.getElementById("pin-video");
+  if (!fig) return;
+  fig.classList.add("mostra");
+
+  /* prefers-reduced-motion: poster estatico, sem video */
+  if (!vid || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (vid) vid.remove();
+    return;
+  }
+
+  var primeiraVez = true;
+
+  /* Loop parcial: toca inteiro uma vez, depois repete a partir de 4.5s */
+  vid.addEventListener("ended", function () {
+    vid.currentTime = 4.5;
+    vid.play().catch(function () {});
+  });
+
+  /* Erro ou falha de play: remove o video, poster permanece */
+  vid.addEventListener("error", function () { vid.remove(); });
+
+  /* Ao comecar a tocar, revela o video sobre o poster */
+  vid.addEventListener("playing", function () {
+    vid.style.opacity = "1";
+  });
+
+  if (!("IntersectionObserver" in window)) {
+    vid.preload = "auto";
+    vid.play().catch(function () { vid.remove(); });
+    return;
+  }
+
+  var io = new IntersectionObserver(function (es) {
+    var visivel = es[0].isIntersecting;
+    if (visivel) {
+      if (primeiraVez) {
+        primeiraVez = false;
+        vid.preload = "auto";
+      }
+      vid.play().catch(function () { vid.remove(); });
+    } else {
+      vid.pause();
+    }
+  }, { threshold: 0.15 });
+  io.observe(fig);
 })();
 
 /* Menu do celular */
