@@ -90,10 +90,16 @@ cors: [
 
 ## Ordem de implementacao
 
-1. CORS restrito (risco zero, 1 linha)
-2. Honeypot (frontend + backend, sem dependencia externa)
-3. Validacao/sanitizacao (backend)
-4. Rate limit (backend + Firestore)
-5. App Check (frontend + backend, mais complexo)
+1. Validacao/sanitizacao no servidor (bloqueia payloads invalidos imediatamente)
+2. Honeypot field (bloqueia bots simples, zero impacto para usuarios)
+3. Rate limit por IP (bloqueia automacao, requer Firestore)
+4. App Check com reCAPTCHA invisivel (bloqueia bots sofisticados, requer SDK)
+5. CORS restrito (ultimo porque NAO bloqueia requisicoes fora do navegador;
+   curl, Postman e scripts ignoram CORS. Util apenas como camada extra.)
 
-## Estimativa: 3-4 commits no PR-E
+Justificativa da ordem: CORS e frequentemente superestimado como protecao.
+Ele so afeta chamadas via fetch/XHR em navegadores. Um atacante usa curl ou
+um script server-side e ignora CORS completamente. As camadas anteriores
+(validacao, honeypot, rate limit, App Check) protegem contra ataques reais.
+
+## Estimativa: 4-5 commits no PR-E

@@ -72,6 +72,50 @@ test.describe('Formulário submitLead', () => {
   });
 });
 
+test.describe('FAB visibility', () => {
+  test('FAB invisível no topo (#topo visível)', async ({ browser }) => {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    const page = await ctx.newPage();
+    await page.goto(BASE, { waitUntil: 'networkidle' });
+    await page.waitForTimeout(300);
+    const fab = page.locator('#wa-fab');
+    // No topo, hero visível, FAB deve estar escondido
+    await expect(fab).toHaveCSS('opacity', '0');
+    await ctx.close();
+  });
+
+  test('FAB visível no meio da página (entre hero e contato)', async ({ browser }) => {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    const page = await ctx.newPage();
+    await page.goto(BASE, { waitUntil: 'networkidle' });
+    // Scroll com mouse.wheel para disparar evento real
+    await page.mouse.wheel(0, 4000);
+    await page.waitForTimeout(500);
+    // Forçar dispatch do scroll (headless pode não disparar automaticamente)
+    await page.evaluate(() => window.dispatchEvent(new Event('scroll')));
+    await page.waitForTimeout(300);
+    const fab = page.locator('#wa-fab');
+    // FAB deve ter classe visivel e opacity 1
+    await expect(fab).toHaveClass(/visivel/, { timeout: 2000 });
+    await ctx.close();
+  });
+
+  test('FAB invisível na seção #contato', async ({ browser }) => {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    const page = await ctx.newPage();
+    await page.goto(BASE, { waitUntil: 'networkidle' });
+    // Scroll até o final
+    await page.mouse.wheel(0, 20000);
+    await page.waitForTimeout(500);
+    await page.evaluate(() => window.dispatchEvent(new Event('scroll')));
+    await page.waitForTimeout(300);
+    const fab = page.locator('#wa-fab');
+    // No contato, FAB deve estar escondido
+    await expect(fab).not.toHaveClass(/visivel/, { timeout: 2000 });
+    await ctx.close();
+  });
+});
+
 test.describe('Widget', () => {
   for (const vp of [{ w: 360, h: 640 }, { w: 1440, h: 900 }]) {
     test(`axe color-contrast ${vp.w}x${vp.h} widget fechado`, async ({ browser }) => {
