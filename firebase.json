@@ -13,7 +13,11 @@
       "**/.*",
       "**/node_modules/**",
       "functions/**",
-      "**/*.bak-*"
+      "**/*.bak-*",
+      "docs/**",
+      "tests/**",
+      "README.md",
+      "CLAUDE.md"
     ],
     "cleanUrls": true
   }
