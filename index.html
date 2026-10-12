@@ -1487,18 +1487,30 @@ var RELATORIO = {
   }
   box.addEventListener("pointermove", function (e) { var r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
   box.addEventListener("pointerleave", function () { mouse.x = mouse.y = -9999; });
+  var rid = 0;
+  function laco(t) { if (ativo) { desenhar(t); rid = requestAnimationFrame(laco); } }
   function iniciar() {
     if (reduz) {
-      /* Movimento reduzido: o relatório parado, com os valores em texto, sem partículas */
-      cv.style.display = "none"; card.classList.add("visivel");
+      medir();
+      /* Renderiza um unico frame estatico na fase relatorio */
+      var alvo = alvos.relatorio;
+      for (var i = 0; i < pts.length; i++) { pts[i].x = alvo[i].x; pts[i].y = alvo[i].y; }
+      desenhar(6500); /* meio da fase relatorio */
+      card.classList.add("visivel");
       return;
     }
     medir();
-    (function laco(t) { if (ativo) desenhar(t); requestAnimationFrame(laco); })(0);
   }
   var fontes = document.fonts && document.fonts.load ? Promise.all([document.fonts.load("700 40px 'Space Mono'"), document.fonts.load("800 40px 'Nunito'")]) : Promise.resolve();
   fontes.then(iniciar, iniciar);
-  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { ativo = es[0].isIntersecting; }).observe(box);
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) {
+    ativo = es[0].isIntersecting;
+    if (ativo && !rid) { rid = requestAnimationFrame(laco); }
+  }).observe(box);
+  document.addEventListener("visibilitychange", function() {
+    if (document.hidden) { ativo = false; cancelAnimationFrame(rid); rid = 0; }
+    /* ao voltar, o IntersectionObserver reativa se o canvas estiver visível */
+  });
   var tempo;
   window.addEventListener("resize", function () { clearTimeout(tempo); tempo = setTimeout(function () { if (!reduz) medir(); }, 180); });
 })();
