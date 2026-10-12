@@ -515,7 +515,7 @@ button.btn.demo{cursor:pointer}
 .lead-consent{font-size:12.5px;line-height:1.45;color:var(--deserto-txt-3);margin:0}
 .lead-consent a{color:var(--deserto-txt-2);text-decoration:underline;text-underline-offset:2px}
 
-/* ===== Balão de chat / assistente SDR digital ===== */
+/* ===== Widget de contato ===== */
 .wa-fab{position:fixed; right:20px; bottom:20px; z-index:60; width:60px; height:60px; border-radius:50%;
   background:var(--green); display:flex; align-items:center; justify-content:center; cursor:pointer;
   box-shadow:0 6px 24px rgba(0,255,157,.35); border:0;
@@ -535,7 +535,16 @@ button.btn.demo{cursor:pointer}
 .wa-panel .wa-head{background:#0a3d2e; padding:14px 16px; display:flex; align-items:center; gap:10px;
   border-bottom:1px solid var(--rule)}
 .wa-panel .wa-head b{font-size:14px}
-.wa-panel .wa-head span{display:block; font-size:11.5px; color:var(--ink-2)}
+.wa-status{display:flex; align-items:center; gap:6px; font-size:11.5px; color:var(--ink-2); margin-top:2px}
+.wa-status-dot{width:7px; height:7px; border-radius:50%; background:#00C36E; box-shadow:0 0 6px rgba(0,195,110,.7);
+  flex:none; animation:wa-pulse 2.6s ease-in-out infinite}
+@keyframes wa-pulse{0%,100%{opacity:1}50%{opacity:.4}}
+@media (prefers-reduced-motion:reduce){.wa-status-dot{animation:none}}
+.wa-resposta{display:block; font-size:11px; color:var(--ink-3); margin-top:1px}
+.wa-zap-link{display:flex; align-items:center; justify-content:center; width:100%; padding:11px;
+  border-radius:4px; border:0; background:var(--green); color:var(--ground);
+  font-family:"Space Mono",ui-monospace,monospace; font-size:12px; letter-spacing:.03em;
+  text-decoration:none; font-weight:700; cursor:pointer; min-height:44px; text-align:center}
 .wa-panel .wa-close{margin-left:auto; cursor:pointer; color:var(--ink-2); font-size:20px; line-height:1;
   background:none; border:0; padding:4px}
 .wa-body{flex:1; overflow-y:auto; padding:14px; display:flex; flex-direction:column; gap:8px}
@@ -1591,17 +1600,18 @@ var RELATORIO = {
 </script>
 
 
-<!-- Balão / chat do assistente SDR digital -->
-<button class="wa-fab" id="wa-fab" aria-label="Falar com o assistente" type="button">
+<!-- Widget de contato -->
+<button class="wa-fab" id="wa-fab" aria-label="Falar com a Agência 24/7" type="button">
   <span class="wa-dot" id="wa-dot"></span>
   <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2C6.48 2 2 6.28 2 11.5c0 2.02.67 3.9 1.8 5.44L2.6 21.4a.6.6 0 0 0 .76.76l4.6-1.47A10.6 10.6 0 0 0 12 21c5.52 0 10-4.28 10-9.5S17.52 2 12 2Z" fill="#070f26"/></svg>
 </button>
 
-<div class="wa-panel" id="wa-panel" role="dialog" aria-label="Chat com o assistente da Agência 24/7">
+<div class="wa-panel" id="wa-panel" role="dialog" aria-label="Contato com a Agência 24/7">
   <div class="wa-head">
     <div>
       <b>Agência 24/7</b>
-      <span>assistente digital · costuma responder na hora</span>
+      <span class="wa-status"><span class="wa-status-dot" aria-hidden="true"></span>Nossos agentes estão trabalhando agora</span>
+      <span class="wa-resposta">Uma pessoa do time te responde em até 6h</span>
     </div>
     <button class="wa-close" id="wa-close" aria-label="Fechar" type="button">&times;</button>
   </div>
@@ -1610,6 +1620,7 @@ var RELATORIO = {
     <input type="text" id="wa-nome" placeholder="Seu nome" autocomplete="name">
     <input type="tel" id="wa-tel" placeholder="Seu WhatsApp (com DDD)" autocomplete="tel">
     <button type="button" id="wa-iniciar">Começar conversa</button>
+    <a class="wa-zap-link" id="wa-zap-widget" href="https://wa.me/5581992944339?text=Oi!%20Vim%20pelo%20widget%20do%20site%20e%20quero%20falar%20com%20uma%20pessoa%20do%20time." target="_blank" rel="noopener">Falar com uma pessoa no WhatsApp</a>
   </div>
   <form class="wa-form" id="wa-form" style="display:none">
     <input type="text" id="wa-msg-input" placeholder="Digite sua mensagem…" autocomplete="off">
@@ -1777,7 +1788,7 @@ var RELATORIO = {
     setLead({ nome: nome, telefone: tel });
     pre.style.display = "none";
     form.style.display = "flex";
-    addMsg("Oi " + nome + "! Sou o assistente digital da Agência 24/7. Me conta o que você precisa que eu te ajudo — inclusive já posso marcar uma conversa com o time.", "bot");
+    addMsg("Oi " + nome + "! Me conta o que você precisa. Posso te ajudar ou marcar uma conversa com o time.", "bot");
     addOptions(["Conhecer mais", "Marcar reunião com o time"]);
   });
 
