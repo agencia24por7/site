@@ -1202,17 +1202,13 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
 /* FAB condicional: visivel entre o hero e a secao de contato */
 (function () {
   var fab = document.getElementById("wa-fab");
-  if (!fab || !("IntersectionObserver" in window)) return;
+  if (!fab) return;
   var hero = document.getElementById("topo");
   var contato = document.getElementById("contato");
-  var heroVis = true, contatoVis = false;
   var scrollPend = false;
 
-  function atualiza() {
-    fab.classList.toggle("visivel", !heroVis && !contatoVis);
-  }
-
   function checar() {
+    var heroVis = false, contatoVis = false;
     if (hero) {
       var hr = hero.getBoundingClientRect();
       heroVis = hr.bottom > 0 && hr.top < innerHeight;
@@ -1221,19 +1217,7 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
       var cr = contato.getBoundingClientRect();
       contatoVis = cr.top < innerHeight && cr.bottom > 0;
     }
-    atualiza();
-  }
-
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (e.target === hero) heroVis = e.isIntersecting;
-        if (e.target === contato) contatoVis = e.isIntersecting;
-      });
-      atualiza();
-    }, { threshold: 0.1 });
-    if (hero) io.observe(hero);
-    if (contato) io.observe(contato);
+    fab.classList.toggle("visivel", !heroVis && !contatoVis);
   }
 
   addEventListener("scroll", function () {
