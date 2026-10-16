@@ -1,0 +1,17 @@
+{
+  "url": "http://localhost:8080",
+  "data": "2026-10-16T22:02:56.606Z",
+  "metricas": {
+    "tamanhosFonte": 21,
+    "familias": 2,
+    "pesos": 5,
+    "raios": 11,
+    "fundosSecao": 1,
+    "fundos": 16,
+    "paddingsSecao": 4,
+    "clicaveisCorpo": 21,
+    "clicaveisNav": 5,
+    "primarios": 0,
+    "setasEmLinks": 5
+  }
+}
