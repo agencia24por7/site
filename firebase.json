@@ -16,6 +16,7 @@
       "**/*.bak-*",
       "docs/**",
       "tests/**",
+      "scripts/**",
       "README.md",
       "CLAUDE.md"
     ],
