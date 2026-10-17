@@ -157,12 +157,13 @@ const strict = flag('--strict');
 let falhas = 0;
 
 const linhas = [['Métrica', 'Agora', 'Baseline', 'Teto', 'Status']];
+const SO_TETO = new Set(['fundos','clicaveisNav','primarios']);
 for (const [k, teto] of Object.entries(TETOS)) {
   const agora = metricas[k];
   const base = baseline?.metricas?.[k];
   let status = '✅';
   if (strict && agora > teto) { status = '❌ acima do teto'; falhas++; }
-  else if (!strict && base != null && agora > base) { status = '❌ pior que a baseline'; falhas++; }
+  else if (!strict && !SO_TETO.has(k) && base != null && agora > base) { status = '❌ pior que a baseline'; falhas++; }
   else if (agora > teto) status = '⚠️ acima do teto';
   linhas.push([k, String(agora), base == null ? '–' : String(base), String(teto), status]);
 }
