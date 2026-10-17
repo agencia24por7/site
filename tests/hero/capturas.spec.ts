@@ -19,7 +19,7 @@ for (const [w, h, label] of viewports) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h } });
     const page = await ctx.newPage();
     await page.goto("http://localhost:8080", { waitUntil: "networkidle" });
-    await page.waitForSelector(".hero", { timeout: 5000 });
+    await page.waitForSelector(".s-hero", { timeout: 5000 });
     await page.waitForTimeout(2000);
     await page.screenshot({ path: path.join(outDir, `hero-${label}.png`), fullPage: false });
     await ctx.close();
