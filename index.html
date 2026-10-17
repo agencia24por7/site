@@ -135,40 +135,25 @@ a{color:inherit;text-decoration:none}
 html,body{overflow-x:clip}
 .card{border-radius:30px;padding:28px;position:relative;overflow:hidden}
 
-/* HERO: a foto é a protagonista. Título à esquerda; à direita ela lê no celular o pedido do agente,
-   que aparece como uma notificação de vidro (fora do rosto e do celular). */
-.hero{min-height:calc(100svh - 72px);display:grid;grid-template-columns:minmax(0,470px) minmax(var(--pin-min-w),var(--pin-max-w)) 1fr;grid-template-rows:auto auto;grid-template-areas:"card phone .""status status status";align-items:end;gap:var(--hero-gap);padding-block:24px 26px;overflow:clip}
-.hero > .par-wrap{grid-area:card}
-.hero > .pin-video{grid-area:phone;position:relative;justify-self:center;align-self:end}
-.hero > .notif-wrap{position:absolute;z-index:5}
-.hero > .status{grid-area:status;justify-self:start;flex-wrap:nowrap;white-space:nowrap}
-h1{margin:0;font-weight:300;font-size:clamp(34px,4.2vw,52px);line-height:1.04;letter-spacing:-.03em;text-wrap:balance}
-h1 strong{font-weight:800;color:var(--deserto-destaque)}
-.hero .sub{margin:16px 0 0;color:var(--deserto-txt-2);font-size:16px;max-width:42ch}
-.hero .acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-/* Agente sobre a lagoa, maior que a coluna do meio e por trás dos cards */
-/* Agente: a metade direita do hero é só dele (composição da referência: texto à esquerda, elemento vivo à direita) */
+/* Hero v2 */
+.s-hero{display:grid;grid-template-columns:1fr 1fr;gap:var(--esp-48);align-items:center;min-height:calc(100svh - 120px);padding-block:var(--esp-64)}
+.s-hero__texto{display:flex;flex-direction:column;gap:var(--esp-24)}
+.s-hero__acoes{display:flex;flex-wrap:wrap;gap:var(--esp-16);align-items:center}
+.s-hero__midia{position:relative}
+.s-hero__3d{overflow:hidden;border-radius:var(--raio-m);aspect-ratio:9/16;max-height:520px}
+.s-hero__3d video,.s-hero__3d img{display:block;width:100%;height:100%;object-fit:cover}
+.s-hero__3d video{position:absolute;inset:0;opacity:0;transition:opacity var(--dur-media) var(--suave)}
+.s-hero__card-validacao{position:absolute;left:calc(-1 * var(--esp-32));bottom:calc(-1 * var(--esp-24));width:min(340px,80%);padding:var(--esp-24);border-radius:var(--raio-m);display:grid;gap:var(--esp-8)}
+.s-hero__card-topo{display:flex;gap:var(--esp-8);align-items:center}
+.s-hero__card-base{display:flex;justify-content:space-between;align-items:center;gap:var(--esp-16);padding-top:var(--esp-16);border-top:var(--borda) solid var(--linha);margin-top:var(--esp-8)}
+@media(max-width:768px){
+  .s-hero{grid-template-columns:1fr;gap:var(--esp-32);min-height:auto;padding-block:var(--esp-32)}
+  .s-hero__card-validacao{position:relative;left:auto;bottom:auto;width:100%}
+}
+/* Agente (operação) */
 .agente{position:relative;width:100%;max-width:540px;justify-self:end;aspect-ratio:1.3/1;cursor:crosshair}
 .op-topo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,540px);gap:24px;align-items:center;margin-bottom:16px}
 .op-sub{margin:10px 0 0;color:var(--deserto-txt-2);font-size:16px;max-width:44ch}
-
-/* Notificação: posicionada em relação à FOTO (não à janela). Fica à direita dela, na altura do celular,
-   sobre a coluna verde: parece sair do telefone e nunca cobre o rosto nem o celular. */
-/* Wrapper assume o posicionamento; .notif ocupa 100% dele */
-.notif-wrap{position:absolute;z-index:5;width:280px;left:min(calc(50vw + (0.745 - 0.5) * var(--foto-w)),calc(100vw - 280px));top:calc(50vh + (0.33 - 0.5) * var(--foto-h))}
-.notif{position:relative;width:100%;border-radius:32px;padding:20px}
-.notif .n-topo{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.notif .n-icone{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);--mark:15px}
-.pil{white-space:nowrap;display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;font-size:12.5px;font-weight:700;color:var(--deserto-txt);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22)}
-.notif .n-meta{margin:18px 0 0;font-size:14px;font-weight:700;color:var(--deserto-txt)}
-.notif .n-meta span{font-weight:600;color:var(--deserto-txt-3)}
-.notif .n-tit{margin:4px 0 0;font-size:22px;font-weight:700;line-height:1.15;letter-spacing:-.02em}
-.notif .n-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.notif .n-base{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid var(--deserto-linha)}
-.notif .n-base b{display:block;white-space:nowrap;font-size:18px;font-weight:800;letter-spacing:-.01em}
-.notif .n-base .chip{margin-top:4px}
-.notif .btn{padding:10px 18px}
-.notif .btn[aria-pressed="true"]{background:rgba(255,255,255,.1);color:var(--deserto-txt);border-color:rgba(139,255,169,.6);box-shadow:none}
 .agente canvas{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
 [data-tema="noite"] .agente canvas{mix-blend-mode:screen}
 /* Relatório: aparece inteiro de uma vez. Os valores (.val) são desenhados pelas partículas por cima. */
@@ -179,9 +164,6 @@ h1 strong{font-weight:800;color:var(--deserto-destaque)}
 .relatorio .val{flex:none;width:7.2em;height:1.9em;font-size:clamp(20px,2.2vw,28px);font-weight:800;color:var(--deserto-txt);text-align:right;line-height:1.9em}
 .relatorio .ajuste{margin:12px 0 0;font-size:13.5px;line-height:1.45;color:var(--deserto-txt-2)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.status{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 18px;border-radius:999px;font-size:13.5px;color:var(--deserto-txt-2)}
-.status b{color:var(--deserto-txt);font-weight:800}
-.status .sep{width:1px;height:16px;background:var(--deserto-linha)}
 .chip{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:transparent;border:1px solid rgba(255,255,255,.2);color:var(--deserto-txt-3)}
 
 /* OPERAÇÃO */
@@ -286,12 +268,6 @@ footer{width:min(1320px,calc(100% - 28px));margin:0 auto 28px;padding:28px 0 14p
 /* Brilho no vidro: a borda acende onde o mouse passa, como luz batendo no vidro */
 .vidro::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:radial-gradient(240px circle at var(--mx,-600px) var(--my,-600px),rgba(255,255,255,.75),rgba(255,255,255,0) 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:3}
 
-@keyframes notif-entra{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
-
-/* Notificação viva: troca de conteúdo */
-.notif .n-corpo{transition:opacity .35s ease,transform .35s cubic-bezier(.2,.8,.2,1)}
-.notif{min-height:var(--notif-h,auto)}
-.notif.troca .n-corpo{opacity:0;transform:translateY(8px)}
 
 
 
@@ -299,16 +275,7 @@ footer{width:min(1320px,calc(100% - 28px));margin:0 auto 28px;padding:28px 0 14p
 .btn.demo{background:rgba(255,255,255,.08);color:var(--deserto-txt);border:1px solid rgba(255,255,255,.28);box-shadow:none;cursor:default}
 button.btn.demo{cursor:pointer}
 .btn.demo[aria-pressed="true"]{border-color:rgba(139,255,169,.6)}
-.so-desk{display:inline}
-.btn:has(.so-desk){gap:.28em}
 
-/* Vídeo do alfinete: no Mac, entre o título e ela (formato de tela de celular, como o que ela está vendo) */
-.pin-video{z-index:4;margin:0;overflow:hidden;border-radius:28px;width:100%;aspect-ratio:9/16;padding:0;isolation:isolate;-webkit-mask-image:-webkit-radial-gradient(white,black)}
-.pin-video:not([data-pronto]){display:none}
-.pin-video img{display:block;width:100%;height:100%;object-fit:cover}
-.pin-video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s ease}
-.pin-video figcaption{position:absolute;left:10px;right:60px;bottom:10px;padding:10px 12px;border-radius:18px;font-size:13px;line-height:1.3;color:var(--deserto-txt);background:rgba(8,12,18,.75);border:1px solid rgba(255,255,255,.16)}
-.pin-video figcaption b{color:#FF8CC0}
 
 
 /* Princípios: três itens em vidro, a cor só num detalhe */
@@ -352,23 +319,11 @@ button.btn.demo{cursor:pointer}
 .rod-links a:hover{color:var(--deserto-txt)}
 .rod-copy{color:var(--deserto-txt-3)}
 
-@media (max-width:1439px){
-  .hero{grid-template-columns:minmax(0,470px) 1fr;grid-template-rows:1fr auto auto;grid-template-areas:"card .""phone .""status status";gap:16px}
-  .hero > .pin-video{justify-self:start;width:min(320px,100%)}
-}
 @media (max-width:1100px){
   .passos{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media (max-width:1099px) and (min-width:1024px){
-  .notif-wrap{width:240px;left:calc(100vw - 248px)}
-}
 @media (max-width:1023px){
-  .hero{grid-template-columns:1fr;grid-template-rows:auto;grid-template-areas:"card""notif""phone""status";gap:16px;min-height:auto;padding-block:40px}
-  .hero > .par-wrap{max-width:470px}
-  .hero > .notif-wrap{position:relative;left:auto;top:auto;grid-area:notif;width:min(340px,100%)}
-  .hero > .pin-video{width:min(300px,100%);justify-self:start}
   .agente{position:relative;left:auto;top:auto;transform:none;width:100%;max-width:420px;aspect-ratio:auto;height:360px;justify-self:center;order:-1;margin-top:1vh}
-  .status{position:relative;border-radius:20px;justify-self:start}
   .mosaico,.fecho{grid-template-columns:1fr}
   .feed{grid-column:auto}
   .feed .line{grid-template-columns:1fr;gap:3px;font-size:12px}
@@ -386,31 +341,15 @@ button.btn.demo{cursor:pointer}
   .passo:last-child{border-bottom:0}
 }
 @media (max-width:760px){
-  .so-desk{display:none}
   .rod-links a{min-height:44px}
   #tema{min-height:44px}
   .mini{grid-template-columns:auto 1fr}
   .mini .chip{grid-column:2;justify-self:start}
   .btn{min-height:44px}
-  .notif .btn{min-height:40px}
-  .hero > .pin-video{width:100%;aspect-ratio:4/5;justify-self:stretch}
   .feed-mais{display:inline-flex;align-items:center}
   .feed:not(.aberto) #feed-lines > :nth-child(n+5){display:none}
   .passos{grid-template-columns:1fr}
   .fecho .acoes .btn{width:100%;justify-content:center}
-  /* Mobile: blocos empilhados com mesma largura e margens */
-  .hero{padding-top:clamp(120px, 35svh, 47svh);padding-bottom:24px;
-    grid-template-areas:"notif""card""phone""status"}
-  .hero > .notif-wrap{position:relative;left:auto;top:auto;grid-area:notif;width:100%;z-index:auto}
-  .notif{position:relative;width:100%;padding:12px 14px;border-radius:22px}
-  .notif::after{display:none}
-  .notif .n-corpo{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px}
-  .notif .n-topo{display:contents}
-  .notif .n-icone{width:38px;height:38px;--mark:11px;grid-column:1;grid-row:1/3}
-  .notif .pil#n-prod,.notif .n-meta,.notif .n-tags,.notif .n-base > div{display:none}
-  .notif .n-tit{grid-column:2;grid-row:1/3;margin:0;font-size:14.5px;line-height:1.25}
-  .notif .n-base{grid-column:3;grid-row:1/3;margin:0;padding:0;border:0}
-  .notif .btn{padding:8px 12px;font-size:12.5px}
   .card{border-radius:20px;padding:20px}
   .escolha .esc{font-size:14px;min-height:46px}
   .sol-fim{flex-direction:column;align-items:flex-start}
@@ -419,41 +358,21 @@ button.btn.demo{cursor:pointer}
   .princ h3{font-size:16px}
   .princ p{font-size:13.5px}
   .et-painel{padding:16px}
-  .pin-video img{object-position:50% 30%}
-  .pin-rotulo{top:3%}
-  .par{translate:none!important;transition:none!important}
   .vidro{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(12,20,16,.82);border:1px solid var(--deserto-borda);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),var(--deserto-sombra)}
   [data-tema="noite"] .vidro{background:rgba(6,10,18,.85)}
 }
-@media (pointer:coarse){.par{translate:none!important;transition:none!important}}
 
-/* Rótulo preso ao prédio do vídeo: aparece quando ele termina de subir */
-.pin-rotulo{position:absolute;z-index:2;left:50%;top:7%;transform:translate(-50%,6px);display:flex;align-items:center;gap:9px;max-width:88%;min-width:180px;padding:8px 12px 8px 10px;border-radius:16px;background:rgba(8,12,18,.82);border:1px solid rgba(255,255,255,.2);opacity:0;transition:opacity .5s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
-.pin-rotulo::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:calc(var(--linha,5%) * 9);background:linear-gradient(rgba(255,140,192,.9),rgba(255,140,192,0))}
-.pin-video.mostra .pin-rotulo{opacity:1;transform:translate(-50%,0)}
-.pin-rotulo .dot{width:9px;height:9px;border-radius:50%;background:#FF4F9A;box-shadow:0 0 10px #FF4F9A;flex:none}
-.pr-txt{display:grid;line-height:1.2}
-.pr-txt b{font-size:13.5px;font-weight:800;color:#fff}
-.pr-txt span{font-size:11.5px;color:var(--deserto-txt-2)}
-.pin-rotulo .chip{font-size:9.5px;padding:2px 6px}
-.pin-video img{background:#0b1210}
-/* Entrada e movimento */
-.entra{opacity:0;transform:translateY(24px);animation:entra .9s cubic-bezier(.2,.8,.2,1) forwards}
-@keyframes entra{to{opacity:1;transform:none}}
 .revela{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
 .revela.visivel{opacity:1;transform:none}
 .mosaico .card{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
 .mosaico .card:hover{transform:translateY(-4px)}
-.par-wrap{will-change:translate}
-.par{transition:translate .3s ease-out}
 #solucoes,#operacao,#comecar,#contato{content-visibility:auto;contain-intrinsic-size:auto 800px}
 
 
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
-  .entra,.revela{opacity:1;transform:none}
+  .revela{opacity:1;transform:none}
   html{scroll-behavior:auto}
-  .par{translate:none!important}
 }
 
 /* ===== Variáveis herdadas do site anterior, usadas pelo balão de atendimento ===== */
@@ -602,49 +521,42 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
 </div>
 
 <main>
-<section id="topo" class="cont hero">
-  <div class="par-wrap par" data-p="10">
-  <div class="card vidro entra" style="animation-delay:.1s">
-    <h1>A agência de mídia AI-native que te ajuda a <strong>crescer</strong>.</h1>
-    <p class="sub">Agentes de IA acompanham seus anúncios 24 horas por dia e otimizam as campanhas. Nossos especialistas validam cada mudança de estratégia.</p>
-    <div class="acoes">
-      <a class="btn cta big" id="zap-hero" href="https://wa.me/5581992944339?text=Oi!%20Quero%20falar%20sobre%20a%20gest%C3%A3o%20da%20minha%20m%C3%ADdia." target="_blank" rel="noopener" aria-label="Falar com um humano no WhatsApp"><svg class="icone-zap" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path fill="currentColor" d="M12 0C5.373 0 0 5.373 0 12c0 2.025.507 3.932 1.395 5.608L.05 23.708a.6.6 0 00.734.734l6.1-1.345A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.6a9.56 9.56 0 01-4.972-1.392l-.357-.213-3.69.813.827-3.632-.234-.372A9.565 9.565 0 012.4 12 9.6 9.6 0 0112 2.4 9.6 9.6 0 0121.6 12 9.6 9.6 0 0112 21.6z"/></svg>Falar com um humano</a>
-      <a class="btn sec big" href="#solucoes">Conhecer as soluções</a>
+<section id="topo" class="s-secao">
+  <div class="s-container s-hero">
+    <div class="s-hero__texto">
+      <p class="s-status"><span class="s-status__dot" aria-hidden="true"></span>agente online</p>
+      <h1 class="s-h1">A agência de mídia AI-native que te ajuda a crescer.</h1>
+      <p class="s-p">Agentes de IA acompanham seus anúncios 24 horas por dia e otimizam as campanhas. Nossos especialistas validam cada mudança de estratégia.</p>
+      <div class="s-hero__acoes">
+        <a class="s-btn--primario" id="zap-hero" href="https://wa.me/5581992944339?text=Oi!%20Quero%20falar%20sobre%20a%20gest%C3%A3o%20da%20minha%20m%C3%ADdia." target="_blank" rel="noopener" aria-label="Falar com um humano no WhatsApp">
+          <svg class="s-btn__icone" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path fill="currentColor" d="M12 0C5.373 0 0 5.373 0 12c0 2.025.507 3.932 1.395 5.608L.05 23.708a.6.6 0 00.734.734l6.1-1.345A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.6a9.56 9.56 0 01-4.972-1.392l-.357-.213-3.69.813.827-3.632-.234-.372A9.565 9.565 0 012.4 12 9.6 9.6 0 0112 2.4 9.6 9.6 0 0121.6 12 9.6 9.6 0 0112 21.6z"/></svg>
+          Falar com um humano
+        </a>
+        <a class="s-btn--link" href="#solucoes">Conhecer as soluções</a>
+      </div>
     </div>
-  </div>
-  </div>
-
-
-  <figure class="pin-video vidro" data-pronto aria-label="Vídeo: uma mão finca um alfinete no mapa e a sua empresa surge no ponto marcado, com o alcance se espalhando em volta.">
-    <img id="pin-poster" alt="" aria-hidden="true" src="assets/pin-capa.webp" width="540" height="960" loading="lazy">
-    <video id="pin-video" muted playsinline preload="none" width="432" height="768" aria-hidden="true">
-      <source src="assets/pin-loop.webm" type="video/webm">
-      <source src="assets/pin-loop.mp4" type="video/mp4">
-    </video>
-    <div class="pin-rotulo" aria-hidden="true">
-      <span class="dot"></span>
-      <span class="pr-txt"><b id="pin-nome">Sua empresa</b><span>12 contatos esta semana · exemplo</span></span>
+    <div class="s-hero__midia">
+      <div class="s-painel s-hero__3d">
+        <video id="pin-video" muted playsinline preload="none" width="432" height="768" poster="assets/pin-capa.webp" aria-hidden="true">
+          <source src="assets/pin-loop.webm" type="video/webm">
+          <source src="assets/pin-loop.mp4" type="video/mp4">
+        </video>
+        <img id="pin-poster" src="assets/pin-capa.webp" alt="Prédio em 3D sobre um mapa, com um pin marcando a clínica" width="432" height="768" loading="lazy">
+      </div>
+      <div class="s-painel--forte s-hero__card-validacao">
+        <div class="s-hero__card-topo">
+          <span class="s-tag--acento">Tráfego pago</span>
+          <span class="s-tag--exemplo">exemplo</span>
+        </div>
+        <p class="s-legenda">Agente 24por7 enviou para validação</p>
+        <h3 class="s-h3">Mais verba para a campanha Conquista</h3>
+        <p class="s-p--pequeno">Custo por contato caiu abaixo do limite combinado. A projeção é dobrar a meta sem sair do teto de verba.</p>
+        <div class="s-hero__card-base">
+          <span class="s-h3">+ R$ 5.000</span>
+          <span class="s-tag--exemplo">aguardando o especialista</span>
+        </div>
+      </div>
     </div>
-    <figcaption>Seu negócio no mapa de <b>quem procura</b>.</figcaption>
-  </figure>
-
-  <!-- Fallback sem JS: valores de AVISOS[0]. Se editar AVISOS[], atualize aqui tambem. -->
-  <div class="notif-wrap par" data-p="16">
-  <article class="notif vidro entra" style="animation-delay:.45s" aria-label="Exemplos de avisos do agente" aria-live="polite">
-    <div class="n-corpo">
-    <div class="n-topo">
-      <span class="n-icone"><span class="mk"><span class="num">24/7</span></span></span>
-      <span class="pil" id="n-prod">Tráfego Pago</span>
-    </div>
-    <p class="n-meta">Agente 24/7 <span id="n-meta">enviou para validação</span></p>
-    <p class="n-tit" id="n-tit">Mais verba para a campanha Conquista</p>
-    <div class="n-tags" id="n-tags"><span class="pil">2x a meta</span><span class="pil">Conquista + Preço</span></div>
-    <div class="n-base">
-      <div><b id="n-val">+ R$ 5.000</b><span class="chip">exemplo</span></div>
-      <button class="btn demo" id="aprovar-hero" type="button" aria-pressed="false">Validar</button>
-    </div>
-    </div>
-  </article>
   </div>
 </section>
 
@@ -1000,101 +912,27 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
   });
 })();
 
-/* Notificações vivas: cada aviso vem de um produto. Chega, a ação é tocada, sai, chega o próximo.
-   Para no hover/foco. Com "reduzir movimento", fica parado no primeiro. */
+
+
+
+/* Video do hero: play/pause por IntersectionObserver */
 (function () {
-  var AVISOS = [
-    { prod: "Tráfego Pago", meta: "enviou para validação", tit: "Mais verba para a campanha Conquista", tags: ["2x a meta", "Conquista + Preço"], val: "+ R$ 5.000", acao: "Validar", feito: "Validado ✓" },
-    { prod: "Sites e Landing Pages", meta: "terminou um teste", tit: "A versão B da página converteu mais", tags: ["Teste A/B", "Landing page"], val: "+ 38% contatos", acao: "Publicar a B", feito: "Publicada ✓" },
-    { prod: "Agente de Atendimento", meta: "atendeu de madrugada", tit: "Lead respondido no WhatsApp às 02:14", tags: ["Qualificado", "Enviado ao comercial"], val: "8 s para responder", acao: "Ver conversa", feito: "Conversa aberta ✓" },
-    { prod: "CRM · RD Station", meta: "atualizou o funil", tit: "3 contatos avançaram para Proposta", tags: ["Origem: Meta Ads", "Funil de vendas"], val: "3 contatos", acao: "Abrir funil", feito: "Funil aberto ✓" }
-  ];
-  var card = document.querySelector(".notif"), b = document.getElementById("aprovar-hero");
-  if (!card || !b) return;
-  var el = function (id) { return document.getElementById(id); };
-  var brilho = document.querySelector(".brilho-cel");
-  var i = 0, pausa = false;
-  function feito(on) { b.setAttribute("aria-pressed", on); b.textContent = on ? AVISOS[i].feito : AVISOS[i].acao; }
-  function mostra(n) {
-    var a = AVISOS[n]; i = n;
-    el("n-prod").textContent = a.prod; el("n-meta").textContent = a.meta; el("n-tit").textContent = a.tit; el("n-val").textContent = a.val;
-    el("n-tags").innerHTML = a.tags.map(function (t) { return '<span class="pil">' + t + "</span>"; }).join("");
-    feito(false);
-    if (brilho) { brilho.classList.remove("pulso"); void brilho.offsetWidth; brilho.classList.add("pulso"); }
-  }
-  b.addEventListener("click", function () { feito(b.getAttribute("aria-pressed") !== "true"); });
-  card.addEventListener("animationend", function () { card.classList.remove("entra"); });
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  ["mouseenter", "focusin"].forEach(function (ev) { card.addEventListener(ev, function () { pausa = true; }); });
-  ["mouseleave", "focusout"].forEach(function (ev) { card.addEventListener(ev, function () { pausa = false; }); });
-  var t = 0;
-  requestAnimationFrame(function() {
-    var maxH = 0;
-    AVISOS.forEach(function(a, idx) { mostra(idx); maxH = Math.max(maxH, card.scrollHeight); });
-    card.style.setProperty("--notif-h", maxH + "px");
-    mostra(0);
-  });
-  setTimeout(function() {
-    setInterval(function () {
-      if (pausa || document.hidden || document.body.dataset.videoTocando) return;
-      t += 100;
-      if (t === 3200) feito(true);
-      if (t === 3650) card.classList.add("troca");
-      if (t >= 4000) { t = 0; mostra((i + 1) % AVISOS.length); card.classList.remove("troca"); }
-    }, 100);
-  }, 800);
-})();
-
-
-
-/* Pin-video: video do predio 3D com poster como fallback */
-(function () {
-  var fig = document.querySelector(".pin-video");
   var vid = document.getElementById("pin-video");
-  if (!fig) return;
-  fig.classList.add("mostra");
-
-  /* prefers-reduced-motion: poster estatico, sem video */
   if (!vid || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     if (vid) vid.remove();
     return;
   }
-
-  var primeiraVez = true;
-
-  /* Loop parcial: toca inteiro uma vez, depois repete a partir de 4.5s */
-  vid.addEventListener("ended", function () {
-    vid.currentTime = 4.5;
-    vid.play().catch(function () {});
-  });
-
-  /* Erro ou falha de play: remove o video, poster permanece */
   vid.addEventListener("error", function () { vid.remove(); });
-
-  /* Ao comecar a tocar, revela o video sobre o poster */
-  vid.addEventListener("playing", function () {
-    vid.style.opacity = "1";
-  });
-
-  if (!("IntersectionObserver" in window)) {
-    vid.preload = "auto";
-    vid.play().catch(function () { vid.remove(); });
-    return;
-  }
-
+  vid.addEventListener("playing", function () { vid.style.opacity = "1"; });
+  if (!("IntersectionObserver" in window)) { vid.preload = "auto"; vid.play().catch(function(){}); return; }
+  var first = true;
   var io = new IntersectionObserver(function (es) {
-    var visivel = es[0].isIntersecting;
-    if (visivel) {
-      if (primeiraVez) {
-        primeiraVez = false;
-        vid.preload = "auto";
-      }
+    if (es[0].isIntersecting) {
+      if (first) { first = false; vid.preload = "auto"; vid.loop = true; }
       vid.play().catch(function () { vid.remove(); });
-    } else {
-      vid.pause();
-    }
+    } else { vid.pause(); }
   }, { threshold: 0.15 });
-  io.observe(fig);
+  io.observe(vid.closest(".s-hero__3d") || vid);
 })();
 
 /* Menu do celular */
@@ -1134,23 +972,6 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
   });
 })();
 
-/* Brilho no vidro seguindo o mouse */
-(function () {
-  var vidros = document.querySelectorAll(".vidro"), pend = false, ex = 0, ey = 0;
-  window.addEventListener("pointermove", function (e) {
-    if (e.pointerType !== "mouse") return;
-    ex = e.clientX; ey = e.clientY;
-    if (pend) return; pend = true;
-    requestAnimationFrame(function () {
-      pend = false;
-      vidros.forEach(function (v) {
-        var r = v.getBoundingClientRect();
-        if (r.bottom < -300 || r.top > innerHeight + 300) return;
-        v.style.setProperty("--mx", (ex - r.left) + "px"); v.style.setProperty("--my", (ey - r.top) + "px");
-      });
-    });
-  }, { passive: true });
-})();
 /* Movimento: cards e cena acompanham o mouse; painéis revelam ao rolar. */
 (function () {
   var reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1163,18 +984,6 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("visivel"); io.unobserve(e.target); } });
   }, { threshold: 0.12 });
   revelar.forEach(function (el) { io.observe(el); });
-
-  var pares = document.querySelectorAll(".par");
-  var parPend = false;
-  window.addEventListener("pointermove", function (e) {
-    if (e.pointerType !== "mouse") return;
-    var mx = e.clientX / innerWidth - 0.5, my = e.clientY / innerHeight - 0.5;
-    if (parPend) return; parPend = true;
-    requestAnimationFrame(function () {
-      parPend = false;
-      pares.forEach(function (el) { var p = +el.dataset.p; el.style.translate = (-mx * p) + "px " + (-my * p) + "px"; });
-    });
-  }, { passive: true });
 })();
 
 /* FAB condicional: visivel entre o hero e a secao de contato.
@@ -1213,7 +1022,6 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
   addEventListener("resize", checar);
   checar();
 })();
-/* Notificacao mobile: no grid, sem posicionamento JS */
 </script>
 
 <script>
