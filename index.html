@@ -127,9 +127,6 @@ a{color:inherit;text-decoration:none}
 .btn.sec:hover{border-color:rgba(255,255,255,.55)}
 .btn.big{padding:15px 24px;font-size:15px}
 .icone-zap{flex:none}
-.dot{width:7px;height:7px;border-radius:50%;background:#00C36E;box-shadow:0 0 8px rgba(0,255,157,.9);animation:pulse 2.6s ease-in-out infinite;flex:none}
-[data-tema="noite"] .dot{background:#00ff9d}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
 
 .cont{width:min(1320px,calc(100% - 28px));margin:0 auto}
 html,body{overflow-x:clip}
@@ -164,61 +161,21 @@ html,body{overflow-x:clip}
   .s-hero__card-validacao{position:relative;left:auto;bottom:auto;width:100%}
   .s-nav__logo{height:var(--marca-altura-mobile)}
 }
-/* Agente (operação) */
-.agente{position:relative;width:100%;max-width:540px;justify-self:end;aspect-ratio:1.3/1;cursor:crosshair}
-.op-topo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,540px);gap:24px;align-items:center;margin-bottom:16px}
-.op-sub{margin:10px 0 0;color:var(--deserto-txt-2);font-size:16px;max-width:44ch}
-.agente canvas{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
-[data-tema="noite"] .agente canvas{mix-blend-mode:screen}
-/* Relatório: aparece inteiro de uma vez. Os valores (.val) são desenhados pelas partículas por cima. */
-.relatorio{position:absolute;left:50%;top:50%;width:min(100%,560px);transform:translate(-50%,-50%);opacity:0;z-index:1;border-radius:26px;padding:24px 26px;transition:opacity .7s ease;pointer-events:none}
-.relatorio.visivel{opacity:1}
-.relatorio .titulo{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;font-weight:800;color:var(--deserto-destaque);margin-bottom:12px}
-.relatorio .linha{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px 0;border-bottom:1px solid var(--deserto-linha);font-size:clamp(14px,1.4vw,17px);color:var(--deserto-txt-2)}
-.relatorio .val{flex:none;width:7.2em;height:1.9em;font-size:clamp(20px,2.2vw,28px);font-weight:800;color:var(--deserto-txt);text-align:right;line-height:1.9em}
-.relatorio .ajuste{margin:12px 0 0;font-size:13.5px;line-height:1.45;color:var(--deserto-txt-2)}
+/* Feed (operação) */
+.feed__topo{display:flex;justify-content:space-between;align-items:center;gap:var(--esp-16);flex-wrap:wrap}
+.feed__lista{list-style:none;margin:0;padding:0}
+.feed__item{display:grid;grid-template-columns:auto 1fr;gap:var(--esp-16);padding-block:var(--esp-12);border-top:var(--borda) solid var(--linha);color:var(--texto-2)}
+.feed__item:first-child{border-top:0}
+.feed__hora{font-family:"Space Mono",ui-monospace,monospace;color:var(--texto-3)}
+.feed__evento{display:flex;flex-wrap:wrap;gap:var(--esp-8) var(--esp-12);align-items:baseline}
+.feed__canal{color:var(--texto)}
+.feed__acao{color:var(--acento)}
+.feed__item--vivo .feed__acao{text-shadow:var(--acento-brilho)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .chip{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:transparent;border:1px solid rgba(255,255,255,.2);color:var(--deserto-txt-3)}
 
 /* OPERAÇÃO */
-#operacao{padding-block:30px 40px;scroll-margin-top:90px}
-.painel{padding:0}
-.painel h2{margin:0 0 18px;font-weight:300;font-size:clamp(26px,3.4vw,38px);line-height:1.1;letter-spacing:-.025em;max-width:26ch;text-wrap:balance}
-.painel h2 strong{font-weight:800}
-.mosaico{display:grid;grid-template-columns:1.25fr .95fr .8fr;gap:16px}
-.mosaico .card{background:var(--deserto-vidro-forte);border:1px solid var(--deserto-borda)}
-
-.feed{grid-column:1/3;padding:0}
-.feed .head{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--deserto-linha);font-size:13px;font-weight:700;color:var(--deserto-txt-2)}
-.feed .head .chip{margin-left:auto}
-.feed .line{display:grid;grid-template-columns:58px 1fr;gap:14px;padding:12px 20px;font-family:"Space Mono",ui-monospace,monospace;font-size:12.5px;color:var(--deserto-txt-2);border-bottom:1px solid var(--deserto-linha);opacity:0;animation:in .5s ease forwards}
-.feed .line:last-child{border-bottom:0}
-.feed .t{color:var(--deserto-txt-3);font-variant-numeric:tabular-nums}
-.feed .line b{color:var(--deserto-destaque);font-weight:700}
-.feed .line i{color:var(--deserto-txt);font-style:normal}
-.feed .line.hit{box-shadow:inset 3px 0 0 var(--deserto-destaque);background:color-mix(in srgb,var(--deserto-destaque) 7%,transparent)}
-@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-
-.mail{padding:0}
-.mail .h{padding:18px 20px 12px;border-bottom:1px solid var(--deserto-linha)}
-.mail .h .lbl{font-size:12px;font-weight:700;color:var(--deserto-txt-3)}
-.mail .subj{margin-top:6px;font-size:16px;font-weight:800;letter-spacing:-.01em}
-.mail .body{padding:14px 20px;display:grid;gap:9px;font-size:14px;color:var(--deserto-txt-2)}
-.mail .body p{margin:0}
-.mail .hi{color:var(--deserto-txt);font-weight:800}
-.mail .acts{display:flex;flex-wrap:wrap;gap:8px;padding:0 20px 20px}
-.mail.in{animation:mailin .6s cubic-bezier(.2,.7,.3,1)}
-@keyframes mailin{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
-
-.aprovacao{position:relative;z-index:1;display:flex;align-items:center;gap:14px;margin-top:18px}
-.chave{position:relative;flex:none;width:62px;height:34px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);cursor:pointer;transition:background .35s,border-color .35s;padding:0}
-.chave::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:linear-gradient(#fff,#e6ecea);box-shadow:0 4px 12px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-.chave[aria-checked="true"]{background:#00A85E;border-color:#8BFFA9}
-.chave[aria-checked="true"]::after{transform:translateX(28px)}
-.chave:focus-visible{outline:2px solid #8BFFA9;outline-offset:3px}
-.aprovacao .rot{display:grid;line-height:1.3}
-.aprovacao .rot b{font-size:14.5px;font-weight:800}
-.aprovacao .rot span{font-size:13px;opacity:.82}
+#operacao{scroll-margin-top:90px}
 
 .card h3{margin:0;font-size:18px;font-weight:800;letter-spacing:-.01em}
 .card p{margin:8px 0 0;font-size:14.5px;line-height:1.5}
@@ -285,36 +242,10 @@ footer{width:min(1320px,calc(100% - 28px));margin:0 auto 28px;padding:28px 0 14p
 
 
 
-/* Botões de demonstração: parecem interface, não chamam para ação */
-.btn.demo{background:rgba(255,255,255,.08);color:var(--deserto-txt);border:1px solid rgba(255,255,255,.28);box-shadow:none;cursor:default}
-button.btn.demo{cursor:pointer}
-.btn.demo[aria-pressed="true"]{border-color:rgba(139,255,169,.6)}
 
 
 
-/* Princípios: três itens em vidro, a cor só num detalhe */
-.principios{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
-.princ{position:relative;padding:24px 24px 26px;border-radius:26px;background:var(--deserto-vidro-forte);border:1px solid var(--deserto-borda)}
-.princ::after{content:"";position:absolute;left:24px;top:0;width:36px;height:2px;border-radius:2px;background:var(--deserto-destaque);box-shadow:0 0 12px var(--deserto-destaque)}
-.p-num{display:block;font-family:"Space Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.1em;color:var(--deserto-txt-3);margin-bottom:10px}
-.princ h3{margin:0;font-size:18px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
-.princ p{margin:8px 0 0;font-size:14.5px;color:var(--deserto-txt-2)}
-.princ.pausado::after{background:rgba(255,255,255,.35);box-shadow:none}
 
-/* Feed: "ver mais" só no celular */
-.feed-mais{display:none;margin:4px 20px 16px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.24);background:transparent;color:var(--deserto-txt);font:inherit;font-weight:700;font-size:14px;cursor:pointer}
-
-/* Como começamos: leve, sem painel em volta */
-#comecar{padding-block:30px 40px;scroll-margin-top:90px}
-.passos-topo{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin:0 0 18px}
-.passos-topo h2{margin:0;font-weight:300;font-size:clamp(26px,3.2vw,36px);letter-spacing:-.02em}
-.passos-topo h2 strong{font-weight:800}
-.passos-topo p{margin:0;color:var(--deserto-txt-2)}
-.passos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
-.passo{position:relative;padding:22px 24px;border-left:1px solid var(--deserto-linha)}
-.passo:first-child{border-left:0}
-.passo h3{margin:0;font-size:17px;font-weight:800}
-.passo p{margin:8px 0 0;font-size:14px;color:var(--deserto-txt-2)}
 
 /* Contato */
 .fecho-sub{margin:12px 0 0;color:var(--deserto-txt-2)}
@@ -333,16 +264,9 @@ button.btn.demo{cursor:pointer}
 .rod-links a:hover{color:var(--deserto-txt)}
 .rod-copy{color:var(--deserto-txt-3)}
 
-@media (max-width:1100px){
-  .passos{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
 @media (max-width:1023px){
-  .agente{position:relative;left:auto;top:auto;transform:none;width:100%;max-width:420px;aspect-ratio:auto;height:360px;justify-self:center;order:-1;margin-top:1vh}
-  .mosaico,.fecho{grid-template-columns:1fr}
-  .feed{grid-column:auto}
-  .feed .line{grid-template-columns:1fr;gap:3px;font-size:12px}
-  .principios{grid-template-columns:1fr}
-  .op-topo,.sol-topo{grid-template-columns:1fr}
+  .fecho{grid-template-columns:1fr}
+  .sol-topo{grid-template-columns:1fr}
   .ciclo{display:flex;flex-direction:column;gap:10px}
   .etapa{display:block}
   .ciclo::before,.ciclo::after{display:none}
@@ -351,8 +275,6 @@ button.btn.demo{cursor:pointer}
   .et-lado{padding-left:0;border-left:0;padding-top:18px;border-top:1px solid var(--deserto-linha)}
   footer{grid-template-columns:1fr}
   .lead-form{max-width:100%}
-  .passo{border-left:0;border-bottom:1px solid var(--deserto-linha);padding:18px 0}
-  .passo:last-child{border-bottom:0}
 }
 @media (max-width:760px){
   .rod-links a{min-height:44px}
@@ -360,17 +282,11 @@ button.btn.demo{cursor:pointer}
   .mini{grid-template-columns:auto 1fr}
   .mini .chip{grid-column:2;justify-self:start}
   .btn{min-height:44px}
-  .feed-mais{display:inline-flex;align-items:center}
-  .feed:not(.aberto) #feed-lines > :nth-child(n+5){display:none}
-  .passos{grid-template-columns:1fr}
   .fecho .acoes .btn{width:100%;justify-content:center}
   .card{border-radius:20px;padding:20px}
   .escolha .esc{font-size:14px;min-height:46px}
   .sol-fim{flex-direction:column;align-items:flex-start}
   .sol-fim .btn{width:100%;justify-content:center}
-  .princ{padding:18px 16px 20px}
-  .princ h3{font-size:16px}
-  .princ p{font-size:13.5px}
   .et-painel{padding:16px}
   .vidro{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(12,20,16,.82);border:1px solid var(--deserto-borda);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),var(--deserto-sombra)}
   [data-tema="noite"] .vidro{background:rgba(6,10,18,.85)}
@@ -378,9 +294,7 @@ button.btn.demo{cursor:pointer}
 
 .revela{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
 .revela.visivel{opacity:1;transform:none}
-.mosaico .card{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
-.mosaico .card:hover{transform:translateY(-4px)}
-#solucoes,#operacao,#comecar,#contato{content-visibility:auto;contain-intrinsic-size:auto 800px}
+#solucoes,#operacao,#contato{content-visibility:auto;contain-intrinsic-size:auto 800px}
 
 
 @media (prefers-reduced-motion:reduce){
@@ -575,6 +489,28 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
   </div>
 </section>
 
+<section id="operacao" class="s-secao s-secao--veu">
+  <div class="s-container">
+    <div class="s-cabecalho">
+      <h2 class="s-h2">A estratégia é lida, calculada e decidida todos os dias.</h2>
+      <p class="s-p">O agente lê o relatório, ajusta o que cabe na estratégia combinada e manda para um especialista validar antes de entrar no ar.</p>
+    </div>
+    <div class="s-painel s-painel--forte feed">
+      <div class="feed__topo">
+        <span class="s-status">operação de hoje</span>
+        <span class="s-tag s-tag--exemplo">exemplo</span>
+      </div>
+      <ul class="feed__lista">
+        <li class="feed__item"><span class="feed__hora">04:12</span><span class="feed__evento"><span class="feed__canal">Google Ads</span><span>custo por lead qualificado 312 → 208</span><span class="feed__acao">verba realocada</span></span></li>
+        <li class="feed__item"><span class="feed__hora">07:03</span><span class="feed__evento"><span class="feed__canal">Meta</span><span>criativo 4 saturado, frequência 4,8</span><span class="feed__acao">pausado</span></span></li>
+        <li class="feed__item"><span class="feed__hora">09:30</span><span class="feed__evento"><span class="feed__canal">CRM</span><span>3% dos leads sem origem</span><span class="feed__acao">alerta aberto</span></span></li>
+        <li class="feed__item feed__item--vivo"><span class="feed__hora">11:47</span><span class="feed__evento"><span class="feed__canal">Google Ads</span><span>Conquista bate a meta pelo 3º dia</span><span class="feed__acao">pedido de verba enviado</span></span></li>
+        <li class="feed__item"><span class="feed__hora">23:58</span><span class="feed__evento"><span class="feed__canal">Fechamento</span><span>leitura do dia concluída</span><span class="feed__acao">2 reports enviados</span></span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <section id="solucoes" class="cont" aria-labelledby="sol-titulo">
   <div class="painel revela">
     <div class="sol-topo">
@@ -683,82 +619,7 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
   </div>
 </section>
 
-<section id="operacao" class="cont">
-  <div class="painel revela">
-    <div class="op-topo">
-      <div>
-        <h2>A estratégia é lida, calculada e <strong>decidida todos os dias</strong>.</h2>
-        <p class="op-sub">Toda semana o agente lê o relatório e ajusta o que cabe na estratégia combinada. Qualquer mudança de estratégia vai para os especialistas validarem antes de entrar no ar.</p>
-      </div>
-  <div class="agente">
-      <canvas id="nuvem" aria-hidden="true"></canvas>
-      <div class="relatorio vidro" id="relatorio" aria-hidden="true">
-        <div class="titulo"><span id="rel-titulo"></span><span class="chip">exemplo</span></div>
-        <div id="rel-linhas"></div>
-        <p class="ajuste" id="rel-ajuste"></p>
-      </div>
-      <p class="sr" id="rel-resumo"></p>
-    </div>
-    </div>
 
-    <div class="mosaico">
-      <div class="card feed">
-        <div class="head"><span class="dot" aria-hidden="true"></span>operação de hoje<span class="chip">exemplo</span></div>
-        <div id="feed-lines"></div>
-        <button class="feed-mais" id="feed-mais" type="button" aria-expanded="false">Ver o dia inteiro</button>
-      </div>
-      <div class="card mail" id="mail">
-        <div class="h">
-          <div class="lbl">e-mail do agente <span class="chip">exemplo</span></div>
-          <div class="subj">Pedido de verba · Conquista + Preço</div>
-        </div>
-        <div class="body">
-          <p>Posso aumentar a verba em <span class="hi">R$ 5.000</span> na campanha Conquista? Ela trouxe o dobro da meta esperada.</p>
-          <p>A projeção é trazer novas vendas ainda nesta quinzena.</p>
-        </div>
-        <div class="acts">
-          <span class="btn demo">Validar</span>
-          <span class="btn demo">Ver os números</span>
-        </div>
-      </div>
-
-
-    </div>
-    <div class="principios">
-      <div class="princ">
-        <span class="p-num">01</span>
-        <h3>O agente lê, calcula e otimiza</h3>
-        <p>Sozinho, todos os dias, dentro da estratégia combinada.</p>
-      </div>
-      <div class="princ aprova">
-        <span class="p-num">02</span>
-        <h3>Nada muda fora da estratégia sem validação dos especialistas</h3>
-        <div class="aprovacao">
-          <button class="chave" id="chave-aprovacao" type="button" role="switch" aria-checked="true" aria-labelledby="rot-aprovacao" aria-describedby="status-aprovacao"></button>
-          <div class="rot"><b id="rot-aprovacao">Validação dos especialistas</b><span id="status-aprovacao" aria-live="polite">Ligada: o agente segue a estratégia</span></div>
-        </div>
-      </div>
-      <div class="princ">
-        <span class="p-num">03</span>
-        <h3>Limites combinados antes</h3>
-        <p>Os limites de verba e de risco são definidos com você e ficam registrados.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="comecar" class="cont" aria-labelledby="comecar-titulo">
-  <div class="passos-topo revela">
-    <h2 id="comecar-titulo">Como <strong>começamos</strong></h2>
-    <p>Do primeiro contato à operação rodando, sem surpresa no caminho.</p>
-  </div>
-  <ol class="passos">
-    <li class="passo revela"><span class="p-num">01</span><h3>Conversa</h3><p>Você fala com uma pessoa do nosso time no WhatsApp e conta onde quer chegar.</p></li>
-    <li class="passo revela"><span class="p-num">02</span><h3>Diagnóstico</h3><p>Olhamos anúncios, site, atendimento e funil para entender o que já funciona e o que está travando.</p></li>
-    <li class="passo revela"><span class="p-num">03</span><h3>Estratégia e limites</h3><p>Combinamos juntos a estratégia, a verba e os limites de risco. Fica tudo registrado.</p></li>
-    <li class="passo revela"><span class="p-num">04</span><h3>Operação 24por7</h3><p>Os agentes começam a trabalhar e você recebe o relatório toda semana. O que sai do combinado é validado pelos nossos especialistas.</p></li>
-  </ol>
-</section>
 
 <section id="contato" class="cont">
   <div class="fecho revela">
@@ -852,49 +713,6 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
   var copy = document.querySelector(".rod-copy");
   if (copy) copy.textContent = "\u00A9 " + new Date().getFullYear() + " Agência 24por7";
 
-  /* Feed "operação de hoje": mesma lógica do original */
-  var eventos = [
-    ["04:12", "Google Ads", "custo por lead qualificado <i>312 \u2192 268</i>", "verba realocada"],
-    ["07:03", "Meta", "criativo 4 saturado, frequência <i>4,8</i>", "pausado"],
-    ["09:30", "CRM", "<i>3%</i> dos leads sem origem", "alerta aberto"],
-    ["11:47", "Google Ads", "Conquista bate a meta pelo 3º dia", "e-mail de verba enviado", true],
-    ["16:20", "Meta", "público frio abaixo do piso", "congelado"],
-    ["23:58", "Fechamento", "leitura do dia concluída", "2 reports enviados"]
-  ];
-  var alvo = document.getElementById("feed-lines");
-  var mail = document.getElementById("mail");
-  var reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!alvo) return;
-
-  function linha(e, atraso) {
-    var el = document.createElement("div");
-    el.className = "line";
-    el.style.animationDelay = atraso + "ms";
-    if (e[4]) el.classList.add("hit");
-    el.innerHTML = '<span class="t">' + e[0] + '</span><span>' + e[1] + " · " + e[2] + " · <b>" + e[3] + "</b></span>";
-    return el;
-  }
-  function abrirEmail() {
-    if (!mail || reduz) return;
-    mail.classList.remove("in");
-    void mail.offsetWidth;
-    mail.classList.add("in");
-  }
-  eventos.forEach(function (e, n) {
-    var atraso = reduz ? 0 : n * 110;
-    alvo.appendChild(linha(e, atraso));
-    if (e[4]) setTimeout(abrirEmail, atraso + 250);
-  });
-  if (reduz) return;
-  var i = eventos.length;
-  setInterval(function () {
-    if (document.hidden) return;
-    var e = eventos[i % eventos.length];
-    i++;
-    alvo.appendChild(linha(e, 0));
-    if (e[4]) setTimeout(abrirEmail, 250);
-    if (alvo.children.length > eventos.length) alvo.removeChild(alvo.firstElementChild);
-  }, 3600);
 })();
 
 /* Tema dia/noite: o botão alterna e a escolha fica salva. */
@@ -914,18 +732,6 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
   rotular();
 })();
 
-/* Interruptor de aprovação */
-(function () {
-  var chave = document.getElementById("chave-aprovacao");
-  if (!chave) return;
-  var card = chave.closest(".princ"), status = document.getElementById("status-aprovacao");
-  chave.addEventListener("click", function () {
-    var ligada = chave.getAttribute("aria-checked") !== "true";
-    chave.setAttribute("aria-checked", String(ligada));
-    card.classList.toggle("pausado", !ligada);
-    status.textContent = ligada ? "Ligada: o agente segue a estratégia" : "Desligada: agente aguardando validação";
-  });
-})();
 
 
 
@@ -964,14 +770,6 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
 })();
 
 
-/* Feed no celular: 4 linhas e "Ver o dia inteiro" */
-(function () {
-  var b = document.getElementById("feed-mais"); if (!b) return;
-  b.addEventListener("click", function () {
-    var f = b.closest(".feed"), on = !f.classList.contains("aberto");
-    f.classList.toggle("aberto", on); b.setAttribute("aria-expanded", String(on)); b.textContent = on ? "Mostrar menos" : "Ver o dia inteiro";
-  });
-})();
 
 /* Seção de soluções: uma etapa aberta por vez */
 (function () {
@@ -1039,171 +837,6 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
 })();
 </script>
 
-<script>
-/*
- * O AGENTE
- * Partículas que leem o relatório da semana, em loop:
- * dados soltos -> o relatório inteiro de uma vez (os valores em partículas) -> o nome 24por7 sozinho
- * -> dispersam e recomeçam. O mouse afasta as partículas, que voltam.
- *
- * Para trocar a campanha, edite só o RELATORIO abaixo. Os números aparecem com o selo "exemplo".
- */
-var RELATORIO = {
-  titulo: "24por7 · Relatório semanal · 26/10 a 01/11",
-  metricas: [
-    { rotulo: "Contatos recebidos no WhatsApp", valor: "41" },
-    { rotulo: "Custo por contato", valor: "R$ 31" },
-    { rotulo: "Investimento no período", valor: "R$ 1.271" }
-  ],
-  ajuste: "Ajuste: anúncio sem retorno pausado; investimento realocado para o anúncio com maior geração de contato.",
-  nome: "24por7"
-};
-(function () {
-  var box = document.querySelector(".agente");
-  var cv = document.getElementById("nuvem");
-  var card = document.getElementById("relatorio");
-  if (!box || !cv || !card) return;
-  var ctx = cv.getContext("2d");
-  var reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var w = 0, h = 0, dpr = 1, pts = [], alvos = {}, ativo = true, faseAtual = "";
-  var mouse = { x: -9999, y: -9999 };
-
-  /* Ciclo: dados soltos -> o relatório inteiro de uma vez -> 24por7 sozinho -> dispersa (13,5 s) */
-  var FASES = [{ id: "dados", ms: 1800 }, { id: "relatorio", ms: 6500 }, { id: "nome", ms: 4000 }, { id: "dispersa", ms: 1200 }];
-  var CICLO = FASES.reduce(function (s, f) { return s + f.ms; }, 0);
-
-  /* Monta o card com os dados do RELATORIO */
-  document.getElementById("rel-titulo").textContent = RELATORIO.titulo;
-  document.getElementById("rel-ajuste").textContent = RELATORIO.ajuste;
-  var linhas = document.getElementById("rel-linhas");
-  RELATORIO.metricas.forEach(function (m) {
-    var l = document.createElement("div"); l.className = "linha";
-    l.innerHTML = '<span class="rot"></span><span class="val"></span>';
-    l.querySelector(".rot").textContent = m.rotulo;
-    if (reduz) l.querySelector(".val").textContent = m.valor;
-    linhas.appendChild(l);
-  });
-  document.getElementById("rel-resumo").textContent = RELATORIO.titulo + " (exemplo). " +
-    RELATORIO.metricas.map(function (m) { return m.rotulo + ": " + m.valor; }).join("; ") + ". " + RELATORIO.ajuste;
-
-  function aleatorio(n) {
-    var a = [];
-    for (var i = 0; i < n; i++) a.push({ x: w * (0.05 + Math.random() * 0.9), y: h * (0.08 + Math.random() * 0.84) });
-    return a;
-  }
-  /* Amostra os pixels de um texto desenhado num retângulo (em coordenadas do canvas) */
-  function amostrar(o, passo) {
-    var d = o.getImageData(0, 0, o.canvas.width, o.canvas.height).data, cand = [];
-    for (var y = 0; y < o.canvas.height; y += passo) for (var x = 0; x < o.canvas.width; x += passo) if (d[(y * o.canvas.width + x) * 4 + 3] > 128) cand.push({ x: x, y: y });
-    return cand;
-  }
-  function distribuir(cand, n, passo) {
-    var a = [];
-    for (var i = 0; i < n; i++) { var c = cand[Math.floor(Math.random() * cand.length)] || { x: w / 2, y: h / 2 }; a.push({ x: c.x + (Math.random() - 0.5) * passo * 0.6, y: c.y + (Math.random() - 0.5) * passo * 0.6 }); }
-    return a;
-  }
-  function tela() { var oc = document.createElement("canvas"); oc.width = Math.max(1, Math.round(w)); oc.height = Math.max(1, Math.round(h)); return oc.getContext("2d"); }
-
-  /* Os três valores, cada um exatamente no espaço .val da sua linha do card */
-  function valores(n) {
-    var o = tela(), rc = cv.getBoundingClientRect(), slots = card.querySelectorAll(".val");
-    o.fillStyle = "#000"; o.textAlign = "right"; o.textBaseline = "middle";
-    slots.forEach(function (sl, i) {
-      var r = sl.getBoundingClientRect(), tam = r.height * 0.82;
-      o.font = "800 " + tam + "px 'Nunito', system-ui, sans-serif";
-      o.fillText(RELATORIO.metricas[i].valor, r.right - rc.left, r.top - rc.top + r.height / 2);
-    });
-    var passo = 1;
-    return distribuir(amostrar(o, passo), n, passo);
-  }
-  function nome(n) {
-    var o = tela(), tam = h * 0.6;
-    o.font = "700 " + tam + "px 'Space Mono', ui-monospace, monospace";
-    var larg = o.measureText(RELATORIO.nome).width;
-    if (larg > w * 0.9) { tam *= (w * 0.9) / larg; o.font = "700 " + tam + "px 'Space Mono', ui-monospace, monospace"; }
-    o.fillStyle = "#000"; o.textAlign = "center"; o.textBaseline = "middle"; o.fillText(RELATORIO.nome, w / 2, h / 2);
-    var passo = Math.max(2, Math.round(tam / 30));
-    return distribuir(amostrar(o, passo), n, passo);
-  }
-  function montar() {
-    var n = Math.round(Math.min(w < 450 ? 1400 : 2400, w * h * 0.016));
-    /* o card precisa estar no layout (mesmo invisível) para medir os espaços dos valores */
-    alvos = { dados: aleatorio(n), relatorio: valores(n), nome: nome(n), dispersa: aleatorio(n) };
-    if (pts.length !== n) pts = alvos.dados.map(function (p) { return { x: p.x, y: p.y, vx: 0, vy: 0, fase: Math.random() * 6.28, atraso: Math.random() * 0.5, brilho: Math.random() > 0.93 }; });
-  }
-  function medir() {
-    var r = cv.getBoundingClientRect();
-    if (!r.width) return;
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    w = r.width; h = r.height;
-    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    montar();
-  }
-  function faseEm(t) {
-    var m = t % CICLO, acc = 0;
-    for (var i = 0; i < FASES.length; i++) { if (m < acc + FASES[i].ms) return { f: FASES[i], p: (m - acc) / FASES[i].ms }; acc += FASES[i].ms; }
-    return { f: FASES[0], p: 0 };
-  }
-  function cor(p, f) {
-    var dia = false; /* vidro escuro nos dois temas */
-    if (f.id === "relatorio") return dia ? [15, 90, 78, 0.95] : [0, 255, 157, 0.92];
-    if (f.id === "nome") return p.brilho ? (dia ? [0, 175, 110, 1] : [214, 255, 233, 1]) : (dia ? [15, 90, 78, 0.92] : [0, 255, 157, 0.88]);
-    if (p.brilho) return dia ? [0, 175, 110, 0.9] : [226, 234, 255, 0.9];
-    return dia ? [15 + 30 * Math.sin(p.fase), 95, 85, 0.55] : [60, 110, 255, 0.6];
-  }
-  function desenhar(t) {
-    if (!w) return;
-    var fp = faseEm(t), f = fp.f, alvo = alvos[f.id];
-    if (f.id !== faseAtual) { faseAtual = f.id; card.classList.toggle("visivel", f.id === "relatorio"); }
-    ctx.clearRect(0, 0, w, h);
-    ctx.globalCompositeOperation = document.documentElement.dataset.tema === "noite" ? "lighter" : "source-over";
-    for (var i = 0; i < pts.length; i++) {
-      var p = pts[i], a = alvo[i];
-      var forca = fp.p > p.atraso * 0.3 ? (f.id === "dispersa" ? 0.02 : 0.085) : 0.012;
-      var flut = f.id === "dados" || f.id === "dispersa" ? 6 : (f.id === "relatorio" ? 0.25 : 0.7);
-      p.vx += (a.x + Math.sin(t * 0.0011 + p.fase) * flut - p.x) * forca;
-      p.vy += (a.y + Math.cos(t * 0.0013 + p.fase) * flut - p.y) * forca;
-      var dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy, raio = 70;
-      if (d2 < raio * raio) { var d = Math.sqrt(d2) || 1, emp = (1 - d / raio) * 4; p.vx += dx / d * emp; p.vy += dy / d * emp; }
-      p.vx *= 0.8; p.vy *= 0.8; p.x += p.vx; p.y += p.vy;
-      var c = cor(p, f), tam = f.id === "relatorio" ? 1.3 : (f.id === "nome" ? 1.9 : 1.6);
-      ctx.fillStyle = "rgba(" + (c[0] | 0) + "," + (c[1] | 0) + "," + (c[2] | 0) + "," + c[3] + ")";
-      ctx.fillRect(p.x, p.y, tam, tam);
-    }
-    ctx.globalCompositeOperation = "source-over";
-  }
-  box.addEventListener("pointermove", function (e) { var r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
-  box.addEventListener("pointerleave", function () { mouse.x = mouse.y = -9999; });
-  var rid = 0;
-  function laco(t) { if (ativo) { desenhar(t); rid = requestAnimationFrame(laco); } }
-  function iniciar() {
-    if (reduz) {
-      medir();
-      /* Renderiza um unico frame estatico na fase relatorio */
-      var alvo = alvos.relatorio;
-      for (var i = 0; i < pts.length; i++) { pts[i].x = alvo[i].x; pts[i].y = alvo[i].y; }
-      desenhar(6500); /* meio da fase relatorio */
-      card.classList.add("visivel");
-      return;
-    }
-    medir();
-  }
-  var fontes = document.fonts && document.fonts.load ? Promise.all([document.fonts.load("700 40px 'Space Mono'"), document.fonts.load("800 40px 'Nunito'")]) : Promise.resolve();
-  fontes.then(iniciar, iniciar);
-  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) {
-    ativo = es[0].isIntersecting;
-    if (ativo && !rid) { rid = requestAnimationFrame(laco); }
-  }).observe(box);
-  document.addEventListener("visibilitychange", function() {
-    if (document.hidden) { ativo = false; cancelAnimationFrame(rid); rid = 0; }
-    /* ao voltar, o IntersectionObserver reativa se o canvas estiver visível */
-  });
-  var tempo;
-  window.addEventListener("resize", function () { clearTimeout(tempo); tempo = setTimeout(function () { if (!reduz) medir(); }, 180); });
-})();
-
-</script>
 <!-- Formulário de contato: envia pro Cloud Function (Meta Conversions API + RD Station + e-mail) -->
 <script>
 (function () {
