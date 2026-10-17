@@ -17,6 +17,8 @@
       "docs/**",
       "tests/**",
       "scripts/**",
+      "package.json",
+      "package-lock.json",
       "README.md",
       "CLAUDE.md"
     ],
