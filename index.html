@@ -108,16 +108,16 @@ a{color:inherit;text-decoration:none}
 /* Desktop: blur 22px somente no menu e na notificacao; resto em 12px ou sem blur */
 .vidro:not(nav):not(.notif){backdrop-filter:blur(12px) saturate(120%);-webkit-backdrop-filter:blur(12px) saturate(120%)}
 
-/* Nav */
-nav{position:sticky;top:14px;z-index:20;margin:14px auto 0;width:min(1320px,calc(100% - 28px));display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 14px 8px 22px;border-radius:999px}
-nav .mk{--mark:22px}
-.links{display:flex;gap:4px}
-.links a{position:relative;display:block;overflow:hidden;padding:6px 12px;border-radius:999px;font-size:14px;font-weight:600;color:var(--deserto-txt-2)}
-.links a span{display:block;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-.links a span+span{position:absolute;inset:6px 12px;transform:translateY(130%);color:var(--deserto-destaque)}
-.links a:hover span:first-child{transform:translateY(-130%)}
-.links a:hover span+span{transform:none}
-.acoes-nav{display:flex;gap:8px;align-items:center}
+/* Nav v2 */
+.s-nav{position:sticky;top:var(--esp-16);z-index:20;margin:var(--esp-16) auto 0;width:min(var(--largura-max),calc(100% - var(--margem) * 2));display:flex;align-items:center;justify-content:space-between;gap:var(--esp-16);padding:var(--esp-8) var(--esp-16);border-radius:var(--raio-pilula)}
+.s-nav__logo{height:22px;display:block}
+.s-nav__logo--dia{display:none}
+[data-tema="dia"] .s-nav__logo:not(.s-nav__logo--dia){display:none}
+[data-tema="dia"] .s-nav__logo--dia{display:block}
+.s-nav__links{display:flex;gap:var(--esp-4)}
+.s-nav__acoes{display:flex;gap:var(--esp-8);align-items:center}
+.s-nav__menu-bt{display:none}
+@media(max-width:768px){.s-nav__links{display:none}.s-nav__menu-bt{display:inline-flex}}
 
 /* Botões */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:999px;border:1px solid transparent;font:700 14px "Nunito",sans-serif;cursor:pointer;white-space:nowrap;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
@@ -127,7 +127,6 @@ nav .mk{--mark:22px}
 .btn.sec:hover{border-color:rgba(255,255,255,.55)}
 .btn.big{padding:15px 24px;font-size:15px}
 .icone-zap{flex:none}
-#tema{min-width:92px}
 .dot{width:7px;height:7px;border-radius:50%;background:#00C36E;box-shadow:0 0 8px rgba(0,255,157,.9);animation:pulse 2.6s ease-in-out infinite;flex:none}
 [data-tema="noite"] .dot{background:#00ff9d}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
@@ -294,12 +293,6 @@ footer{width:min(1320px,calc(100% - 28px));margin:0 auto 28px;padding:28px 0 14p
 .notif{min-height:var(--notif-h,auto)}
 .notif.troca .n-corpo{opacity:0;transform:translateY(8px)}
 
-/* Menu do celular */
-.menu-bt{display:none}
-.menu-cel{position:fixed;z-index:30;top:76px;left:14px;right:14px;display:grid;padding:8px;border-radius:24px;background:rgba(8,13,12,.92)!important;box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
-.menu-cel[hidden]{display:none}
-.menu-cel a{display:flex;align-items:center;min-height:48px;padding:0 16px;border-radius:16px;color:var(--deserto-txt);text-decoration:none;font-weight:700;font-size:16px}
-.menu-cel a:hover,.menu-cel a:focus-visible{background:rgba(255,255,255,.08)}
 
 
 /* Botões de demonstração: parecem interface, não chamam para ação */
@@ -374,8 +367,6 @@ button.btn.demo{cursor:pointer}
   .hero > .par-wrap{max-width:470px}
   .hero > .notif-wrap{position:relative;left:auto;top:auto;grid-area:notif;width:min(340px,100%)}
   .hero > .pin-video{width:min(300px,100%);justify-self:start}
-  .menu-bt{display:inline-flex}
-  .links{display:none}
   .agente{position:relative;left:auto;top:auto;transform:none;width:100%;max-width:420px;aspect-ratio:auto;height:360px;justify-self:center;order:-1;margin-top:1vh}
   .status{position:relative;border-radius:20px;justify-self:start}
   .mosaico,.fecho{grid-template-columns:1fr}
@@ -397,7 +388,7 @@ button.btn.demo{cursor:pointer}
 @media (max-width:760px){
   .so-desk{display:none}
   .rod-links a{min-height:44px}
-  #tema,.menu-bt{min-height:44px}
+  #tema{min-height:44px}
   .mini{grid-template-columns:auto 1fr}
   .mini .chip{grid-column:2;justify-self:start}
   .btn{min-height:44px}
@@ -433,7 +424,6 @@ button.btn.demo{cursor:pointer}
   .par{translate:none!important;transition:none!important}
   .vidro{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(12,20,16,.82);border:1px solid var(--deserto-borda);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),var(--deserto-sombra)}
   [data-tema="noite"] .vidro{background:rgba(6,10,18,.85)}
-  nav.vidro,.notif.vidro{backdrop-filter:blur(10px) saturate(120%);-webkit-backdrop-filter:blur(10px) saturate(120%);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.01) 40%),var(--deserto-vidro)}
 }
 @media (pointer:coarse){.par{translate:none!important;transition:none!important}}
 
@@ -458,7 +448,6 @@ button.btn.demo{cursor:pointer}
 .par{transition:translate .3s ease-out}
 #solucoes,#operacao,#comecar,#contato{content-visibility:auto;contain-intrinsic-size:auto 800px}
 
-@media (max-width:420px){#tema span{display:none}#tema{min-width:0}nav{padding-left:16px}}
 
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
@@ -590,24 +579,26 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
 <body>
 <div class="s-atmosfera" aria-hidden="true"></div>
 
-<nav class="vidro" aria-label="Principal">
-  <a class="mk" href="#topo" aria-label="Agência 24/7"><span class="num">24/7</span></a>
-  <div class="links" id="menu-links">
-    <a href="#solucoes"><span>Soluções</span><span aria-hidden="true">Soluções</span></a>
-    <a href="#operacao"><span>Como funciona</span><span aria-hidden="true">Como funciona</span></a>
-    <a href="#contato"><span>Contato</span><span aria-hidden="true">Contato</span></a>
+<nav class="s-painel s-nav" aria-label="Principal">
+  <a href="#topo" aria-label="24por7">
+    <img class="s-nav__logo" src="assets/brand/logo-24por7-horizontal.svg" alt="24por7" height="22">
+    <img class="s-nav__logo s-nav__logo--dia" src="assets/brand/logo-24por7-horizontal-dia.svg" alt="24por7" height="22">
+  </a>
+  <div class="s-nav__links" id="menu-links">
+    <a class="s-btn--link" href="#solucoes">Soluções</a>
+    <a class="s-btn--link" href="#operacao">Como funciona</a>
+    <a class="s-btn--link" href="#contato">Contato</a>
   </div>
-  <div class="acoes-nav">
-    <button class="btn sec" id="tema" type="button"></button>
-    <button class="btn sec menu-bt" id="menu-bt" type="button" aria-expanded="false" aria-controls="menu-cel">Menu</button>
-    <a class="btn sec" id="zap-topo" href="https://wa.me/5581992944339?text=Oi!%20Quero%20falar%20sobre%20a%20gest%C3%A3o%20da%20minha%20m%C3%ADdia." target="_blank" rel="noopener">WhatsApp</a>
+  <div class="s-nav__acoes">
+    <button class="s-btn--icone" id="tema" type="button" aria-label="Trocar para o tema noite"></button>
+    <button class="s-btn--icone s-nav__menu-bt" id="menu-bt" type="button" aria-expanded="false" aria-controls="menu-cel" aria-label="Abrir menu"></button>
+    <a class="s-btn--secundario" id="zap-topo" href="https://wa.me/5581992944339?text=Oi!%20Quero%20falar%20sobre%20a%20gest%C3%A3o%20da%20minha%20m%C3%ADdia." target="_blank" rel="noopener">WhatsApp</a>
   </div>
 </nav>
-<div class="menu-cel vidro" id="menu-cel" hidden>
-  <a href="#solucoes">Soluções</a>
-  <a href="#operacao">Como funciona</a>
-  <a href="#comecar">Como começamos</a>
-  <a href="#contato">Contato</a>
+<div class="s-painel" id="menu-cel" hidden style="position:fixed;z-index:30;top:76px;left:var(--margem);right:var(--margem);padding:var(--esp-8);border-radius:var(--raio-m)">
+  <a class="s-btn--link" href="#solucoes" style="display:flex;align-items:center;min-height:var(--alvo-toque);padding:0 var(--esp-16)">Soluções</a>
+  <a class="s-btn--link" href="#operacao" style="display:flex;align-items:center;min-height:var(--alvo-toque);padding:0 var(--esp-16)">Como funciona</a>
+  <a class="s-btn--link" href="#contato" style="display:flex;align-items:center;min-height:var(--alvo-toque);padding:0 var(--esp-16)">Contato</a>
 </div>
 
 <main>
@@ -984,8 +975,8 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
   var btn = document.getElementById("tema");
   function rotular() {
     var noite = document.documentElement.dataset.tema === "noite";
-    btn.innerHTML = noite ? "☀ <span>Dia</span>" : "☾ <span>Noite</span>";
-    btn.setAttribute("aria-label", noite ? "Mudar para o tema dia" : "Mudar para o tema noite");
+    btn.innerHTML = noite ? "☀" : "☾";
+    btn.setAttribute("aria-label", noite ? "Trocar para o tema dia" : "Trocar para o tema noite");
   }
   btn.addEventListener("click", function () {
     var novo = document.documentElement.dataset.tema === "noite" ? "dia" : "noite";
@@ -1110,9 +1101,9 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
 (function () {
   var bt = document.getElementById("menu-bt"), m = document.getElementById("menu-cel");
   if (!bt || !m) return;
-  function fecha() { m.hidden = true; bt.setAttribute("aria-expanded", "false"); bt.textContent = "Menu"; }
+  function fecha() { m.hidden = true; bt.setAttribute("aria-expanded", "false"); bt.setAttribute("aria-label", "Abrir menu"); }
   bt.addEventListener("click", function () {
-    var abre = m.hidden; m.hidden = !abre; bt.setAttribute("aria-expanded", String(abre)); bt.textContent = abre ? "Fechar" : "Menu";
+    var abre = m.hidden; m.hidden = !abre; bt.setAttribute("aria-expanded", String(abre)); bt.setAttribute("aria-label", abre ? "Fechar menu" : "Abrir menu");
     if (abre) m.querySelector("a").focus();
   });
   m.addEventListener("click", function (e) { if (e.target.closest("a")) fecha(); });
