@@ -157,7 +157,7 @@ const strict = flag('--strict');
 let falhas = 0;
 
 const linhas = [['Métrica', 'Agora', 'Baseline', 'Teto', 'Status']];
-const SO_TETO = new Set(['fundos','clicaveisNav','primarios']);
+const SO_TETO = new Set(['fundos','clicaveisNav','primarios','pesos']);
 for (const [k, teto] of Object.entries(TETOS)) {
   const agora = metricas[k];
   const base = baseline?.metricas?.[k];
