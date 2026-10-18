@@ -190,25 +190,17 @@ html,body{overflow-x:clip}
 .como__grade .s-foto{max-width:480px}
 @media(max-width:1023px){.como__grade{grid-template-columns:1fr;gap:var(--esp-48)}.como__grade .s-foto{max-width:100%}}
 
-/* FECHAMENTO */
-#contato{padding-block:20px 60px;scroll-margin-top:90px}
-.fecho{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;padding:0}
-.fecho h2{margin:0;font-weight:300;font-size:clamp(28px,3.8vw,44px);line-height:1.1;letter-spacing:-.028em;max-width:20ch;text-wrap:balance}
-.fecho h2 strong{font-weight:800}
-.fecho .acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+/* Contato */
+#contato{scroll-margin-top:90px}
+.contato__grade{display:grid;grid-template-columns:1fr 1fr;gap:var(--esp-96);align-items:start}
+.contato__grade > div:first-child{display:grid;gap:var(--esp-32)}
+.contato__form-painel{padding:var(--esp-32)}
+@media(max-width:1023px){.contato__grade{grid-template-columns:1fr;gap:var(--esp-48)}}
 
-footer{width:min(1320px,calc(100% - 28px));margin:0 auto 28px;padding:28px 0 14px;border-top:1px solid var(--deserto-linha);display:grid;grid-template-columns:1fr auto auto;gap:10px 28px;align-items:center;font-size:13px;color:var(--deserto-txt-2)}
-.rod-contato{display:flex;flex-wrap:wrap;gap:4px 18px}
-.rod-contato a{color:var(--deserto-txt-2);text-decoration:none;font-weight:600;min-height:32px;display:inline-flex;align-items:center}
-.rod-contato a:hover{color:var(--deserto-txt)}
-.rod-legal{display:flex;flex-wrap:wrap;gap:4px 18px;grid-column:1/-1}
-.rod-legal a{color:var(--deserto-txt-2);text-decoration:none;font-weight:600;min-height:32px;display:inline-flex;align-items:center}
-.rod-legal a:hover{color:var(--deserto-txt)}
 
 
 /* SOLUÇÕES */
 #solucoes{scroll-margin-top:90px}
-.fecho,footer{position:relative}
 
 /* Brilho no vidro: a borda acende onde o mouse passa, como luz batendo no vidro */
 .vidro::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:radial-gradient(240px circle at var(--mx,-600px) var(--my,-600px),rgba(255,255,255,.75),rgba(255,255,255,0) 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:3}
@@ -221,34 +213,10 @@ footer{width:min(1320px,calc(100% - 28px));margin:0 auto 28px;padding:28px 0 14p
 
 
 
-/* Contato */
-.fecho-sub{margin:12px 0 0;color:var(--deserto-txt-2)}
-.escolha{display:flex;flex-direction:column;gap:8px}
-.esc-tit{margin:0 0 6px;font-size:13px;font-weight:700;color:var(--deserto-txt-3)}
-.esc{display:flex;align-items:center;justify-content:space-between;min-height:50px;padding:0 18px;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:var(--deserto-txt);text-decoration:none;font-weight:700;transition:border-color .25s,background .25s}
-.esc:hover,.esc:focus-visible{border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.08)}
-.esc span:last-child{color:var(--deserto-destaque);transition:transform .25s}
-.esc:hover span:last-child{transform:translateX(4px)}
-.esc.todo{border-color:color-mix(in srgb,var(--deserto-destaque) 45%,transparent)}
 
-/* Rodapé */
-.rod-marca{display:flex;align-items:center;gap:14px}
-.rod-links{display:flex;flex-wrap:wrap;gap:4px 18px}
-.rod-links a{color:var(--deserto-txt-2);text-decoration:none;font-weight:600;min-height:32px;display:inline-flex;align-items:center}
-.rod-links a:hover{color:var(--deserto-txt)}
-.rod-copy{color:var(--deserto-txt-3)}
 
-@media (max-width:1023px){
-  .fecho{grid-template-columns:1fr}
-  footer{grid-template-columns:1fr}
-  .lead-form{max-width:100%}
-}
 @media (max-width:760px){
-  .rod-links a{min-height:44px}
   #tema{min-height:44px}
-  .btn{min-height:44px}
-  .fecho .acoes .btn{width:100%;justify-content:center}
-  .escolha .esc{font-size:14px;min-height:46px}
   .vidro{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(12,20,16,.82);border:1px solid var(--deserto-borda);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),var(--deserto-sombra)}
   [data-tema="noite"] .vidro{background:rgba(6,10,18,.85)}
 }
@@ -271,21 +239,6 @@ footer{width:min(1320px,calc(100% - 28px));margin:0 auto 28px;padding:28px 0 14p
   --green:#00ff9d;
 }
 
-/* ===== Formulário de contato (Cloud Function submitLead) ===== */
-.lead-form{display:grid;gap:12px;max-width:440px;margin-top:22px;padding-top:22px;border-top:1px solid var(--deserto-linha)}
-.lead-form .row{display:grid;gap:6px}
-.lead-form label{font-family:"Space Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--deserto-txt-3)}
-.lead-form input,.lead-form textarea{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:14px;color:var(--deserto-txt);font:inherit;font-size:14.5px;padding:11px 14px}
-.lead-form input::placeholder,.lead-form textarea::placeholder{color:var(--deserto-txt-3)}
-.lead-form input:focus,.lead-form textarea:focus{border-color:var(--deserto-destaque);outline:none}
-.lead-form textarea{resize:vertical;min-height:72px}
-.lead-form .msg{font-size:13px;color:var(--deserto-txt-2);min-height:1.2em;margin:0}
-.lead-form .msg.ok{color:var(--deserto-destaque)}
-.lead-form .msg.err{color:#ff8aa6}
-.lead-form button[type=submit]{justify-self:start}
-.lead-form button[disabled]{opacity:.6;cursor:default;transform:none}
-.lead-consent{font-size:12.5px;line-height:1.45;color:var(--deserto-txt-3);margin:0}
-.lead-consent a{color:var(--deserto-txt-2);text-decoration:underline;text-underline-offset:2px}
 
 /* ===== Widget de contato ===== */
 .wa-fab{position:fixed; right:20px; bottom:20px; z-index:60; width:60px; height:60px; border-radius:50%;
@@ -510,6 +463,7 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
         </div>
       </div>
     </div>
+      <a class="s-btn s-btn--link" href="https://wa.me/5581992944339?text=Oi!%20Quero%20montar%20a%20opera%C3%A7%C3%A3o%20completa%3A%20Ads%2C%20site%2C%20agentes%20de%20atendimento%20e%20CRM." target="_blank" rel="noopener" style="margin-top:var(--esp-24)">Quer as quatro frentes juntas? Montar minha operação</a>
   </div>
 </section>
 
@@ -547,44 +501,46 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
   </div>
 </section>
 
-<section id="contato" class="cont">
-  <div class="fecho revela">
-    <div>
-      <h2>Quer ver o que os nossos agentes têm a dizer sobre a <strong>sua conta</strong>?</h2>
-      <p class="fecho-sub">Uma pessoa do nosso time responde. Sem robô na primeira conversa.</p>
-      <div class="acoes">
-        <a class="btn cta big" id="zap-fim" href="https://wa.me/5581992944339?text=Oi!%20Quero%20falar%20sobre%20a%20gest%C3%A3o%20da%20minha%20m%C3%ADdia." target="_blank" rel="noopener" aria-label="Falar com um humano no WhatsApp"><svg class="icone-zap" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path fill="currentColor" d="M12 0C5.373 0 0 5.373 0 12c0 2.025.507 3.932 1.395 5.608L.05 23.708a.6.6 0 00.734.734l6.1-1.345A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.6a9.56 9.56 0 01-4.972-1.392l-.357-.213-3.69.813.827-3.632-.234-.372A9.565 9.565 0 012.4 12 9.6 9.6 0 0112 2.4 9.6 9.6 0 0121.6 12 9.6 9.6 0 0112 21.6z"/></svg>Falar com um humano</a>
-        <a class="btn sec big" id="form-link" href="#lead-form">Deixar meu contato</a>
+<section id="contato" class="s-secao">
+  <div class="s-container">
+    <div class="contato__grade">
+      <div>
+        <div class="s-cabecalho">
+          <h2 class="s-h2">Quer ver o que os agentes têm a dizer sobre a sua conta?</h2>
+          <p class="s-p">Uma pessoa do nosso time responde. Sem robô na primeira conversa.</p>
+        </div>
+        <div class="s-foto s-foto--paisagem s-foto--baixo">
+          <img src="assets/fotos/02-especialista-laptop.webp" alt="Especialista do time 24por7 trabalhando no notebook" width="1600" height="2000" loading="lazy">
+          <div class="s-foto__legenda s-painel">
+            <span class="s-status">especialista online</span>
+            <p class="s-p s-p--pequeno s-p--forte">Quem valida a estratégia é quem responde você.</p>
+          </div>
+        </div>
+        <a class="s-btn s-btn--primario" id="zap-fim" href="https://wa.me/5581992944339?text=Oi!%20Quero%20falar%20sobre%20a%20gest%C3%A3o%20da%20minha%20m%C3%ADdia." target="_blank" rel="noopener" aria-label="Falar com um humano no WhatsApp">
+          <svg class="s-btn__icone" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path fill="currentColor" d="M12 0C5.373 0 0 5.373 0 12c0 2.025.507 3.932 1.395 5.608L.05 23.708a.6.6 0 00.734.734l6.1-1.345A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.6a9.56 9.56 0 01-4.972-1.392l-.357-.213-3.69.813.827-3.632-.234-.372A9.565 9.565 0 012.4 12 9.6 9.6 0 0112 2.4 9.6 9.6 0 0121.6 12 9.6 9.6 0 0112 21.6z"/></svg>
+          Falar com um humano
+        </a>
       </div>
-      <form class="lead-form" id="lead-form" novalidate>
-        <div class="row">
-          <label for="lead-nome">Nome</label>
-          <input type="text" id="lead-nome" name="nome" autocomplete="name" required>
-        </div>
-        <div class="row">
-          <label for="lead-email">E-mail</label>
-          <input type="email" id="lead-email" name="email" autocomplete="email" required>
-        </div>
-        <div class="row">
-          <label for="lead-telefone">WhatsApp</label>
-          <input type="tel" id="lead-telefone" name="telefone" autocomplete="tel" inputmode="tel" placeholder="(81) 9 9999-9999" required>
-        </div>
-        <div class="row">
-          <label for="lead-mensagem">Mensagem (opcional)</label>
-          <textarea id="lead-mensagem" name="mensagem"></textarea>
-        </div>
-        <button type="submit" class="btn cta big">Deixar meu contato</button>
-        <p class="lead-consent">Ao enviar, você concorda com a nossa <a href="/privacidade" target="_blank" rel="noopener">Política de Privacidade</a> e autoriza o contato pelo e-mail e WhatsApp informados.</p>
-        <p class="msg" id="lead-msg" role="status" aria-live="polite"></p>
-      </form>
-    </div>
-    <div class="escolha">
-      <p class="esc-tit">Por onde você quer começar?</p>
-      <a class="esc" href="https://wa.me/5581992944339?text=Oi!%20Quero%20come%C3%A7ar%20pelo%20Tr%C3%A1fego%20Pago%20(Ads)." data-zap="Oi! Quero começar pelo Tráfego Pago (Ads)." target="_blank" rel="noopener"><span>Tráfego Pago (Ads)</span><span aria-hidden="true">→</span></a>
-      <a class="esc" href="https://wa.me/5581992944339?text=Oi!%20Quero%20come%C3%A7ar%20por%20um%20site%20ou%20landing%20page." data-zap="Oi! Quero começar por um site ou landing page." target="_blank" rel="noopener"><span>Sites e Landing Pages</span><span aria-hidden="true">→</span></a>
-      <a class="esc" href="https://wa.me/5581992944339?text=Oi!%20Quero%20come%C3%A7ar%20pelos%20Agentes%20de%20Atendimento%20no%20site%20e%20no%20WhatsApp." data-zap="Oi! Quero começar pelos Agentes de Atendimento no site e no WhatsApp." target="_blank" rel="noopener"><span>Agentes de Atendimento</span><span aria-hidden="true">→</span></a>
-      <a class="esc" href="https://wa.me/5581992944339?text=Oi!%20Quero%20come%C3%A7ar%20pela%20implanta%C3%A7%C3%A3o%20do%20RD%20Station%20CRM." data-zap="Oi! Quero começar pela implantação do RD Station CRM." target="_blank" rel="noopener"><span>CRM · RD Station</span><span aria-hidden="true">→</span></a>
-      <a class="esc todo" href="https://wa.me/5581992944339?text=Oi!%20Quero%20montar%20a%20opera%C3%A7%C3%A3o%20completa%3A%20Ads%2C%20site%2C%20agentes%20de%20atendimento%20e%20CRM." data-zap="Oi! Quero montar a operação completa: Ads, site, agentes de atendimento e CRM." target="_blank" rel="noopener"><span>O ciclo completo</span><span aria-hidden="true">→</span></a>
+      <div class="s-painel contato__form-painel">
+        <form class="s-pilha" id="lead-form" novalidate>
+          <div class="s-campo">
+            <label class="s-campo__rotulo" for="lead-nome">Nome</label>
+            <input class="s-campo__input" type="text" id="lead-nome" name="nome" autocomplete="name" required>
+          </div>
+          <div class="s-campo">
+            <label class="s-campo__rotulo" for="lead-telefone">WhatsApp</label>
+            <input class="s-campo__input" type="tel" id="lead-telefone" name="telefone" autocomplete="tel" inputmode="tel" placeholder="(81) 9 9999-9999" required>
+          </div>
+          <div class="s-campo">
+            <label class="s-campo__rotulo" for="lead-email">E-mail</label>
+            <input class="s-campo__input" type="email" id="lead-email" name="email" autocomplete="email" required>
+            <span class="s-campo__ajuda">Só usamos para responder você.</span>
+          </div>
+          <button type="submit" class="s-btn s-btn--secundario">Deixar meu contato</button>
+          <p class="s-legenda">Ao enviar, você concorda com a nossa <a class="s-link" href="/privacidade" target="_blank" rel="noopener">Política de Privacidade</a> e autoriza o contato pelo e-mail e WhatsApp informados.</p>
+          <p class="s-campo__erro" id="lead-msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
     </div>
   </div>
 </section>
@@ -634,8 +590,6 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
   });
   var insta = document.getElementById("insta-link"); if (insta) { if (INSTAGRAM) insta.href = INSTAGRAM; else insta.style.display = "none"; }
   var priv = document.getElementById("privacidade-link"); if (priv) priv.href = PRIVACIDADE;
-  var form = document.getElementById("form-link");
-  if (form) form.href = FORMULARIO;
   var copy = document.querySelector(".rod-copy");
   if (copy) copy.textContent = "\u00A9 " + new Date().getFullYear() + " Agência 24por7";
 
@@ -807,7 +761,7 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
       nome: form.nome.value.trim(),
       email: form.email.value.trim(),
       telefone: form.telefone.value.trim(),
-      mensagem: form.mensagem.value.trim(),
+      mensagem: "",
       eventId: eventId,
       fbc: cookie("_fbc"),
       fbp: cookie("_fbp"),
@@ -822,13 +776,13 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
 
     if (!dados.email) {
       msg.textContent = "Preencha o e-mail pra gente conseguir te responder.";
-      msg.className = "msg err";
+      msg.className = "s-campo__erro";
       return;
     }
 
     if (btn) { btn.disabled = true; btn.textContent = "Enviando…"; }
     msg.textContent = "";
-    msg.className = "msg";
+    msg.className = "s-campo__erro";
 
     fetch(ENDPOINT, {
       method: "POST",
@@ -840,13 +794,13 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
         // Conversoes disparam somente apos sucesso da Cloud Function (2xx)
         if (window.fbq) fbq("track", "Lead", { content_name: "Formulário — Landing Page" }, { eventID: eventId });
         if (window.gtag) gtag("event", "conversion", { "send_to": "AW-18456597202/hLl8CK7V1vscENKl5eBE" });
-        msg.textContent = "Recebemos seu contato. Uma pessoa do time te chama no WhatsApp em até 6h.";
-        msg.className = "msg ok";
+        msg.textContent = "Recebemos. Uma pessoa do time responde em horário comercial.";
+        msg.className = "s-campo__erro";
         form.reset();
       })
       .catch(function () {
-        msg.innerHTML = 'Não conseguimos enviar agora. <a href="https://wa.me/5581992944339?text=Oi!%20Vim%20pelo%20site%20da%2024por7%20e%20quero%20entender%20como%20voc%C3%AAs%20podem%20ajudar%20a%20minha%20empresa." target="_blank" rel="noopener" style="color:var(--deserto-destaque);text-decoration:underline">Falar com uma pessoa no WhatsApp</a>';
-        msg.className = "msg err";
+        msg.innerHTML = 'Não deu para enviar agora. <a href="https://wa.me/5581992944339?text=Oi!%20Vim%20pelo%20site%20da%2024por7%20e%20quero%20entender%20como%20voc%C3%AAs%20podem%20ajudar%20a%20minha%20empresa." target="_blank" rel="noopener" class="s-link">Fale com uma pessoa no WhatsApp</a>';
+        msg.className = "s-campo__erro";
       })
       .finally(function () {
         if (btn) { btn.disabled = false; btn.textContent = "Deixar meu contato"; }
