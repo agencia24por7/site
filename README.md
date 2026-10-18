@@ -10,6 +10,18 @@ Site institucional de uma página. HTML, CSS e JavaScript puros, sem framework.
 
 Relatório completo em `docs/ux-audit/README.md`, com tabela de achados (A/B/C) e plano de execução.
 
+## Sistema visual
+
+O site usa um sistema visual definido em:
+- `assets/css/tokens.css` — valores de cor, tipografia, espaço, raio e movimento
+- `assets/css/components.css` — blocos reutilizáveis (prefixo `.s-`)
+- `docs/design/SISTEMA.md` — regras e tetos
+- `docs/design/CONTEUDO.md` — textos aprovados
+
+Para verificar: `node scripts/design-check.mjs --strict`
+
+Regra: nenhum valor bruto (px, hex, rgba, ms) fora de tokens.css.
+
 ## Pendências legais
 
 ### Banner de cookies (PR separado)
