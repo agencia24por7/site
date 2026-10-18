@@ -180,6 +180,16 @@ html,body{overflow-x:clip}
 /* OPERAÇÃO */
 #operacao{scroll-margin-top:90px}
 
+/* Como funciona */
+#como-funciona{scroll-margin-top:90px}
+.como__grade{display:grid;grid-template-columns:3fr 2fr;gap:var(--esp-96);align-items:start}
+.como__passos{display:grid;gap:0}
+.passo{padding-block:var(--esp-24);border-top:var(--borda) solid var(--linha)}
+.passo:first-child{border-top:0}
+.passo__num{display:block;font-family:var(--fonte-mono);font-size:var(--t-legenda);color:var(--acento);margin-bottom:var(--esp-8)}
+.como__grade .s-foto{max-width:480px}
+@media(max-width:1023px){.como__grade{grid-template-columns:1fr;gap:var(--esp-48)}.como__grade .s-foto{max-width:100%}}
+
 /* FECHAMENTO */
 #contato{padding-block:20px 60px;scroll-margin-top:90px}
 .fecho{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;padding:0}
@@ -245,7 +255,7 @@ footer{width:min(1320px,calc(100% - 28px));margin:0 auto 28px;padding:28px 0 14p
 
 .revela{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
 .revela.visivel{opacity:1;transform:none}
-#solucoes,#operacao,#contato{content-visibility:auto;contain-intrinsic-size:auto 800px}
+#solucoes,#operacao,#como-funciona,#contato{content-visibility:auto;contain-intrinsic-size:auto 800px}
 
 
 @media (prefers-reduced-motion:reduce){
@@ -384,7 +394,7 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
   </a>
   <div class="s-nav__links" id="menu-links">
     <a class="s-btn--link" href="#solucoes">Soluções</a>
-    <a class="s-btn--link" href="#operacao">Como funciona</a>
+    <a class="s-btn--link" href="#como-funciona">Como funciona</a>
     <a class="s-btn--link" href="#contato">Contato</a>
   </div>
   <div class="s-nav__acoes">
@@ -503,7 +513,39 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
   </div>
 </section>
 
-
+<section id="como-funciona" class="s-secao">
+  <div class="s-container">
+    <div class="s-cabecalho">
+      <h2 class="s-h2">Como funciona</h2>
+    </div>
+    <div class="como__grade">
+      <div class="como__passos">
+        <div class="passo">
+          <span class="passo__num">01</span>
+          <h3 class="s-h3">O agente lê</h3>
+          <p class="s-p s-p--pequeno">Todo dia ele lê os números de cada anúncio e compara com a estratégia combinada.</p>
+        </div>
+        <div class="passo">
+          <span class="passo__num">02</span>
+          <h3 class="s-h3">O agente decide</h3>
+          <p class="s-p s-p--pequeno">O que não traz retorno é pausado, o que funciona ganha espaço, dentro dos limites de verba.</p>
+        </div>
+        <div class="passo">
+          <span class="passo__num">03</span>
+          <h3 class="s-h3">Um especialista valida</h3>
+          <p class="s-p s-p--pequeno">Nada fora da estratégia entra no ar sem uma pessoa do time aprovar.</p>
+        </div>
+      </div>
+      <div class="s-foto">
+        <img src="assets/fotos/06-cliente-lendo-relatorio.webp" alt="Cliente lendo o relatório da semana no celular" width="1600" height="2000" loading="lazy">
+        <div class="s-foto__legenda s-painel">
+          <span class="s-status">relatório da semana</span>
+          <p class="s-p s-p--pequeno s-p--forte">Chegou no seu WhatsApp, em linguagem simples: o que foi feito e por quê.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section id="contato" class="cont">
   <div class="fecho revela">
@@ -560,7 +602,7 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
   </div>
   <div class="rod-links" role="navigation" aria-label="Rodapé">
     <a href="#solucoes">Soluções</a>
-    <a href="#operacao">Como funciona</a>
+    <a href="#como-funciona">Como funciona</a>
     <a href="#contato">Contato</a>
   </div>
   <div class="rod-legal">
