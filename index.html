@@ -157,42 +157,6 @@ body{margin:0;min-height:100vh}
   *{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
 }
-
-
-/* ===== Widget de contato ===== */
-.wa-fab{position:fixed; right:20px; bottom:20px; z-index:60; width:60px; height:60px; border-radius:50%;
-  background:var(--green); display:flex; align-items:center; justify-content:center; cursor:pointer;
-  box-shadow:0 6px 24px rgba(0,255,157,.35); border:0;
-  opacity:0; pointer-events:none; transform:translateY(8px);
-  transition:opacity .2s ease, transform .2s ease}
-.wa-fab.visivel{opacity:1; pointer-events:auto; transform:translateY(0)}
-.wa-fab.visivel:hover{transform:scale(1.06)}
-.wa-fab svg{width:28px; height:28px}
-.wa-fab .wa-dot{position:absolute; top:4px; right:4px; width:12px; height:12px; border-radius:50%;
-  background:#ff5b5b; border:2px solid var(--ground); display:none}
-.wa-fab .wa-dot.show{display:block}
-.wa-panel{position:fixed; right:20px; bottom:92px; z-index:60; width:min(360px,calc(100vw - 40px));
-  height:min(520px,calc(100vh - 140px)); background:var(--surface); border:1px solid var(--rule);
-  border-radius:8px; display:none; flex-direction:column; overflow:hidden;
-  box-shadow:0 20px 60px rgba(0,0,0,.5)}
-.wa-panel.open{display:flex}
-.wa-panel .wa-head{background:#0a3d2e; padding:14px 16px; display:flex; align-items:center; gap:10px;
-  border-bottom:1px solid var(--rule)}
-.wa-panel .wa-head b{font-size:14px}
-.wa-status{display:flex; align-items:center; gap:6px; font-size:11.5px; color:var(--ink-2); margin-top:2px}
-.wa-status-dot{width:7px; height:7px; border-radius:50%; background:#00C36E; box-shadow:0 0 6px rgba(0,195,110,.7);
-  flex:none; animation:wa-pulse 2.6s ease-in-out infinite}
-@keyframes wa-pulse{0%,100%{opacity:1}50%{opacity:.4}}
-@media (prefers-reduced-motion:reduce){.wa-status-dot{animation:none}}
-.wa-resposta{display:block; font-size:11px; color:var(--ink-3); margin-top:1px}
-.wa-zap-link{display:flex; align-items:center; justify-content:center; width:100%; padding:11px;
-  border-radius:4px; border:0; background:var(--green); color:var(--ground);
-  font-family:"Space Mono",ui-monospace,monospace; font-size:12px; letter-spacing:.03em;
-  text-decoration:none; font-weight:700; cursor:pointer; min-height:44px; text-align:center}
-.wa-panel .wa-close{margin-left:auto; cursor:pointer; color:var(--ink-2); font-size:20px; line-height:1;
-  background:none; border:0; padding:4px}
-.wa-body-simple{padding:16px}
-@media (max-width:480px){.wa-panel{right:10px; bottom:82px} .wa-fab{right:14px; bottom:14px}}
 </style>
 <!-- Google tag (gtag.js) - GA4 property da Agência 24/7 -->
 <script>
@@ -568,42 +532,6 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
 
 
 
-/* FAB condicional: visivel entre o hero e a secao de contato.
-   IntersectionObserver como fonte principal; scroll+rAF como fallback. */
-(function () {
-  var fab = document.getElementById("wa-fab");
-  if (!fab) return;
-  var hero = document.getElementById("topo");
-  var contato = document.getElementById("contato");
-  var heroVis = true, contatoVis = false, scrollPend = false;
-
-  function atualiza() { fab.classList.toggle("visivel", !heroVis && !contatoVis); }
-
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (e.target === hero) heroVis = e.isIntersecting;
-        else if (e.target === contato) contatoVis = e.isIntersecting;
-      });
-      atualiza();
-    }, { threshold: 0.05 });
-    if (hero) io.observe(hero);
-    if (contato) io.observe(contato);
-  }
-
-  /* Fallback: scroll passive + rAF para ambientes sem IO ou com IO lento */
-  function checar() {
-    if (hero) { var hr = hero.getBoundingClientRect(); heroVis = hr.bottom > 0 && hr.top < innerHeight; }
-    if (contato) { var cr = contato.getBoundingClientRect(); contatoVis = cr.top < innerHeight && cr.bottom > 0; }
-    atualiza();
-  }
-  addEventListener("scroll", function () {
-    if (scrollPend) return; scrollPend = true;
-    requestAnimationFrame(function () { scrollPend = false; checar(); });
-  }, { passive: true });
-  addEventListener("resize", checar);
-  checar();
-})();
 </script>
 
 <!-- Formulário de contato: envia pro Cloud Function (Meta Conversions API + RD Station + e-mail) -->
@@ -713,41 +641,6 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
 </script>
 
 
-<!-- Widget de contato -->
-<button class="wa-fab" id="wa-fab" aria-label="Falar com a Agência 24por7" type="button">
-  <span class="wa-dot" id="wa-dot"></span>
-  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2C6.48 2 2 6.28 2 11.5c0 2.02.67 3.9 1.8 5.44L2.6 21.4a.6.6 0 0 0 .76.76l4.6-1.47A10.6 10.6 0 0 0 12 21c5.52 0 10-4.28 10-9.5S17.52 2 12 2Z" fill="#070f26"/></svg>
-</button>
-
-<div class="wa-panel" id="wa-panel" role="dialog" aria-label="Contato com a Agência 24por7">
-  <div class="wa-head">
-    <div>
-      <b>Agência 24por7</b>
-      <span class="wa-status"><span class="wa-status-dot" aria-hidden="true"></span>Nossos agentes estão trabalhando agora</span>
-      <span class="wa-resposta">Uma pessoa do time te responde em até 6h</span>
-    </div>
-    <button class="wa-close" id="wa-close" aria-label="Fechar" type="button">&times;</button>
-  </div>
-  <div class="wa-body-simple">
-    <a class="wa-zap-link" id="wa-zap-widget" href="https://wa.me/5581992944339?text=Oi!%20Vim%20pelo%20site%20da%2024por7%20e%20quero%20entender%20como%20voc%C3%AAs%20podem%20ajudar%20a%20minha%20empresa." target="_blank" rel="noopener">Falar com uma pessoa no WhatsApp</a>
-  </div>
-</div>
-
-<script>
-/* Widget: abre/fecha o painel de contato */
-(function () {
-  var fab = document.getElementById("wa-fab");
-  var panel = document.getElementById("wa-panel");
-  var closeBtn = document.getElementById("wa-close");
-  if (!fab || !panel) return;
-  fab.addEventListener("click", function () {
-    panel.classList.toggle("open");
-  });
-  if (closeBtn) closeBtn.addEventListener("click", function () {
-    panel.classList.remove("open");
-  });
-})();
-</script>
 
 </body>
 </html>
