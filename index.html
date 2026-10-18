@@ -194,8 +194,9 @@ html,body{overflow-x:clip}
 #contato{scroll-margin-top:90px}
 .contato__grade{display:grid;grid-template-columns:1fr 1fr;gap:var(--esp-96);align-items:start}
 .contato__grade > div:first-child{display:grid;gap:var(--esp-32)}
+.contato__grade .s-btn--primario{justify-self:start}
 .contato__form-painel{padding:var(--esp-32)}
-@media(max-width:1023px){.contato__grade{grid-template-columns:1fr;gap:var(--esp-48)}}
+@media(max-width:1023px){.contato__grade{grid-template-columns:1fr;gap:var(--esp-48)}.contato__grade .s-btn--primario{justify-self:stretch}}
 
 /* Rodapé */
 .rodape{border-top:var(--borda) solid var(--linha);padding-block:var(--esp-48) var(--esp-32)}
