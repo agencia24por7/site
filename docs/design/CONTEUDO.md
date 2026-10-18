@@ -23,6 +23,7 @@ Regras: marca escrita **24por7**; sem travessão; tom de parceiro; todo número 
 | Parágrafo | Agentes de IA acompanham seus anúncios 24 horas por dia e otimizam as campanhas. Nossos especialistas validam cada mudança de estratégia. |
 | Primário | Falar com um humano (href wa.me, mensagem padrão) · aria-label "Falar com um humano no WhatsApp" |
 | Link | Conhecer as soluções (#solucoes) |
+| Legenda 3D | status "no mapa de quem procura" + "Sua empresa: 12 contatos esta semana" + tag "exemplo" |
 | Painel 3D | o loop da clínica no mapa; alt do poster "Prédio em 3D sobre um mapa, com um pin marcando a clínica" |
 | Card de validação | tag "Tráfego pago" · tag "exemplo" · legenda "Agente 24por7 enviou para validação" · H3 "Mais verba para a campanha Conquista" · texto "Custo por contato caiu abaixo do limite combinado. A projeção é dobrar a meta sem sair do teto de verba." · valor "+ R$ 5.000" · tag "aguardando o especialista" |
 

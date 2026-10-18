@@ -22,13 +22,13 @@ Timeout: 2000ms
 Call log:
   - Expect "toHaveClass" locator('#wa-fab') with timeout 2000ms
   - waiting for locator('#wa-fab')
-    20 × locator resolved to <button id="wa-fab" type="button" class="wa-fab" aria-label="Falar com a Agência 24/7">…</button>
+    18 × locator resolved to <button id="wa-fab" type="button" class="wa-fab" aria-label="Falar com a Agência 24por7">…</button>
        - unexpected value "wa-fab"
 
 ```
 
 ```yaml
-- button "Falar com a Agência 24/7"
+- button "Falar com a Agência 24por7"
 ```
 
 # Test source

@@ -106,7 +106,7 @@ function medirNaPagina(ignorar) {
   const emNav = (e) => !!e.closest('nav, header');
   const emRodape = (e) => !!e.closest('footer');
   const corpo = clicaveis.filter((e) => !emNav(e) && !emRodape(e));
-  const nav = clicaveis.filter(emNav);
+  const nav = clicaveis.filter((e) => emNav(e) && !emRodape(e));
   const texto = (e) => e.textContent.replace(/\s+/g, ' ').trim();
 
   return {
