@@ -197,7 +197,14 @@ html,body{overflow-x:clip}
 .contato__form-painel{padding:var(--esp-32)}
 @media(max-width:1023px){.contato__grade{grid-template-columns:1fr;gap:var(--esp-48)}}
 
-
+/* Rodapé */
+.rodape{border-top:var(--borda) solid var(--linha);padding-block:var(--esp-48) var(--esp-32)}
+.rodape__grade{display:grid;grid-template-columns:auto 1fr auto;gap:var(--esp-16) var(--esp-48);align-items:center}
+.rodape__marca{display:flex;align-items:center;gap:var(--esp-16)}
+.rodape__logo{height:var(--marca-altura-mobile);width:auto}
+.rodape__links{display:flex;flex-wrap:wrap;gap:var(--esp-8) var(--esp-24)}
+.rodape__copy{justify-self:end}
+@media(max-width:768px){.rodape__grade{grid-template-columns:1fr}.rodape__copy{justify-self:start}}
 
 /* SOLUÇÕES */
 #solucoes{scroll-margin-top:90px}
@@ -546,30 +553,23 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
 </section>
 </main>
 
-<footer role="contentinfo">
-  <div class="rod-marca">
-    <a class="mk" href="#topo" aria-label="Agência 24por7, voltar ao topo"><span class="num">24por7</span></a>
-    <span>Sua mídia paga trabalhando enquanto você dorme.</span>
+<footer class="s-secao rodape" role="contentinfo">
+  <div class="s-container rodape__grade">
+    <div class="rodape__marca">
+      <a href="#topo" aria-label="24por7, voltar ao topo">
+        <img src="assets/brand/logo-24por7-horizontal-mono-branco.svg" alt="24por7" class="rodape__logo">
+      </a>
+      <p class="s-legenda">Sua mídia paga trabalhando enquanto você dorme.</p>
+    </div>
+    <nav class="rodape__links" aria-label="Rodapé">
+      <a class="s-link" href="https://wa.me/5581992944339?text=Oi!%20Quero%20falar%20sobre%20a%20gest%C3%A3o%20da%20minha%20m%C3%ADdia." id="zap-rodape" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="s-link" href="mailto:contato@agencia24por7.com">contato@agencia24por7.com</a>
+      <a class="s-link" href="https://www.instagram.com/sou24por7" id="insta-link" target="_blank" rel="noopener">@sou24por7</a>
+      <a class="s-link" href="/privacidade" id="privacidade-link">Política de privacidade</a>
+      <a class="s-link" href="/exclusao-de-dados">Exclusão de dados</a>
+    </nav>
+    <p class="s-legenda rodape__copy"></p>
   </div>
-  <div class="rod-contato">
-    <a href="https://wa.me/5581992944339?text=Oi!%20Quero%20falar%20sobre%20a%20gest%C3%A3o%20da%20minha%20m%C3%ADdia." id="zap-rodape" target="_blank" rel="noopener">WhatsApp</a>
-    <a href="mailto:contato@agencia24por7.com">contato@agencia24por7.com</a>
-    <a href="https://www.instagram.com/sou24por7" id="insta-link" target="_blank" rel="noopener">@sou24por7</a>
-  </div>
-  <div class="rod-links" role="navigation" aria-label="Rodapé">
-    <a href="#solucoes">Soluções</a>
-    <a href="#como-funciona">Como funciona</a>
-    <a href="#contato">Contato</a>
-  </div>
-  <div class="rod-legal">
-    <span class="rod-copy"></span>
-    <a href="/privacidade" id="privacidade-link">Política de Privacidade</a>
-    <a href="/exclusao-de-dados">Exclusão de dados</a>
-  </div>
-  <!-- Ponto de inserção futuro: razão social, CNPJ e endereço.
-       Descomentar quando a empresa estiver constituída.
-       <p class="rod-empresa">Razão Social · CNPJ 00.000.000/0001-00 · Endereço</p>
-  -->
 </footer>
 
 <script>
@@ -590,7 +590,7 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
   });
   var insta = document.getElementById("insta-link"); if (insta) { if (INSTAGRAM) insta.href = INSTAGRAM; else insta.style.display = "none"; }
   var priv = document.getElementById("privacidade-link"); if (priv) priv.href = PRIVACIDADE;
-  var copy = document.querySelector(".rod-copy");
+  var copy = document.querySelector(".rodape__copy");
   if (copy) copy.textContent = "\u00A9 " + new Date().getFullYear() + " Agência 24por7";
 
 })();
