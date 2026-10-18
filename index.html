@@ -55,58 +55,9 @@
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/components.css">
 <style>
-/* PALETA antiga: vive até o último bloco migrar. */
-
-/* PALETA: a do site atual (azul-noite, verde neon, azul) somada à do feed (verde-petróleo, rosa). */
-:root,[data-tema="dia"]{
-  --deserto-fundo:#1d2a24; --deserto-txt:#f4f7f5; --deserto-txt-2:rgba(244,247,245,.8); --deserto-txt-3:rgba(244,247,245,.58);
-  --deserto-vidro:rgba(22,32,28,.34); --deserto-vidro-forte:rgba(18,26,23,.5); --deserto-borda:rgba(255,255,255,.26);
-  --deserto-linha:rgba(255,255,255,.13);
-  --deserto-sombra:0 30px 60px -30px rgba(0,0,0,.55);
-  --deserto-destaque:#8BFFA9;
-  --deserto-cta:#f4f7f5; --deserto-cta-txt:#0b1f1a; --deserto-cta-brilho:0 10px 26px -12px rgba(0,0,0,.6);
-  --deserto-neon-a:#D4FFE4; --deserto-neon-b:#00C36E; --deserto-neon-txt:#062a1c;
-  --deserto-rosa-a:#FFD6E8; --deserto-rosa-b:#FF4F9A; --deserto-rosa-txt:#3b0b22;
-  --deserto-pilula:rgba(255,255,255,.1);
-  --deserto-mk-nome:#c9d4ff; --deserto-mk-num:#8BFFA9;
-  color-scheme:dark;
-}
-[data-tema="noite"]{
-  --deserto-fundo:#070f26; --deserto-txt:#eef1f6; --deserto-txt-2:rgba(238,241,246,.74); --deserto-txt-3:rgba(238,241,246,.52);
-  --deserto-vidro:rgba(10,14,20,.38); --deserto-vidro-forte:rgba(8,12,18,.56); --deserto-borda:rgba(255,255,255,.16);
-  --deserto-linha:rgba(255,255,255,.1);
-  --deserto-sombra:0 30px 60px -30px rgba(0,0,0,.8);
-  --deserto-destaque:#00ff9d;
-  --deserto-cta:linear-gradient(90deg,#00ff9d,#2CE8C4); --deserto-cta-txt:#04140f; --deserto-cta-brilho:0 0 30px -6px rgba(0,255,157,.7);
-  --deserto-neon-a:#2CE8C4; --deserto-neon-b:#0E8F7C; --deserto-neon-txt:#03201a;
-  --deserto-rosa-a:#FF7DB5; --deserto-rosa-b:#9E2A63; --deserto-rosa-txt:#fff;
-  --deserto-pilula:rgba(255,255,255,.08);
-  --deserto-mk-nome:#dbe0ff; --deserto-mk-num:#d6ffe9;
-}
-
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;background:var(--deserto-fundo)}
-body{margin:0;color:var(--deserto-txt);font-family:"Nunito",system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh}
-a{color:inherit;text-decoration:none}
-:focus-visible{outline:2px solid var(--deserto-destaque);outline-offset:3px;border-radius:6px}
-
-
-/* Logotipo neon do site atual, mantido. De dia vira contorno colorido sobre o vidro claro. */
-.mk{font-family:"Space Mono",ui-monospace,monospace;font-weight:700;font-size:var(--mark,32px);line-height:1;text-transform:uppercase;white-space:nowrap;color:transparent;display:inline-block}
-.mk .name{letter-spacing:-.097em;-webkit-text-stroke:.022em var(--deserto-mk-nome)}
-.mk .num{letter-spacing:-.139em;padding-right:.139em;-webkit-text-stroke:.026em var(--deserto-mk-num)}
-[data-tema="noite"] .mk .name{filter:drop-shadow(0 0 .028em rgba(31,79,255,.95)) drop-shadow(0 0 .139em rgba(31,79,255,.6)) drop-shadow(0 0 .36em rgba(31,79,255,.3))}
-[data-tema="noite"] .mk .num{filter:drop-shadow(0 0 .028em rgba(0,255,157,.95)) drop-shadow(0 0 .139em rgba(0,255,157,.55)) drop-shadow(0 0 .36em rgba(0,235,145,.28))}
-.mk.flick{animation:flick 6s infinite}
-@keyframes flick{0%,42%,44.5%,47%,88%,90.5%,100%{opacity:1}43%,46%{opacity:.72}89%{opacity:.82}}
-.marca{display:flex;flex-direction:column;width:max-content;max-width:100%;gap:6px;margin-bottom:22px}
-.marca .top .name{display:flex;justify-content:space-between;letter-spacing:0}
-.marca .top i{font-style:normal}
-
-/* Vidro */
-.vidro{background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.015) 40%),var(--deserto-vidro);border:1px solid var(--deserto-borda);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),var(--deserto-sombra);backdrop-filter:blur(22px) saturate(125%);-webkit-backdrop-filter:blur(22px) saturate(125%)}
-/* Desktop: blur 22px somente no menu e na notificacao; resto em 12px ou sem blur */
-.vidro:not(nav):not(.notif){backdrop-filter:blur(12px) saturate(120%);-webkit-backdrop-filter:blur(12px) saturate(120%)}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth;background:var(--fundo)}
+body{margin:0;min-height:100vh}
 
 /* Nav v2 */
 .s-nav{position:sticky;top:var(--esp-16);z-index:20;margin:var(--esp-16) auto 0;width:min(var(--largura-max),calc(100% - var(--margem) * 2));display:flex;align-items:center;justify-content:space-between;gap:var(--esp-16);padding-inline:var(--esp-16);padding-block:calc((var(--nav-altura) - var(--alvo-toque)) / 2 - var(--borda));border-radius:var(--raio-pilula);height:var(--nav-altura)}
@@ -118,18 +69,6 @@ a{color:inherit;text-decoration:none}
 .s-nav__acoes{display:flex;gap:var(--esp-8);align-items:center}
 .s-nav__menu-bt{display:none}
 @media(max-width:768px){.s-nav__links{display:none}.s-nav__menu-bt{display:inline-flex}}
-
-/* Botões */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:999px;border:1px solid transparent;font:700 14px "Nunito",sans-serif;cursor:pointer;white-space:nowrap;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
-.btn:hover{transform:translateY(-2px)}
-.btn.cta{background:var(--deserto-cta);color:var(--deserto-cta-txt);box-shadow:var(--deserto-cta-brilho)}
-.btn.sec{background:var(--deserto-pilula);color:var(--deserto-txt);border-color:rgba(255,255,255,.3)}
-.btn.sec:hover{border-color:rgba(255,255,255,.55)}
-.btn.big{padding:15px 24px;font-size:15px}
-.icone-zap{flex:none}
-
-.cont{width:min(1320px,calc(100% - 28px));margin:0 auto}
-html,body{overflow-x:clip}
 
 /* Hero v2: min-height na secao, grid no container */
 #topo.s-secao{min-height:100vh;min-height:100svh;display:grid;align-content:center;padding-block:calc(var(--nav-altura) + var(--esp-48)) var(--esp-64)}
@@ -171,7 +110,6 @@ html,body{overflow-x:clip}
 .feed__canal{color:var(--texto)}
 .feed__acao{color:var(--acento)}
 .feed__item--vivo .feed__acao{text-shadow:var(--acento-brilho)}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* Soluções */
 .solucoes__grade{display:grid;grid-template-columns:2fr 3fr;gap:var(--esp-48);align-items:start}
@@ -208,44 +146,16 @@ html,body{overflow-x:clip}
 .rodape__copy{justify-self:end}
 @media(max-width:768px){.rodape__grade{grid-template-columns:1fr}.rodape__copy{justify-self:start}}
 
-/* SOLUÇÕES */
-#solucoes{scroll-margin-top:90px}
-
-/* Brilho no vidro: a borda acende onde o mouse passa, como luz batendo no vidro */
-.vidro::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:radial-gradient(240px circle at var(--mx,-600px) var(--my,-600px),rgba(255,255,255,.75),rgba(255,255,255,0) 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:3}
 
 
 
 
 
-
-
-
-
-
-
-@media (max-width:760px){
-  #tema{min-height:44px}
-  .vidro{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(12,20,16,.82);border:1px solid var(--deserto-borda);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),var(--deserto-sombra)}
-  [data-tema="noite"] .vidro{background:rgba(6,10,18,.85)}
-}
-
-.revela{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
-.revela.visivel{opacity:1;transform:none}
 #solucoes,#operacao,#como-funciona,#contato{content-visibility:auto;contain-intrinsic-size:auto 800px}
-
 
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
-  .revela{opacity:1;transform:none}
   html{scroll-behavior:auto}
-}
-
-/* ===== Variáveis herdadas do site anterior, usadas pelo balão de atendimento ===== */
-:root{
-  --ground:#070f26; --surface:#0c1733; --rule:#1c2a4d;
-  --ink:#e8ebf5; --ink-2:#a1a8bf; --ink-3:#646b86;
-  --green:#00ff9d;
 }
 
 
@@ -657,20 +567,6 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
 })();
 
 
-
-/* Movimento: cards e cena acompanham o mouse; painéis revelam ao rolar. */
-(function () {
-  var reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var revelar = document.querySelectorAll(".revela");
-  if (reduz || !("IntersectionObserver" in window)) {
-    revelar.forEach(function (el) { el.classList.add("visivel"); });
-    return;
-  }
-  var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("visivel"); io.unobserve(e.target); } });
-  }, { threshold: 0.12 });
-  revelar.forEach(function (el) { io.observe(el); });
-})();
 
 /* FAB condicional: visivel entre o hero e a secao de contato.
    IntersectionObserver como fonte principal; scroll+rAF como fallback. */
