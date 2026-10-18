@@ -140,6 +140,7 @@ html,body{overflow-x:clip}
 .s-hero__3d{overflow:hidden;border-radius:var(--raio-s);width:400px;max-height:min(500px,60vh);padding:var(--esp-24)}
 .s-hero__3d video,.s-hero__3d img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--raio-s)}
 .s-hero__3d video{position:absolute;inset:var(--esp-24);width:calc(100% - var(--esp-24) * 2);opacity:0;transition:opacity var(--dur-media) var(--suave)}
+.s-hero__3d-legenda{position:absolute;top:var(--esp-16);left:var(--esp-16);z-index:2}
 .s-hero__card-validacao{position:absolute;left:calc(-1 * var(--esp-48) + var(--esp-4));bottom:calc(-1 * var(--esp-48) + var(--esp-4));width:var(--card-largura);display:grid;gap:var(--esp-8)}
 .s-hero__linha{display:flex;gap:var(--esp-8);align-items:center;justify-content:space-between}
 .s-hero__numero{font-size:var(--t-sub);font-weight:800;white-space:nowrap}
@@ -387,6 +388,11 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
     </div>
     <div class="s-hero__midia">
       <div class="s-painel s-hero__3d">
+        <div class="s-foto__legenda s-painel s-hero__3d-legenda">
+          <span class="s-status">no mapa de quem procura</span>
+          <p class="s-p s-p--pequeno s-p--forte">Sua empresa: 12 contatos esta semana</p>
+          <span class="s-tag s-tag--exemplo">exemplo</span>
+        </div>
         <video id="pin-video" muted playsinline preload="none" width="432" height="768" poster="assets/pin-capa.webp" aria-hidden="true">
           <source src="assets/pin-loop.webm" type="video/webm">
           <source src="assets/pin-loop.mp4" type="video/mp4">
