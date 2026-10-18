@@ -2,23 +2,56 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Política de Privacidade — Agência 24/7</title>
-<meta name="description" content="Como a Agência 24/7 coleta, usa e protege os seus dados pessoais, e como você exerce os seus direitos previstos na LGPD.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Política de Privacidade — Agência 24por7</title>
+<meta name="description" content="Como a Agência 24por7 coleta, usa e protege os seus dados pessoais, e como você exerce os seus direitos previstos na LGPD.">
 <link rel="canonical" href="https://www.agencia24por7.com/privacidade">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap">
-<link rel="stylesheet" href="/legal.css">
+<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Space+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/components.css">
+<style>
+html{scroll-behavior:smooth;background:var(--fundo)}
+body{margin:0;min-height:100vh}
+.legal{max-width:var(--medida);margin:0 auto;padding:var(--esp-48) var(--margem) var(--esp-96)}
+.legal h2{font-family:var(--fonte-texto);font-size:var(--t-sub);font-weight:var(--peso-forte);line-height:var(--lh-sub);color:var(--texto);margin:var(--esp-48) 0 var(--esp-16);padding-top:var(--esp-24);border-top:var(--borda) solid var(--linha)}
+.legal h2 span{font-family:var(--fonte-mono);font-size:var(--t-legenda);color:var(--texto-3);margin-right:var(--esp-8);font-weight:var(--peso-regular)}
+.legal p,.legal li{color:var(--texto-2);font-family:var(--fonte-texto);font-size:var(--t-corpo);line-height:var(--lh-corpo)}
+.legal p{margin:0 0 var(--esp-16)}
+.legal ul,.legal ol{margin:0 0 var(--esp-16);padding-left:var(--esp-24)}
+.legal li{margin:var(--esp-8) 0}
+.legal strong{color:var(--texto);font-weight:var(--peso-forte)}
+.legal a{color:var(--acento);text-underline-offset:.2em}
+.legal .note{border-left:3px solid var(--acento);background:var(--vidro);padding:var(--esp-16) var(--esp-24);margin:0 0 var(--esp-32);border-radius:0 var(--raio-s) var(--raio-s) 0}
+.legal .note p{margin:0;color:var(--texto-2)}
+.legal .tbl{overflow-x:auto;margin:0 0 var(--esp-16)}
+.legal table{border-collapse:collapse;width:100%;min-width:560px;font-size:var(--t-pequeno)}
+.legal th,.legal td{text-align:left;padding:var(--esp-8) var(--esp-16) var(--esp-8) 0;border-bottom:var(--borda) solid var(--linha);vertical-align:top;color:var(--texto-2)}
+.legal th{font-family:var(--fonte-mono);font-size:var(--t-legenda);letter-spacing:.12em;text-transform:uppercase;color:var(--texto-3);font-weight:var(--peso-regular)}
+.legal td:first-child{color:var(--texto);white-space:nowrap}
+.legal-header{display:flex;align-items:center;justify-content:space-between;gap:var(--esp-16);padding:var(--esp-16) var(--margem);border-bottom:var(--borda) solid var(--linha);position:relative;z-index:var(--z-conteudo)}
+.legal-header__logo{height:var(--marca-altura-mobile);width:auto}
+@media(max-width:560px){.legal td:first-child{white-space:normal}}
+</style>
 </head>
 <body>
-<header>
-  <a class="brand" href="/" aria-label="Agência 24/7, página inicial">24/7</a>
-  <a class="back" href="/">Voltar ao site</a>
+<div class="s-atmosfera" aria-hidden="true"></div>
+
+<header class="legal-header">
+  <a href="/" aria-label="24por7, voltar ao site">
+    <img class="legal-header__logo" src="/assets/brand/logo-24por7-horizontal-mono-branco.svg" alt="24por7">
+  </a>
+  <a class="s-btn--link" href="/">Voltar ao site</a>
 </header>
 
-<main>
-  <p class="lbl">Documento legal</p>
-  <h1>Política de Privacidade</h1>
-  <p class="lead">Explicamos quais dados pessoais coletamos neste site, por que, com quem compartilhamos e como você controla tudo isso.</p>
+<main class="legal" style="position:relative;z-index:var(--z-conteudo)">
+  <p class="s-legenda">Documento legal</p>
+  <h1 class="s-h1" style="font-size:var(--t-titulo)">Política de Privacidade</h1>
+  <p class="s-p">Explicamos quais dados pessoais coletamos neste site, por que, com quem compartilhamos e como você controla tudo isso.</p>
 
   <div class="note">
     <p><strong>Última atualização:</strong> 12 de outubro de 2026. Esta política identifica hoje uma pessoa física como responsável pelos dados e será atualizada com a razão social e o CNPJ assim que a empresa estiver constituída.</p>
@@ -100,12 +133,22 @@
   <p>Em 12 de outubro de 2026, desativamos o chat automatizado do site. Os contatos recebidos por ele foram transferidos para o nosso CRM, nas mesmas condições dos demais contatos, ou excluídos.</p>
 </main>
 
-<footer>
-  <span>Agência 24/7</span>
-  <nav aria-label="Documentos legais">
-    <a href="/privacidade">Privacidade</a>
-    <a href="/exclusao-de-dados">Exclusão de dados</a>
-  </nav>
+<footer class="s-secao rodape" role="contentinfo" style="position:relative;z-index:var(--z-conteudo)">
+  <div class="s-container rodape__grade" style="display:flex;flex-wrap:wrap;gap:var(--esp-16) var(--esp-48);align-items:center;justify-content:space-between">
+    <a href="/" aria-label="24por7, voltar ao site">
+      <img src="/assets/brand/logo-24por7-horizontal-mono-branco.svg" alt="24por7" style="height:var(--marca-altura-mobile);width:auto">
+    </a>
+    <nav aria-label="Documentos legais" style="display:flex;gap:var(--esp-24);flex-wrap:wrap">
+      <a class="s-link" href="/privacidade">Privacidade</a>
+      <a class="s-link" href="/exclusao-de-dados">Exclusão de dados</a>
+    </nav>
+    <p class="s-legenda rodape__copy"></p>
+  </div>
 </footer>
+
+<script>
+var copy = document.querySelector(".rodape__copy");
+if (copy) copy.textContent = "\u00A9 " + new Date().getFullYear() + " Agência 24por7";
+</script>
 </body>
 </html>
