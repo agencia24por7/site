@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>24por7 · composição v4.3 · referência de implementação</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Space+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="../../assets/css/composicao.css">
+<style>
+/* base da página (vai para o index.html) */
+:root { box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+html { scroll-padding-top: calc(var(--nav-altura) + env(safe-area-inset-top, 0px)); scroll-behavior: smooth; }
+*, *::before, *::after { box-sizing: inherit; }
+body { margin: 0; background: var(--fundo); color: var(--texto); font-family: var(--fonte-texto); }
+</style>
+</head>
+<body>
+<div class="s-atmosfera" aria-hidden="true"><span class="s-atmosfera__forma s-atmosfera__forma--1"></span><span class="s-atmosfera__forma s-atmosfera__forma--2"></span><span class="s-atmosfera__forma s-atmosfera__forma--3"></span></div>
+
+<header class="nav">
+  <div class="s-container">
+    <div class="nav__barra s-painel" style="padding-top:0;padding-bottom:0">
+      <a class="s-marca" href="#topo" aria-label="24por7, início"><img class="s-marca__img" src="../../assets/brand/logo-24por7-horizontal.svg" alt="24por7"></a>
+      <nav class="nav__links" aria-label="Seções">
+        <a class="s-btn s-btn--link" href="#como-funciona">Como funciona</a>
+        <a class="s-btn s-btn--link" href="#solucoes">Tráfego pago</a>
+        <a class="s-btn s-btn--link" href="#solucoes">Sites</a>
+        <a class="s-btn s-btn--link" href="#solucoes">Agentes</a>
+        <a class="s-btn s-btn--link" href="#solucoes">CRM</a>
+        <a class="s-btn s-btn--link" href="#contato">Contato</a>
+      </nav>
+      <div class="nav__acoes">
+        <button class="s-btn s-btn--secundario s-btn--icone" id="tema" aria-label="Trocar para o tema noite">☾</button>
+        <a class="s-btn s-btn--secundario" href="#contato">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- 1 · Topo: o 3D e a promessa numa tela só -->
+  <section id="topo" class="s-secao topo">
+    <div class="s-container topo__grade">
+      <div class="topo__texto">
+        <span class="s-tag s-tag--acento">Agência de mídia AI&#8209;native</span>
+        <h1 class="s-h1">Seu negócio no mapa de quem procura.</h1>
+        <p class="s-p">Agentes de IA acompanham seus anúncios 24 horas por dia e otimizam as campanhas. Nossos especialistas validam cada mudança de estratégia.</p>
+        <div class="topo__acoes">
+          <a class="s-btn s-btn--primario" href="#contato"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 1 3.6 6.7L4 20l1.3-3.6A8 8 0 0 1 4 12z"/></svg>Falar com um humano</a>
+          <a class="s-btn s-btn--link" href="#como-funciona">Ver como funciona</a>
+        </div>
+      </div>
+      <div class="s-painel topo__video">
+        <video poster="../../assets/pin-capa.webp" autoplay muted loop playsinline aria-label="Miniatura 3D de uma clínica surgindo sobre o mapa"><source src="../../assets/pin-loop.webm" type="video/webm"><source src="../../assets/pin-loop.mp4" type="video/mp4"></video>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · Como funciona: o roteiro gira em torno do negócio do cliente.
+       As 9 etapas são HTML de verdade (leem sem JS). O JS só posiciona e desenha os fios quando a escala fica ≥ 0,9. -->
+  <section id="como-funciona" class="s-secao roteiro" aria-labelledby="roteiro-titulo">
+    <div class="s-container">
+      <div class="s-cabecalho roteiro__cabecalho">
+        <h2 class="s-h2" id="roteiro-titulo">Como funciona</h2>
+        <p class="s-p">Do diagnóstico ao crescimento, cada etapa gira em torno do seu negócio.</p>
+      </div>
+      <div class="roteiro__palco">
+        <div class="roteiro__tela">
+          <div class="s-painel roteiro__painel" aria-hidden="true"></div>
+          <svg class="roteiro__fios" viewBox="0 0 1200 790" aria-hidden="true"></svg>
+          <div class="s-painel s-painel--forte roteiro__centro" aria-hidden="true"><span class="s-selo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span>Seu negócio</div>
+          <ol class="roteiro__lista">
+          <li class="roteiro__etapa"><span class="s-selo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><div class="s-painel s-painel--forte roteiro__cartao"><h3 class="s-h3"><span class="roteiro__num">01</span>Diagnóstico</h3><p class="s-p s-p--pequeno">Entendemos seu negócio, seu público e de onde você parte.</p></div></li>
+          <li class="roteiro__etapa"><span class="s-selo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span><div class="s-painel s-painel--forte roteiro__cartao"><h3 class="s-h3"><span class="roteiro__num">02</span>Estratégia combinada</h3><p class="s-p s-p--pequeno">Definimos para quem falar, a mensagem e os limites de verba.</p></div></li>
+          <li class="roteiro__etapa"><span class="s-selo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></span><div class="s-painel s-painel--forte roteiro__cartao"><h3 class="s-h3"><span class="roteiro__num">03</span>Anúncios</h3><p class="s-p s-p--pequeno">Campanhas no Google e no Instagram para quem já está procurando.</p></div></li>
+          <li class="roteiro__etapa"><span class="s-selo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 14h8"/></svg></span><div class="s-painel s-painel--forte roteiro__cartao"><h3 class="s-h3"><span class="roteiro__num">04</span>Página certa</h3><p class="s-p s-p--pequeno">Quem clica chega numa página feita para a sua empresa, com as informações que o cliente procura.</p></div></li>
+          <li class="roteiro__etapa"><span class="s-selo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 1 3.6 6.7L4 20l1.3-3.6A8 8 0 0 1 4 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></span><div class="s-painel s-painel--forte roteiro__cartao"><h3 class="s-h3"><span class="roteiro__num">05</span>Direto no WhatsApp</h3><p class="s-p s-p--pequeno">Cada clique cai na sua conversa, testado antes de ir ao ar.</p></div></li>
+          <li class="roteiro__etapa"><span class="s-selo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 1 3.6 6.7L4 20l1.3-3.6A8 8 0 0 1 4 12z"/><path d="M9 11h6M9 14h4"/></svg></span><div class="s-painel s-painel--forte roteiro__cartao"><h3 class="s-h3"><span class="roteiro__num">06</span>Agente de atendimento</h3><p class="s-p s-p--pequeno">Responde na hora e marca o horário, até de madrugada.</p></div></li>
+          <li class="roteiro__etapa"><span class="s-selo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span><div class="s-painel s-painel--forte roteiro__cartao"><h3 class="s-h3"><span class="roteiro__num">07</span>CRM</h3><p class="s-p s-p--pequeno">Cada contato com origem, situação e próximo passo no RD Station.</p></div></li>
+          <li class="roteiro__etapa"><span class="s-selo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><div class="s-painel s-painel--forte roteiro__cartao"><h3 class="s-h3"><span class="roteiro__num">08</span>Leitura diária</h3><p class="s-p s-p--pequeno">O agente lê os números todo dia e um especialista valida cada ajuste.</p></div></li>
+          <li class="roteiro__etapa"><span class="s-selo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><div class="s-painel s-painel--forte roteiro__cartao"><h3 class="s-h3"><span class="roteiro__num">09</span>Crescimento</h3><p class="s-p s-p--pequeno">Mais verba no que funciona, no ritmo que sua equipe consegue atender.</p></div></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · Operação: a etapa 8 do roteiro ao vivo -->
+  <section id="operacao" class="s-secao s-secao--veu">
+    <div class="s-container">
+      <div class="s-cabecalho">
+        <h2 class="s-h2">A estratégia é lida, calculada e decidida todos os dias.</h2>
+        <p class="s-p">O agente lê o relatório, ajusta o que cabe na estratégia combinada e manda para um especialista validar antes de entrar no ar.</p>
+      </div>
+      <div class="s-painel s-painel--forte feed">
+        <div class="feed__topo"><span class="s-status">operação de hoje</span><span class="s-tag s-tag--exemplo">exemplo</span></div>
+        <ul class="feed__lista">
+          <li class="feed__item"><span class="feed__hora">04:12</span><span class="feed__evento"><span class="feed__canal">Google Ads</span><span>custo por lead qualificado 312 → 208</span><span class="feed__acao">verba realocada</span></span></li>
+          <li class="feed__item"><span class="feed__hora">07:03</span><span class="feed__evento"><span class="feed__canal">Meta</span><span>criativo 4 saturado, frequência 4,8</span><span class="feed__acao">pausado</span></span></li>
+          <li class="feed__item"><span class="feed__hora">09:30</span><span class="feed__evento"><span class="feed__canal">CRM</span><span>3% dos leads sem origem</span><span class="feed__acao">alerta aberto</span></span></li>
+          <li class="feed__item feed__item--vivo"><span class="feed__hora">11:47</span><span class="feed__evento"><span class="feed__canal">Google Ads</span><span>Conquista bate a meta pelo 3º dia</span><span class="feed__acao">pedido de verba enviado</span></span></li>
+          <li class="feed__item"><span class="feed__hora">23:58</span><span class="feed__evento"><span class="feed__canal">Fechamento</span><span>leitura do dia concluída</span><span class="feed__acao">2 reports enviados</span></span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · Soluções: quatro iguais -->
+  <section id="solucoes" class="s-secao">
+    <div class="s-container">
+      <div class="s-cabecalho">
+        <h2 class="s-h2">Uma operação inteira, do anúncio ao CRM.</h2>
+        <p class="s-p">Quatro frentes que se conversam. Comece por etapas ou monte toda sua estrutura de uma vez.</p>
+      </div>
+      <div class="quatro">
+        <div class="s-painel"><span class="s-selo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></span><div class="mini"><div class="mini__ui s-painel s-painel--forte"><div class="mini__linha"><span class="s-status">google ads</span><span class="s-legenda">04:12</span></div><div class="mini__linha"><span>custo por lead</span><span class="feed__acao">312 → 208</span></div><div class="mini__barra"><span></span></div></div></div><span class="quatro__num">01 · atrair</span><h3 class="s-h3">Tráfego pago</h3><p class="s-p s-p--pequeno">Anúncios que melhoram sozinhos, todos os dias, dentro dos limites combinados.</p><a class="s-btn s-btn--link" href="#contato">Conversar sobre Ads</a></div>
+        <div class="s-painel"><span class="s-selo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 14h8"/></svg></span><div class="mini"><div class="mini__ui s-painel s-painel--forte"><div class="mini__linha"><span class="s-status">landing page</span><span class="s-legenda">hoje</span></div><div class="mini__campo"></div><div class="mini__linha"><span>formulários</span><span class="feed__acao">+ 38%</span></div></div></div><span class="quatro__num">02 · converter</span><h3 class="s-h3">Sites e landing pages</h3><p class="s-p s-p--pequeno">Página pensada para o anúncio que chega nela.</p><a class="s-btn s-btn--link" href="#contato">Conversar sobre sites</a></div>
+        <div class="s-painel"><span class="s-selo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 1 3.6 6.7L4 20l1.3-3.6A8 8 0 0 1 4 12z"/><path d="M9 11h6M9 14h4"/></svg></span><div class="mini"><div class="mini__ui s-painel s-painel--forte"><div class="mini__linha"><span class="s-status">atendimento</span><span class="s-legenda">22:40</span></div><span class="mini__bolha">Tem horário amanhã?</span><span class="mini__bolha mini__bolha--agente">Tem: 9h ou 10h30.</span></div></div><span class="quatro__num">03 · atender</span><h3 class="s-h3">Agentes de atendimento</h3><p class="s-p s-p--pequeno">Respondem, qualificam e agendam, dia e noite.</p><a class="s-btn s-btn--link" href="#contato">Conversar sobre agentes</a></div>
+        <div class="s-painel"><span class="s-selo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span><div class="mini"><div class="mini__ui s-painel s-painel--forte"><div class="mini__linha"><span class="s-status">crm</span><span class="s-legenda">pipeline</span></div><div class="mini__linha"><span>Clínica Horizonte</span><span class="s-tag s-tag--acento">proposta</span></div><div class="mini__linha"><span>Oficina do Paulo</span><span class="s-tag">contato</span></div></div></div><span class="quatro__num">04 · organizar</span><h3 class="s-h3">CRM · RD Station</h3><p class="s-p s-p--pequeno">Os dados voltam para os anúncios e o ciclo recomeça.</p><a class="s-btn s-btn--link" href="#contato">Conversar sobre CRM</a></div>
+      </div>
+      <p class="centro"><a class="s-btn s-btn--link" href="#contato">Quer as quatro frentes juntas? Montar minha operação</a></p>
+    </div>
+  </section>
+
+
+  <!-- 5 · Para quem: seletor (padrão Amigo) -->
+  <section id="para-quem" class="s-secao s-secao--respiro">
+    <div class="s-container">
+      <div class="s-cabecalho">
+        <h2 class="s-h2">Para quem vive de agenda, balcão e WhatsApp.</h2>
+        <p class="s-p">Como é o seu negócio?</p>
+      </div>
+      <div class="pq2">
+        <ul class="pq2__lista" role="tablist" aria-label="Perfis"><li><button class="pq2__item" type="button" role="tab" aria-selected="true" data-alvo="clinica"><span class="s-selo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/><rect x="4" y="4" width="16" height="16" rx="4"/></svg></span>Clínicas e consultórios</button></li><li><button class="pq2__item" type="button" role="tab" aria-selected="false" data-alvo="escritorio"><span class="s-selo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/></svg></span>Escritórios e serviços</button></li><li><button class="pq2__item" type="button" role="tab" aria-selected="false" data-alvo="liberal"><span class="s-selo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>Profissionais liberais</button></li><li><button class="pq2__item" type="button" role="tab" aria-selected="false" data-alvo="local"><span class="s-selo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l1-5h16l1 5M4 10v10h16V10M4 10a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 4 0M10 20v-6h4v6"/></svg></span>Negócios locais</button></li></ul>
+        <div class="pq2__paineis"><div class="pq2__painel ativo" data-perfil="clinica" role="tabpanel">
+          <div class="pq2__foto"><img src="../../assets/fotos/v3/03-clinica-recepcao.webp" width="1289" height="1600" alt="Recepcionista sorrindo em uma clínica movimentada" loading="lazy">
+            <div class="pq2__mini s-painel s-painel--forte"><span class="s-status">agenda desta semana<span class="pq2__exemplo">exemplo</span></span><p class="s-p s-p--pequeno s-p--forte valor">18 consultas confirmadas pelo agente</p></div>
+          </div>
+          <div class="pq2__texto"><h3 class="s-h3">Clínicas e consultórios</h3><p class="s-p s-p--pequeno">Agenda cheia vinda do anúncio certo, com atendimento que confirma sozinho.</p><a class="s-btn s-btn--link" href="#contato" style="align-self:flex-start">Conversar sobre clínicas</a></div>
+        </div><div class="pq2__painel" data-perfil="escritorio" role="tabpanel">
+          <div class="pq2__foto"><img src="../../assets/fotos/v3/01-escritorio-fim-de-dia.webp" width="1289" height="1600" alt="Profissional saindo do escritório no fim do dia" loading="lazy">
+            <div class="pq2__mini s-painel s-painel--forte"><span class="s-status">leads qualificados<span class="pq2__exemplo">exemplo</span></span><p class="s-p s-p--pequeno s-p--forte valor">7 reuniões marcadas, 0 curiosos</p></div>
+          </div>
+          <div class="pq2__texto"><h3 class="s-h3">Escritórios e serviços</h3><p class="s-p s-p--pequeno">Leads qualificados antes de chegar na sua mesa. O agente filtra, o especialista valida.</p><a class="s-btn s-btn--link" href="#contato" style="align-self:flex-start">Conversar sobre escritórios</a></div>
+        </div><div class="pq2__painel" data-perfil="liberal" role="tabpanel">
+          <div class="pq2__foto"><img src="../../assets/fotos/v3/06-cliente-lendo-relatorio.webp" width="1289" height="1600" alt="Cliente lendo o relatório da semana no celular" loading="lazy">
+            <div class="pq2__mini s-painel s-painel--forte"><span class="s-status">relatório da semana<span class="pq2__exemplo">exemplo</span></span><p class="s-p s-p--pequeno s-p--forte valor">custo por contato caiu 23%</p></div>
+          </div>
+          <div class="pq2__texto"><h3 class="s-h3">Profissionais liberais</h3><p class="s-p s-p--pequeno">O relatório chega no WhatsApp, em linguagem simples: o que foi feito e por quê.</p><a class="s-btn s-btn--link" href="#contato" style="align-self:flex-start">Conversar sobre profissionais</a></div>
+        </div><div class="pq2__painel" data-perfil="local" role="tabpanel">
+          <div class="pq2__foto"><img src="../../assets/fotos/v3/09-grafica.webp" width="1289" height="1600" alt="Dono de gráfica ao lado da plotter" loading="lazy">
+            <div class="pq2__mini s-painel s-painel--forte"><span class="s-status">no mapa de quem procura<span class="pq2__exemplo">exemplo</span></span><p class="s-p s-p--pequeno s-p--forte valor">12 contatos a menos de 3 km</p></div>
+          </div>
+          <div class="pq2__texto"><h3 class="s-h3">Negócios locais</h3><p class="s-p s-p--pequeno">No mapa de quem está perto e procurando agora. Anúncio no raio certo, na hora certa.</p><a class="s-btn s-btn--link" href="#contato" style="align-self:flex-start">Conversar sobre negócios</a></div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · Contato: dois painéis da mesma altura -->
+  <section id="contato" class="s-secao">
+    <div class="s-container">
+      <div class="s-cabecalho">
+        <h2 class="s-h2">Quer ver o que os agentes têm a dizer sobre a sua conta?</h2>
+        <p class="s-p">Uma pessoa do nosso time responde. Sem robô na primeira conversa.</p>
+      </div>
+      <div class="contato__grade">
+        <div class="s-painel quem">
+          <div class="quem__foto"><img src="../../assets/fotos/v3/cards/08-time-mesa.webp" width="1200" height="749" alt="Duas pessoas do time 24por7 analisando uma campanha no notebook" loading="lazy"></div>
+          <span class="s-status">time online</span>
+          <h3 class="s-h3">Quem valida a estratégia é quem responde você.</h3>
+          <p class="s-p s-p--pequeno">Uma pessoa do time lê sua mensagem e responde em horário comercial. Sem robô na primeira conversa.</p>
+          <div class="quem__acoes">
+            <a class="s-btn s-btn--primario" href="#contato"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 1 3.6 6.7L4 20l1.3-3.6A8 8 0 0 1 4 12z"/></svg>Falar com um humano</a>
+          </div>
+        </div>
+        <form class="s-painel s-pilha" onsubmit="event.preventDefault()">
+          <div class="s-campo"><label class="s-campo__rotulo" for="nome">Nome</label><input class="s-campo__input" id="nome" autocomplete="name"></div>
+          <div class="s-campo"><label class="s-campo__rotulo" for="zap">WhatsApp</label><input class="s-campo__input" id="zap" inputmode="tel" placeholder="(81) 9 9999-9999" autocomplete="tel"></div>
+          <div class="s-campo"><label class="s-campo__rotulo" for="mail">E-mail</label><input class="s-campo__input" id="mail" type="email" autocomplete="email"><p class="s-campo__ajuda">Só usamos para responder você.</p></div>
+          <button class="s-btn s-btn--secundario" type="submit">Deixar meu contato</button>
+          <p class="s-legenda">Ao enviar, você concorda com a nossa <a class="s-link" href="#contato">Política de Privacidade</a> e autoriza o contato pelo e-mail e WhatsApp informados.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="s-secao rodape">
+  <div class="s-container rodape__grade">
+    <div class="s-pilha s-pilha--apertada">
+      <a class="s-marca" href="#topo" aria-label="24por7, início"><img class="s-marca__img" src="../../assets/brand/logo-24por7-horizontal-mono-branco.svg" alt="24por7"></a>
+      <p class="s-legenda">Sua mídia paga trabalhando enquanto você dorme.</p>
+    </div>
+    <div class="rodape__links">
+      <a class="s-link" href="#contato">WhatsApp</a>
+      <a class="s-link" href="#contato">contato@agencia24por7.com</a>
+      <a class="s-link" href="#contato">@sou24por7</a>
+      <a class="s-link" href="#contato">Política de privacidade</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* Roteiro "Como funciona": palco radial só quando a escala fica ≥ 0,9 (texto efetivo ≥ 13,5 px) */
+  (function () {
+    var raiz = document.querySelector('.roteiro'); if (!raiz) return;
+    var palco = raiz.querySelector('.roteiro__palco'), fios = raiz.querySelector('.roteiro__fios');
+    var etapas = [].slice.call(raiz.querySelectorAll('.roteiro__etapa'));
+    var L = 1200, CX = 600, CY = 390, M = 28, R = 12, ESC_MIN = 0.9;
+    /* centro de cada selo; canto superior esquerdo de cada cartão (y nulo = centraliza no eixo) */
+    var SELO = [[370,290],[548,237],[750,256],[882,337],[882,443],[750,524],[548,543],[370,490],[322,390]];
+    var CARTAO = [[20,140],[418,24],[850,40],[940,205],[940,450],[800,620],[418,630],[20,560],[0,null]];
+    var ROTA = ['cima-esq','cima','cima-dir','cima-dir','baixo-dir','baixo-dir','baixo','baixo-esq','esq'];
+    var NS = 'http://www.w3.org/2000/svg';
+    function fio(d, cls) { var p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); p.setAttribute('class', cls); fios.appendChild(p); }
+    function doCentro(t) {
+      if (Math.abs(t[1] - CY) < 2) return 'M' + CX + ' ' + CY + 'H' + (t[0] + (t[0] < CX ? M : -M));
+      var sx = t[0] < CX ? -1 : 1, sy = t[1] < CY ? -1 : 1, fim = t[1] - sy * M;
+      return 'M' + CX + ' ' + CY + 'H' + (t[0] - sx * R) + 'Q' + t[0] + ' ' + CY + ' ' + t[0] + ' ' + (CY + sy * R) + 'V' + fim;
+    }
+    function aoCartao(t, c, rota) {
+      var meio = c.y + c.h / 2, cima = t[1] - M, baixo = t[1] + M;
+      switch (rota) {
+        case 'cima': return 'M' + t[0] + ' ' + cima + 'V' + (c.y + c.h);
+        case 'baixo': return 'M' + t[0] + ' ' + baixo + 'V' + c.y;
+        case 'cima-esq': return 'M' + t[0] + ' ' + cima + 'V' + meio + 'H' + (c.x + c.w);
+        case 'cima-dir': return 'M' + t[0] + ' ' + cima + 'V' + meio + 'H' + c.x;
+        case 'baixo-esq': return 'M' + t[0] + ' ' + baixo + 'V' + meio + 'H' + (c.x + c.w);
+        case 'baixo-dir': return 'M' + t[0] + ' ' + baixo + 'V' + meio + 'H' + c.x;
+        default: return 'M' + (t[0] - M) + ' ' + t[1] + 'H' + (c.x + c.w);
+      }
+    }
+    function desenhar() {
+      var esc = Math.min(1, palco.clientWidth / L);
+      var radial = esc >= ESC_MIN;
+      raiz.classList.toggle('roteiro--radial', radial);
+      while (fios.firstChild) fios.removeChild(fios.firstChild);
+      if (!radial) { etapas.forEach(function (li) { ['--x','--y','--sx','--sy'].forEach(function (k) { li.style.removeProperty(k); }); }); return; }
+      palco.style.setProperty('--escala', esc);
+      etapas.forEach(function (li, i) {
+        var c = CARTAO[i], alt = li.offsetHeight, y = c[1] === null ? Math.round(CY - alt / 2) : c[1];
+        li.style.setProperty('--x', c[0]); li.style.setProperty('--y', y);
+        li.style.setProperty('--sx', SELO[i][0] - M - c[0]); li.style.setProperty('--sy', SELO[i][1] - M - y);
+        fio(doCentro(SELO[i]), 'fio-centro');
+        fio(aoCartao(SELO[i], { x: c[0], y: y, w: li.offsetWidth, h: alt }, ROTA[i]), 'fio-cartao');
+      });
+    }
+    /* só redesenha quando a LARGURA muda: a altura do palco é consequência do desenho */
+    var largura = -1;
+    function aoMudar() { var w = palco.clientWidth; if (w === largura) return; largura = w; desenhar(); }
+    if (window.ResizeObserver) new ResizeObserver(aoMudar).observe(palco); else window.addEventListener('resize', aoMudar);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(desenhar);
+    aoMudar();
+  })();
+
+  (function () {
+    var raiz=document.querySelector('.pq2'); var abas=[].slice.call(document.querySelectorAll('.pq2__item')); var paineis=[].slice.call(document.querySelectorAll('.pq2 [data-perfil]'));
+    var i=0, tempo=6000, timer=null, reduz=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function mostrar(n){ i=n; abas.forEach(function(x,k){ x.setAttribute('aria-selected', k===n ? 'true':'false'); }); paineis.forEach(function(p,k){ p.classList.toggle('ativo', k===n); }); }
+    function proximo(){ mostrar((i+1)%abas.length); }
+    function ligar(){ if(reduz) return; clearInterval(timer); timer=setInterval(proximo, tempo); }
+    abas.forEach(function(b,k){ b.addEventListener('click', function(){ mostrar(k); ligar(); }); });
+    raiz.addEventListener('mouseenter', function(){ clearInterval(timer); raiz.classList.add('pausado'); });
+    raiz.addEventListener('mouseleave', function(){ raiz.classList.remove('pausado'); ligar(); });
+    raiz.addEventListener('focusin', function(){ clearInterval(timer); raiz.classList.add('pausado'); });
+    raiz.addEventListener('focusout', function(){ raiz.classList.remove('pausado'); ligar(); });
+    ligar();
+  })();
+  (function () {
+    var h = document.documentElement, b = document.getElementById('tema');
+    var hora = new Date().getHours();
+    h.dataset.tema = (hora >= 6 && hora < 18) ? 'dia' : 'noite';
+    function rotular() { var noite = h.dataset.tema === 'noite'; b.textContent = noite ? '☀' : '☾'; b.setAttribute('aria-label', noite ? 'Trocar para o tema dia' : 'Trocar para o tema noite'); }
+    b.addEventListener('click', function () { h.dataset.tema = h.dataset.tema === 'dia' ? 'noite' : 'dia'; rotular(); });
+    rotular();
+  })();
+</script>
+</body>
+</html>
