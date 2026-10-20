@@ -33,7 +33,7 @@ H2 "Como funciona" · parágrafo "Do diagnóstico ao crescimento, cada etapa gir
 | 01 | diagnostico | Diagnóstico | Entendemos seu negócio, seu público e de onde você parte. |
 | 02 | decide | Estratégia combinada | Definimos para quem falar, a mensagem e os limites de verba. |
 | 03 | atrair | Anúncios | Campanhas no Google e no Instagram para quem já está procurando. |
-| 04 | converter | Página certa | Quem clica chega numa página feita para aquele anúncio. |
+| 04 | converter | Página certa | Quem clica chega numa página feita para a sua empresa, com as informações que o cliente procura. |
 | 05 | conversa | Direto no WhatsApp | Cada clique cai na sua conversa, testado antes de ir ao ar. |
 | 06 | atender | Agente de atendimento | Responde na hora e marca o horário, até de madrugada. |
 | 07 | organizar | CRM | Cada contato com origem, situação e próximo passo no RD Station. |
