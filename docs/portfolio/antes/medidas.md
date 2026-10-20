@@ -4,16 +4,15 @@ Commit medido: `5815001` (main, Merge PR #23)
 URL: https://www.agencia24por7.com/
 Data: 2026-10-20 (medição final)
 
-## Lighthouse (mediana de 3 rodadas, Chrome headless, aba anônima)
+## Lighthouse (rodada com Performance mediana, sem misturar rodadas)
 
-| Métrica | Mobile | Desktop |
-|---------|--------|---------|
-| Performance | **68** | **56** |
-| FCP | 2.16s | 1.89s |
-| LCP | 2.95s | 3.77s |
-| TBT | 725ms | 310ms |
-| CLS | 0.0438 | 0.0387 |
-| Speed Index | 3.58s | 2.08s |
+| Métrica | Mobile (rodada #2 de 4) | Desktop (rodada #1 de 3) |
+|---------|------------------------|--------------------------|
+| Performance | **69** | **50** |
+| LCP | 3.00s | 4.08s |
+| TBT | 1001ms | 390ms |
+| CLS | 0.0415 | 0.0247 |
+| Speed Index | 3.48s | 2.25s |
 
 Detalhes por rodada em lighthouse.md.
 
@@ -45,15 +44,7 @@ Detalhes por rodada em lighthouse.md.
 | Footer | 6957 | 256 |
 | **Total** | | **7241** |
 
-### Vãos entre seções
-
-| Transição | Desktop | Mobile |
-|-----------|---------|--------|
-| topo → solucoes | 0px | 0px |
-| solucoes → operacao | 0px | 0px |
-| operacao → comecar | 0px | 0px |
-| comecar → contato | -1px | 0px |
-| contato → footer | 1px | 0px |
+**Vãos entre seções**: o site antigo não usa --secao-y; as seções encostam umas nas outras (0px de vão). O método de medição de vãos da v4.3 (que usa o token --secao-y) não se aplica a esta versão.
 
 ## Prints (8 arquivos)
 
