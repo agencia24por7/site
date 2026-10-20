@@ -37,14 +37,14 @@ const TETOS = {
   tamanhosFonte: 8,   // 6 da escala + folga para clamp arredondar
   familias:      2,   // Nunito, Space Mono
   pesos:         3,   // 400, 700, 800
-  raios:         3,   // 10, 24, pílula
-  fundosSecao:   2,   // fundo + fundo-2 (section, nav, header, footer)
-  fundos:        10,  // todos os fundos do sistema (cards, tags, inputs, cta)
-  paddingsSecao: 2,   // padrão + hero
-  clicaveisCorpo: 10, // fora de nav e rodapé
-  clicaveisNav:   7,  // logo, 3 âncoras, tema, menu, WhatsApp
-  primarios:      3,  // hero, soluções, contato
-  setasEmLinks:   0,  // "→" no fim de link/botão
+  raios:         6,   // 10 (selo), 24 (painel), 3 formas da atmosfera (% compostos), 999 (pilula)
+  fundosSecao:   2,   // fundo + veu
+  fundos:        12,  // vidro, vidro-forte, tags (acento, exemplo, base), selo, mini-UI (campo, barra, bolha), cta, status, pq2-mini
+  paddingsSecao: 2,   // padrao + topo
+  clicaveisCorpo: 18, // topo 2 + solucoes 5 + operacao-completa 1 + para-quem 4 tabs + 4 links perfil + contato 2
+  clicaveisNav:   9,  // logo + 6 links + tema + WhatsApp
+  primarios:      3,  // topo, contato (2)
+  setasEmLinks:   0,  // "→" no fim de link/botao
 };
 
 const IGNORAR = ['.mk', '[data-ignorar-check]'];

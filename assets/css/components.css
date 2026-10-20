@@ -71,9 +71,11 @@
 .s-secao--veu { background: linear-gradient(to bottom, transparent, var(--veu) 14%, var(--veu) 86%, transparent); }
 
 .s-cabecalho {
-  max-width: 34ch;
   margin-bottom: var(--esp-48);
 }
+.s-cabecalho > .s-h1 { max-width: 20ch; }
+.s-cabecalho > .s-h2 { max-width: 28ch; }
+.s-cabecalho > .s-p  { max-width: 33ch; }
 
 .s-grade {
   display: grid;

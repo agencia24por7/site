@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-tema="dia">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Agência 24/7 · Mídia paga com agentes de IA</title>
+<title>Agência 24por7 · Mídia paga com agentes de IA</title>
 <meta name="description" content="Agentes de IA acompanham seus anúncios 24 horas por dia e otimizam as campanhas. Nossos especialistas validam cada mudança de estratégia.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.agencia24por7.com/">
-<meta property="og:site_name" content="Agência 24/7">
-<meta property="og:title" content="Agência 24/7 · Mídia paga com agentes de IA">
+<meta property="og:site_name" content="Agência 24por7">
+<meta property="og:title" content="Agência 24por7 · Mídia paga com agentes de IA">
 <meta property="og:description" content="Agentes de IA acompanham seus anúncios 24 horas por dia e otimizam as campanhas. Nossos especialistas validam cada mudança de estratégia.">
 <meta property="og:image" content="https://www.agencia24por7.com/assets/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -27,9 +27,9 @@
 {
   "@context": "https://schema.org",
   "@type": "Organization",
-  "name": "Agência 24/7",
+  "name": "Agência 24por7",
   "url": "https://www.agencia24por7.com",
-  "logo": "https://www.agencia24por7.com/assets/brand/logo-24por7-512.png",
+  "logo": "https://www.agencia24por7.com/assets/brand/icone-512.png",
   "sameAs": ["https://www.instagram.com/sou24por7"],
   "contactPoint": {
     "@type": "ContactPoint",
@@ -42,7 +42,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&family=Space+Mono:wght@400;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Space+Mono:wght@400;700&display=swap">
 <script>
   /* Tema antes do primeiro paint: escolha salva > horário local (6h às 18h = dia). */
   (function () {
@@ -52,525 +52,29 @@
     document.documentElement.dataset.tema = t;
   })();
 </script>
-<link rel="stylesheet" href="assets/css/tokens.css">
-<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/tokens.v3.css">
+<link rel="stylesheet" href="assets/css/components.v3.css">
+<link rel="stylesheet" href="assets/css/composicao.css">
 <style>
-/* CENAS DE FUNDO: o jardim de dia e de noite (WebP 2560 px). Mesma composição nos dois temas.
-   A pessoa ocupa de 54% a 82% da largura da foto; rosto a ~24% e celular a ~35% da altura.
+/* base da página */
+:root { box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+html { scroll-padding-top: calc(var(--nav-altura) + env(safe-area-inset-top, 0px)); scroll-behavior: smooth; }
+*, *::before, *::after { box-sizing: inherit; }
+body { margin: 0; background: var(--fundo); color: var(--texto); font-family: var(--fonte-texto); }
+/* Sucesso do formulário */
+.s-campo__sucesso { font-size: var(--t-legenda); color: var(--acento); margin: 0; }
 
-   ZONA PROTEGIDA (modelo + celular na foto 2560x1429):
-   Retangulo em % da imagem original:
-     left:   50%  (1280/2560)
-     top:    15%  (214/1429)
-     right:  65%  (1664/2560)
-     bottom: 55%  (786/1429)
-   Nenhum elemento do hero (.par-wrap, .pin-video, .notif-wrap, .notif) deve
-   intersectar esta zona em qualquer viewport. */
-:root{
-  --deserto-cena-dia: url("assets/cena-dia.webp");
-  --deserto-cena-noite: url("assets/cena-noite.webp");
-  /* Tamanho real da foto na tela (cover de uma camada 48px maior que a janela), para posicionar elementos em relação a ela */
-  --foto-w: max(calc(100vw + 48px), calc((100vh + 48px) * 1.7917));
-  --foto-h: calc(var(--foto-w) / 1.7917);
-  /* Hero grid tokens */
-  --hero-gap: 24px;
-  --pin-min-w: 200px;
-  --pin-max-w: 280px;
-}
-
-/* PALETA: a do site atual (azul-noite, verde neon, azul) somada à do feed (verde-petróleo, rosa). */
-:root,[data-tema="dia"]{
-  --deserto-fundo:#1d2a24; --deserto-txt:#f4f7f5; --deserto-txt-2:rgba(244,247,245,.8); --deserto-txt-3:rgba(244,247,245,.58);
-  --deserto-vidro:rgba(22,32,28,.34); --deserto-vidro-forte:rgba(18,26,23,.5); --deserto-borda:rgba(255,255,255,.26);
-  --deserto-linha:rgba(255,255,255,.13);
-  --deserto-sombra:0 30px 60px -30px rgba(0,0,0,.55);
-  --deserto-destaque:#8BFFA9;
-  --deserto-cta:#f4f7f5; --deserto-cta-txt:#0b1f1a; --deserto-cta-brilho:0 10px 26px -12px rgba(0,0,0,.6);
-  --deserto-neon-a:#D4FFE4; --deserto-neon-b:#00C36E; --deserto-neon-txt:#062a1c;
-  --deserto-rosa-a:#FFD6E8; --deserto-rosa-b:#FF4F9A; --deserto-rosa-txt:#3b0b22;
-  --deserto-pilula:rgba(255,255,255,.1);
-  --deserto-mk-nome:#c9d4ff; --deserto-mk-num:#8BFFA9;
-  color-scheme:dark;
-}
-[data-tema="noite"]{
-  --deserto-fundo:#070f26; --deserto-txt:#eef1f6; --deserto-txt-2:rgba(238,241,246,.74); --deserto-txt-3:rgba(238,241,246,.52);
-  --deserto-vidro:rgba(10,14,20,.38); --deserto-vidro-forte:rgba(8,12,18,.56); --deserto-borda:rgba(255,255,255,.16);
-  --deserto-linha:rgba(255,255,255,.1);
-  --deserto-sombra:0 30px 60px -30px rgba(0,0,0,.8);
-  --deserto-destaque:#00ff9d;
-  --deserto-cta:linear-gradient(90deg,#00ff9d,#2CE8C4); --deserto-cta-txt:#04140f; --deserto-cta-brilho:0 0 30px -6px rgba(0,255,157,.7);
-  --deserto-neon-a:#2CE8C4; --deserto-neon-b:#0E8F7C; --deserto-neon-txt:#03201a;
-  --deserto-rosa-a:#FF7DB5; --deserto-rosa-b:#9E2A63; --deserto-rosa-txt:#fff;
-  --deserto-pilula:rgba(255,255,255,.08);
-  --deserto-mk-nome:#dbe0ff; --deserto-mk-num:#d6ffe9;
-}
-
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;background:var(--deserto-fundo)}
-body{margin:0;color:var(--deserto-txt);font-family:"Nunito",system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh}
-a{color:inherit;text-decoration:none}
-:focus-visible{outline:2px solid var(--deserto-destaque);outline-offset:3px;border-radius:6px}
-
-/* Duas cenas empilhadas: a troca de tema é uma transição de opacidade, não um corte. */
-.cena{position:fixed;inset:-24px;z-index:-1;background:center/cover no-repeat;transition:opacity 1.1s ease;will-change:transform}
-.cena.dia{background-image:var(--deserto-cena-dia)}
-.cena.noite{background-image:var(--deserto-cena-noite);opacity:0}
-[data-tema="noite"] .cena.noite{opacity:1}
-[data-tema="noite"] .cena.dia{opacity:0}
-/* Véu de leitura: escurece a esquerda (título) sem tocar nela */
-.cena::after{content:"";position:absolute;inset:0;pointer-events:none}
-.cena.dia::after{background:linear-gradient(90deg,rgba(6,14,11,.5) 0%,rgba(6,14,11,.22) 38%,rgba(6,14,11,0) 56%),linear-gradient(0deg,rgba(6,14,11,.35),rgba(6,14,11,0) 30%)}
-.cena.noite::after{background:linear-gradient(90deg,rgba(2,5,10,.35),rgba(2,5,10,0) 50%)}
-/* Celular: a foto horizontal enquadrada nela */
-/* Mobile: ver bloco consolidado abaixo */
-
-/* Logotipo neon do site atual, mantido. De dia vira contorno colorido sobre o vidro claro. */
-.mk{font-family:"Space Mono",ui-monospace,monospace;font-weight:700;font-size:var(--mark,32px);line-height:1;text-transform:uppercase;white-space:nowrap;color:transparent;display:inline-block}
-.mk .name{letter-spacing:-.097em;-webkit-text-stroke:.022em var(--deserto-mk-nome)}
-.mk .num{letter-spacing:-.139em;padding-right:.139em;-webkit-text-stroke:.026em var(--deserto-mk-num)}
-[data-tema="noite"] .mk .name{filter:drop-shadow(0 0 .028em rgba(31,79,255,.95)) drop-shadow(0 0 .139em rgba(31,79,255,.6)) drop-shadow(0 0 .36em rgba(31,79,255,.3))}
-[data-tema="noite"] .mk .num{filter:drop-shadow(0 0 .028em rgba(0,255,157,.95)) drop-shadow(0 0 .139em rgba(0,255,157,.55)) drop-shadow(0 0 .36em rgba(0,235,145,.28))}
-.mk.flick{animation:flick 6s infinite}
-@keyframes flick{0%,42%,44.5%,47%,88%,90.5%,100%{opacity:1}43%,46%{opacity:.72}89%{opacity:.82}}
-.marca{display:flex;flex-direction:column;width:max-content;max-width:100%;gap:6px;margin-bottom:22px}
-.marca .top .name{display:flex;justify-content:space-between;letter-spacing:0}
-.marca .top i{font-style:normal}
-
-/* Vidro */
-.vidro{background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.015) 40%),var(--deserto-vidro);border:1px solid var(--deserto-borda);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),var(--deserto-sombra);backdrop-filter:blur(22px) saturate(125%);-webkit-backdrop-filter:blur(22px) saturate(125%)}
-/* Desktop: blur 22px somente no menu e na notificacao; resto em 12px ou sem blur */
-.vidro:not(nav):not(.notif){backdrop-filter:blur(12px) saturate(120%);-webkit-backdrop-filter:blur(12px) saturate(120%)}
-
-/* Nav */
-nav{position:sticky;top:14px;z-index:20;margin:14px auto 0;width:min(1320px,calc(100% - 28px));display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 14px 8px 22px;border-radius:999px}
-nav .mk{--mark:22px}
-.links{display:flex;gap:4px}
-.links a{position:relative;display:block;overflow:hidden;padding:6px 12px;border-radius:999px;font-size:14px;font-weight:600;color:var(--deserto-txt-2)}
-.links a span{display:block;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-.links a span+span{position:absolute;inset:6px 12px;transform:translateY(130%);color:var(--deserto-destaque)}
-.links a:hover span:first-child{transform:translateY(-130%)}
-.links a:hover span+span{transform:none}
-.acoes-nav{display:flex;gap:8px;align-items:center}
-
-/* Botões */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:999px;border:1px solid transparent;font:700 14px "Nunito",sans-serif;cursor:pointer;white-space:nowrap;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
-.btn:hover{transform:translateY(-2px)}
-.btn.cta{background:var(--deserto-cta);color:var(--deserto-cta-txt);box-shadow:var(--deserto-cta-brilho)}
-.btn.sec{background:var(--deserto-pilula);color:var(--deserto-txt);border-color:rgba(255,255,255,.3)}
-.btn.sec:hover{border-color:rgba(255,255,255,.55)}
-.btn.big{padding:15px 24px;font-size:15px}
-.icone-zap{flex:none}
-#tema{min-width:92px}
-.dot{width:7px;height:7px;border-radius:50%;background:#00C36E;box-shadow:0 0 8px rgba(0,255,157,.9);animation:pulse 2.6s ease-in-out infinite;flex:none}
-[data-tema="noite"] .dot{background:#00ff9d}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
-
-.cont{width:min(1320px,calc(100% - 28px));margin:0 auto}
-html,body{overflow-x:clip}
-.card{border-radius:30px;padding:28px;position:relative;overflow:hidden}
-
-/* HERO: a foto é a protagonista. Título à esquerda; à direita ela lê no celular o pedido do agente,
-   que aparece como uma notificação de vidro (fora do rosto e do celular). */
-.hero{min-height:calc(100svh - 72px);display:grid;grid-template-columns:minmax(0,470px) minmax(var(--pin-min-w),var(--pin-max-w)) 1fr;grid-template-rows:auto auto;grid-template-areas:"card phone .""status status status";align-items:end;gap:var(--hero-gap);padding-block:24px 26px;overflow:clip}
-.hero > .par-wrap{grid-area:card}
-.hero > .pin-video{grid-area:phone;position:relative;justify-self:center;align-self:end}
-.hero > .notif-wrap{position:absolute;z-index:5}
-.hero > .status{grid-area:status;justify-self:start;flex-wrap:nowrap;white-space:nowrap}
-h1{margin:0;font-weight:300;font-size:clamp(34px,4.2vw,52px);line-height:1.04;letter-spacing:-.03em;text-wrap:balance}
-h1 strong{font-weight:800;color:var(--deserto-destaque)}
-.hero .sub{margin:16px 0 0;color:var(--deserto-txt-2);font-size:16px;max-width:42ch}
-.hero .acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-/* Agente sobre a lagoa, maior que a coluna do meio e por trás dos cards */
-/* Agente: a metade direita do hero é só dele (composição da referência: texto à esquerda, elemento vivo à direita) */
-.agente{position:relative;width:100%;max-width:540px;justify-self:end;aspect-ratio:1.3/1;cursor:crosshair}
-.op-topo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,540px);gap:24px;align-items:center;margin-bottom:16px}
-.op-sub{margin:10px 0 0;color:var(--deserto-txt-2);font-size:16px;max-width:44ch}
-
-/* Notificação: posicionada em relação à FOTO (não à janela). Fica à direita dela, na altura do celular,
-   sobre a coluna verde: parece sair do telefone e nunca cobre o rosto nem o celular. */
-/* Wrapper assume o posicionamento; .notif ocupa 100% dele */
-.notif-wrap{position:absolute;z-index:5;width:280px;left:min(calc(50vw + (0.745 - 0.5) * var(--foto-w)),calc(100vw - 280px));top:calc(50vh + (0.33 - 0.5) * var(--foto-h))}
-.notif{position:relative;width:100%;border-radius:32px;padding:20px}
-.notif .n-topo{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.notif .n-icone{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);--mark:15px}
-.pil{white-space:nowrap;display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;font-size:12.5px;font-weight:700;color:var(--deserto-txt);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22)}
-.notif .n-meta{margin:18px 0 0;font-size:14px;font-weight:700;color:var(--deserto-txt)}
-.notif .n-meta span{font-weight:600;color:var(--deserto-txt-3)}
-.notif .n-tit{margin:4px 0 0;font-size:22px;font-weight:700;line-height:1.15;letter-spacing:-.02em}
-.notif .n-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.notif .n-base{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid var(--deserto-linha)}
-.notif .n-base b{display:block;white-space:nowrap;font-size:18px;font-weight:800;letter-spacing:-.01em}
-.notif .n-base .chip{margin-top:4px}
-.notif .btn{padding:10px 18px}
-.notif .btn[aria-pressed="true"]{background:rgba(255,255,255,.1);color:var(--deserto-txt);border-color:rgba(139,255,169,.6);box-shadow:none}
-.agente canvas{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
-[data-tema="noite"] .agente canvas{mix-blend-mode:screen}
-/* Relatório: aparece inteiro de uma vez. Os valores (.val) são desenhados pelas partículas por cima. */
-.relatorio{position:absolute;left:50%;top:50%;width:min(100%,560px);transform:translate(-50%,-50%);opacity:0;z-index:1;border-radius:26px;padding:24px 26px;transition:opacity .7s ease;pointer-events:none}
-.relatorio.visivel{opacity:1}
-.relatorio .titulo{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;font-weight:800;color:var(--deserto-destaque);margin-bottom:12px}
-.relatorio .linha{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px 0;border-bottom:1px solid var(--deserto-linha);font-size:clamp(14px,1.4vw,17px);color:var(--deserto-txt-2)}
-.relatorio .val{flex:none;width:7.2em;height:1.9em;font-size:clamp(20px,2.2vw,28px);font-weight:800;color:var(--deserto-txt);text-align:right;line-height:1.9em}
-.relatorio .ajuste{margin:12px 0 0;font-size:13.5px;line-height:1.45;color:var(--deserto-txt-2)}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.status{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 18px;border-radius:999px;font-size:13.5px;color:var(--deserto-txt-2)}
-.status b{color:var(--deserto-txt);font-weight:800}
-.status .sep{width:1px;height:16px;background:var(--deserto-linha)}
-.chip{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:transparent;border:1px solid rgba(255,255,255,.2);color:var(--deserto-txt-3)}
-
-/* OPERAÇÃO */
-#operacao{padding-block:30px 40px;scroll-margin-top:90px}
-.painel{padding:0}
-.painel h2{margin:0 0 18px;font-weight:300;font-size:clamp(26px,3.4vw,38px);line-height:1.1;letter-spacing:-.025em;max-width:26ch;text-wrap:balance}
-.painel h2 strong{font-weight:800}
-.mosaico{display:grid;grid-template-columns:1.25fr .95fr .8fr;gap:16px}
-.mosaico .card{background:var(--deserto-vidro-forte);border:1px solid var(--deserto-borda)}
-
-.feed{grid-column:1/3;padding:0}
-.feed .head{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--deserto-linha);font-size:13px;font-weight:700;color:var(--deserto-txt-2)}
-.feed .head .chip{margin-left:auto}
-.feed .line{display:grid;grid-template-columns:58px 1fr;gap:14px;padding:12px 20px;font-family:"Space Mono",ui-monospace,monospace;font-size:12.5px;color:var(--deserto-txt-2);border-bottom:1px solid var(--deserto-linha);opacity:0;animation:in .5s ease forwards}
-.feed .line:last-child{border-bottom:0}
-.feed .t{color:var(--deserto-txt-3);font-variant-numeric:tabular-nums}
-.feed .line b{color:var(--deserto-destaque);font-weight:700}
-.feed .line i{color:var(--deserto-txt);font-style:normal}
-.feed .line.hit{box-shadow:inset 3px 0 0 var(--deserto-destaque);background:color-mix(in srgb,var(--deserto-destaque) 7%,transparent)}
-@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-
-.mail{padding:0}
-.mail .h{padding:18px 20px 12px;border-bottom:1px solid var(--deserto-linha)}
-.mail .h .lbl{font-size:12px;font-weight:700;color:var(--deserto-txt-3)}
-.mail .subj{margin-top:6px;font-size:16px;font-weight:800;letter-spacing:-.01em}
-.mail .body{padding:14px 20px;display:grid;gap:9px;font-size:14px;color:var(--deserto-txt-2)}
-.mail .body p{margin:0}
-.mail .hi{color:var(--deserto-txt);font-weight:800}
-.mail .acts{display:flex;flex-wrap:wrap;gap:8px;padding:0 20px 20px}
-.mail.in{animation:mailin .6s cubic-bezier(.2,.7,.3,1)}
-@keyframes mailin{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
-
-.aprovacao{position:relative;z-index:1;display:flex;align-items:center;gap:14px;margin-top:18px}
-.chave{position:relative;flex:none;width:62px;height:34px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);cursor:pointer;transition:background .35s,border-color .35s;padding:0}
-.chave::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:linear-gradient(#fff,#e6ecea);box-shadow:0 4px 12px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-.chave[aria-checked="true"]{background:#00A85E;border-color:#8BFFA9}
-.chave[aria-checked="true"]::after{transform:translateX(28px)}
-.chave:focus-visible{outline:2px solid #8BFFA9;outline-offset:3px}
-.aprovacao .rot{display:grid;line-height:1.3}
-.aprovacao .rot b{font-size:14.5px;font-weight:800}
-.aprovacao .rot span{font-size:13px;opacity:.82}
-
-.card h3{margin:0;font-size:18px;font-weight:800;letter-spacing:-.01em}
-.card p{margin:8px 0 0;font-size:14.5px;line-height:1.5}
-
-/* FECHAMENTO */
-#contato{padding-block:20px 60px;scroll-margin-top:90px}
-.fecho{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;padding:0}
-.fecho h2{margin:0;font-weight:300;font-size:clamp(28px,3.8vw,44px);line-height:1.1;letter-spacing:-.028em;max-width:20ch;text-wrap:balance}
-.fecho h2 strong{font-weight:800}
-.fecho .acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-
-footer{width:min(1320px,calc(100% - 28px));margin:0 auto 28px;padding:28px 0 14px;border-top:1px solid var(--deserto-linha);display:grid;grid-template-columns:1fr auto auto;gap:10px 28px;align-items:center;font-size:13px;color:var(--deserto-txt-2)}
-.rod-contato{display:flex;flex-wrap:wrap;gap:4px 18px}
-.rod-contato a{color:var(--deserto-txt-2);text-decoration:none;font-weight:600;min-height:32px;display:inline-flex;align-items:center}
-.rod-contato a:hover{color:var(--deserto-txt)}
-.rod-legal{display:flex;flex-wrap:wrap;gap:4px 18px;grid-column:1/-1}
-.rod-legal a{color:var(--deserto-txt-2);text-decoration:none;font-weight:600;min-height:32px;display:inline-flex;align-items:center}
-.rod-legal a:hover{color:var(--deserto-txt)}
-
-
-/* SOLUÇÕES: o ciclo Atrair → Converter → Atender → Organizar. Uma etapa aberta por vez. */
-#solucoes{padding-block:10px 40px;scroll-margin-top:90px}
-.painel,.fecho,footer,.mini{position:relative}
-.sol-topo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:end;margin:0 0 28px}
-.sol-topo h2{margin:0!important}
-.sol-topo p{margin:0;color:var(--deserto-txt-2);font-size:16px;max-width:46ch}
-.ciclo{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.etapa{display:contents}
-.ciclo::before{content:"";position:absolute;left:12%;right:12%;top:81px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35) 12%,rgba(255,255,255,.35) 88%,transparent);pointer-events:none}
-.ciclo::after{content:"";position:absolute;top:78px;left:12%;width:7px;height:7px;border-radius:50%;background:var(--deserto-destaque);box-shadow:0 0 12px var(--deserto-destaque);animation:corre 7s linear infinite;pointer-events:none}
-@keyframes corre{0%{left:12%;opacity:0}8%{opacity:1}92%{opacity:1}100%{left:88%;opacity:0}}
-.et-bt{grid-row:1;position:relative;z-index:1;display:grid;gap:4px;text-align:left;padding:14px 18px;border-radius:22px;border:1px solid rgba(255,255,255,.18);background:rgba(10,16,14,.65);color:var(--deserto-txt);font:inherit;cursor:pointer;transition:border-color .3s,background .3s}
-.et-bt:hover{border-color:rgba(255,255,255,.4)}
-.et-bt[aria-expanded="true"]{border-color:color-mix(in srgb,var(--deserto-destaque) 70%,transparent);background:rgba(10,16,14,.62)}
-.et-fase{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--deserto-txt-3)}
-.et-fase .no{width:9px;height:9px;border-radius:50%;border:1px solid rgba(255,255,255,.5);flex:none;transition:background .3s,box-shadow .3s}
-.et-bt[aria-expanded="true"] .no{background:#FF4F9A;border-color:#FF4F9A;box-shadow:0 0 10px rgba(255,79,154,.8)}
-.et-nome{font-size:16.5px;font-weight:800;letter-spacing:-.01em}
-.et-painel{grid-row:2;grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:28px;padding:28px;border-radius:30px;background:var(--deserto-vidro-forte);border:1px solid var(--deserto-borda);animation:abre .5s cubic-bezier(.2,.8,.2,1)}
-.et-painel[hidden]{display:none}
-@keyframes abre{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.et-txt h3{margin:0;font-size:clamp(22px,2.4vw,28px);font-weight:700;line-height:1.15;letter-spacing:-.02em}
-.et-txt p{margin:10px 0 0;color:var(--deserto-txt-2);max-width:56ch}
-.et-txt ul{list-style:none;margin:18px 0 22px;padding:0;display:grid;gap:10px}
-.et-txt li{position:relative;padding-left:22px;font-size:15px}
-.et-txt li::before{content:"";position:absolute;left:2px;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--deserto-destaque);box-shadow:0 0 8px color-mix(in srgb,var(--deserto-destaque) 70%,transparent)}
-.et-lado{display:flex;flex-direction:column;gap:10px;padding-left:28px;border-left:1px solid var(--deserto-linha)}
-.et-rot{margin:0;font-size:12.5px;font-weight:700;color:var(--deserto-txt-3)}
-.et-lado > p:not(.et-rot){margin:0;color:var(--deserto-txt-2);font-size:15px}
-.mini{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;margin-top:auto;padding:12px 14px;border-radius:20px}
-.mini.vidro{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--deserto-vidro-forte)}
-.mini .n-icone{width:40px;height:40px;--mark:12px}
-.mini b{display:block;font-size:13.5px}
-.mini b + span{display:block;font-size:13px;color:var(--deserto-txt-2)}
-.volta{margin:18px 0 0;font-size:14px;color:var(--deserto-txt-2)}
-.volta span{color:var(--deserto-destaque);font-weight:800;margin-right:4px}
-.sol-fim{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:24px;padding:28px;border-radius:26px;background:linear-gradient(120deg,rgba(0,195,110,.12),rgba(15,90,78,.18))!important;border:1px solid rgba(139,255,169,.2)}
-.sol-fim h3{margin:0;font-size:20px;font-weight:800}
-.sol-fim p{margin:4px 0 0;color:var(--deserto-txt-2)}
-
-/* Brilho no vidro: a borda acende onde o mouse passa, como luz batendo no vidro */
-.vidro::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:radial-gradient(240px circle at var(--mx,-600px) var(--my,-600px),rgba(255,255,255,.75),rgba(255,255,255,0) 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:3}
-
-/* À noite, a tela do celular ilumina o rosto dela; pulsa quando chega uma notificação */
-.brilho-cel{position:fixed;z-index:-1;width:260px;height:260px;left:calc(50vw + (0.635 - 0.5) * var(--foto-w) - 130px);top:calc(50vh + (0.3 - 0.5) * var(--foto-h) - 130px);border-radius:50%;background:radial-gradient(circle,rgba(175,215,255,.3),rgba(175,215,255,.08) 45%,transparent 70%);mix-blend-mode:screen;opacity:0;transition:opacity 1.1s ease;pointer-events:none}
-[data-tema="noite"] .brilho-cel{opacity:.85}
-[data-tema="noite"] .brilho-cel.pulso{animation:pulso 1.6s ease-out}
-@keyframes pulso{0%{opacity:.85}25%{opacity:1;transform:scale(1.12)}100%{opacity:.85;transform:none}}
-@keyframes notif-entra{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
-
-/* Notificação viva: troca de conteúdo */
-.notif .n-corpo{transition:opacity .35s ease,transform .35s cubic-bezier(.2,.8,.2,1)}
-.notif{min-height:var(--notif-h,auto)}
-.notif.troca .n-corpo{opacity:0;transform:translateY(8px)}
-
-/* Menu do celular */
-.menu-bt{display:none}
-.menu-cel{position:fixed;z-index:30;top:76px;left:14px;right:14px;display:grid;padding:8px;border-radius:24px;background:rgba(8,13,12,.92)!important;box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
-.menu-cel[hidden]{display:none}
-.menu-cel a{display:flex;align-items:center;min-height:48px;padding:0 16px;border-radius:16px;color:var(--deserto-txt);text-decoration:none;font-weight:700;font-size:16px}
-.menu-cel a:hover,.menu-cel a:focus-visible{background:rgba(255,255,255,.08)}
-
-/* Fundo: nítido no hero; depois vira ambiente (mais escuro e desfocado) para ela não aparecer "recortada" atrás das seções */
-.veu{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;background:rgba(6,12,10,.65)}
-[data-tema="noite"] .veu{background:rgba(2,5,10,.55)}
-
-/* Botões de demonstração: parecem interface, não chamam para ação */
-.btn.demo{background:rgba(255,255,255,.08);color:var(--deserto-txt);border:1px solid rgba(255,255,255,.28);box-shadow:none;cursor:default}
-button.btn.demo{cursor:pointer}
-.btn.demo[aria-pressed="true"]{border-color:rgba(139,255,169,.6)}
-.so-desk{display:inline}
-.btn:has(.so-desk){gap:.28em}
-
-/* Vídeo do alfinete: no Mac, entre o título e ela (formato de tela de celular, como o que ela está vendo) */
-.pin-video{z-index:4;margin:0;overflow:hidden;border-radius:28px;width:100%;aspect-ratio:9/16;padding:0;isolation:isolate;-webkit-mask-image:-webkit-radial-gradient(white,black)}
-.pin-video:not([data-pronto]){display:none}
-.pin-video img{display:block;width:100%;height:100%;object-fit:cover}
-.pin-video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s ease}
-.pin-video figcaption{position:absolute;left:10px;right:60px;bottom:10px;padding:10px 12px;border-radius:18px;font-size:13px;line-height:1.3;color:var(--deserto-txt);background:rgba(8,12,18,.75);border:1px solid rgba(255,255,255,.16)}
-.pin-video figcaption b{color:#FF8CC0}
-
-
-/* Princípios: três itens em vidro, a cor só num detalhe */
-.principios{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
-.princ{position:relative;padding:24px 24px 26px;border-radius:26px;background:var(--deserto-vidro-forte);border:1px solid var(--deserto-borda)}
-.princ::after{content:"";position:absolute;left:24px;top:0;width:36px;height:2px;border-radius:2px;background:var(--deserto-destaque);box-shadow:0 0 12px var(--deserto-destaque)}
-.p-num{display:block;font-family:"Space Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.1em;color:var(--deserto-txt-3);margin-bottom:10px}
-.princ h3{margin:0;font-size:18px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
-.princ p{margin:8px 0 0;font-size:14.5px;color:var(--deserto-txt-2)}
-.princ.pausado::after{background:rgba(255,255,255,.35);box-shadow:none}
-
-/* Feed: "ver mais" só no celular */
-.feed-mais{display:none;margin:4px 20px 16px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.24);background:transparent;color:var(--deserto-txt);font:inherit;font-weight:700;font-size:14px;cursor:pointer}
-
-/* Como começamos: leve, sem painel em volta */
-#comecar{padding-block:30px 40px;scroll-margin-top:90px}
-.passos-topo{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin:0 0 18px}
-.passos-topo h2{margin:0;font-weight:300;font-size:clamp(26px,3.2vw,36px);letter-spacing:-.02em}
-.passos-topo h2 strong{font-weight:800}
-.passos-topo p{margin:0;color:var(--deserto-txt-2)}
-.passos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
-.passo{position:relative;padding:22px 24px;border-left:1px solid var(--deserto-linha)}
-.passo:first-child{border-left:0}
-.passo h3{margin:0;font-size:17px;font-weight:800}
-.passo p{margin:8px 0 0;font-size:14px;color:var(--deserto-txt-2)}
-
-/* Contato */
-.fecho-sub{margin:12px 0 0;color:var(--deserto-txt-2)}
-.escolha{display:flex;flex-direction:column;gap:8px}
-.esc-tit{margin:0 0 6px;font-size:13px;font-weight:700;color:var(--deserto-txt-3)}
-.esc{display:flex;align-items:center;justify-content:space-between;min-height:50px;padding:0 18px;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:var(--deserto-txt);text-decoration:none;font-weight:700;transition:border-color .25s,background .25s}
-.esc:hover,.esc:focus-visible{border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.08)}
-.esc span:last-child{color:var(--deserto-destaque);transition:transform .25s}
-.esc:hover span:last-child{transform:translateX(4px)}
-.esc.todo{border-color:color-mix(in srgb,var(--deserto-destaque) 45%,transparent)}
-
-/* Rodapé */
-.rod-marca{display:flex;align-items:center;gap:14px}
-.rod-links{display:flex;flex-wrap:wrap;gap:4px 18px}
-.rod-links a{color:var(--deserto-txt-2);text-decoration:none;font-weight:600;min-height:32px;display:inline-flex;align-items:center}
-.rod-links a:hover{color:var(--deserto-txt)}
-.rod-copy{color:var(--deserto-txt-3)}
-
-@media (min-width:1440px){
-  .cena{background-position:55% center}
-}
-@media (max-width:1439px){
-  .hero{grid-template-columns:minmax(0,470px) 1fr;grid-template-rows:1fr auto auto;grid-template-areas:"card .""phone .""status status";gap:16px}
-  .hero > .pin-video{justify-self:start;width:min(320px,100%)}
-}
-@media (max-width:1100px){
-  .passos{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media (max-width:1099px) and (min-width:1024px){
-  .notif-wrap{width:240px;left:calc(100vw - 248px)}
-}
-@media (max-width:1023px){
-  .hero{grid-template-columns:1fr;grid-template-rows:auto;grid-template-areas:"card""notif""phone""status";gap:16px;min-height:auto;padding-block:40px}
-  .hero > .par-wrap{max-width:470px}
-  .hero > .notif-wrap{position:relative;left:auto;top:auto;grid-area:notif;width:min(340px,100%)}
-  .hero > .pin-video{width:min(300px,100%);justify-self:start}
-  .menu-bt{display:inline-flex}
-  .links{display:none}
-  .agente{position:relative;left:auto;top:auto;transform:none;width:100%;max-width:420px;aspect-ratio:auto;height:360px;justify-self:center;order:-1;margin-top:1vh}
-  .status{position:relative;border-radius:20px;justify-self:start}
-  .mosaico,.fecho{grid-template-columns:1fr}
-  .feed{grid-column:auto}
-  .feed .line{grid-template-columns:1fr;gap:3px;font-size:12px}
-  .principios{grid-template-columns:1fr}
-  .op-topo,.sol-topo{grid-template-columns:1fr}
-  .ciclo{display:flex;flex-direction:column;gap:10px}
-  .etapa{display:block}
-  .ciclo::before,.ciclo::after{display:none}
-  .et-bt{width:100%}
-  .et-painel{grid-template-columns:1fr;margin-top:10px;padding:22px}
-  .et-lado{padding-left:0;border-left:0;padding-top:18px;border-top:1px solid var(--deserto-linha)}
-  footer{grid-template-columns:1fr}
-  .lead-form{max-width:100%}
-  .passo{border-left:0;border-bottom:1px solid var(--deserto-linha);padding:18px 0}
-  .passo:last-child{border-bottom:0}
-}
-@media (max-width:760px){
-  .so-desk{display:none}
-  .rod-links a{min-height:44px}
-  #tema,.menu-bt{min-height:44px}
-  .mini{grid-template-columns:auto 1fr}
-  .mini .chip{grid-column:2;justify-self:start}
-  .btn{min-height:44px}
-  .notif .btn{min-height:40px}
-  .hero > .pin-video{width:100%;aspect-ratio:4/5;justify-self:stretch}
-  .feed-mais{display:inline-flex;align-items:center}
-  .feed:not(.aberto) #feed-lines > :nth-child(n+5){display:none}
-  .passos{grid-template-columns:1fr}
-  .fecho .acoes .btn{width:100%;justify-content:center}
-  .brilho-cel{display:none}
-  /* Mobile: blocos empilhados com mesma largura e margens */
-  .hero{padding-top:clamp(120px, 35svh, 47svh);padding-bottom:24px;
-    grid-template-areas:"notif""card""phone""status"}
-  .hero > .notif-wrap{position:relative;left:auto;top:auto;grid-area:notif;width:100%;z-index:auto}
-  .notif{position:relative;width:100%;padding:12px 14px;border-radius:22px}
-  .notif::after{display:none}
-  .notif .n-corpo{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px}
-  .notif .n-topo{display:contents}
-  .notif .n-icone{width:38px;height:38px;--mark:11px;grid-column:1;grid-row:1/3}
-  .notif .pil#n-prod,.notif .n-meta,.notif .n-tags,.notif .n-base > div{display:none}
-  .notif .n-tit{grid-column:2;grid-row:1/3;margin:0;font-size:14.5px;line-height:1.25}
-  .notif .n-base{grid-column:3;grid-row:1/3;margin:0;padding:0;border:0}
-  .notif .btn{padding:8px 12px;font-size:12.5px}
-  .card{border-radius:20px;padding:20px}
-  .escolha .esc{font-size:14px;min-height:46px}
-  .sol-fim{flex-direction:column;align-items:flex-start}
-  .sol-fim .btn{width:100%;justify-content:center}
-  .princ{padding:18px 16px 20px}
-  .princ h3{font-size:16px}
-  .princ p{font-size:13.5px}
-  .et-painel{padding:16px}
-  .cena{background-position:68% 15%;background-size:cover}
-  .pin-video img{object-position:50% 30%}
-  .pin-rotulo{top:3%}
-  .par{translate:none!important;transition:none!important}
-  .vidro{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(12,20,16,.82);border:1px solid var(--deserto-borda);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),var(--deserto-sombra)}
-  [data-tema="noite"] .vidro{background:rgba(6,10,18,.85)}
-  nav.vidro,.notif.vidro{backdrop-filter:blur(10px) saturate(120%);-webkit-backdrop-filter:blur(10px) saturate(120%);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.01) 40%),var(--deserto-vidro)}
-  .veu{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(6,12,10,.7)}
-}
-@media (pointer:coarse){.par{translate:none!important;transition:none!important}}
-
-/* Rótulo preso ao prédio do vídeo: aparece quando ele termina de subir */
-.pin-rotulo{position:absolute;z-index:2;left:50%;top:7%;transform:translate(-50%,6px);display:flex;align-items:center;gap:9px;max-width:88%;min-width:180px;padding:8px 12px 8px 10px;border-radius:16px;background:rgba(8,12,18,.82);border:1px solid rgba(255,255,255,.2);opacity:0;transition:opacity .5s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
-.pin-rotulo::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:calc(var(--linha,5%) * 9);background:linear-gradient(rgba(255,140,192,.9),rgba(255,140,192,0))}
-.pin-video.mostra .pin-rotulo{opacity:1;transform:translate(-50%,0)}
-.pin-rotulo .dot{width:9px;height:9px;border-radius:50%;background:#FF4F9A;box-shadow:0 0 10px #FF4F9A;flex:none}
-.pr-txt{display:grid;line-height:1.2}
-.pr-txt b{font-size:13.5px;font-weight:800;color:#fff}
-.pr-txt span{font-size:11.5px;color:var(--deserto-txt-2)}
-.pin-rotulo .chip{font-size:9.5px;padding:2px 6px}
-.pin-video img{background:#0b1210}
-/* Entrada e movimento */
-.entra{opacity:0;transform:translateY(24px);animation:entra .9s cubic-bezier(.2,.8,.2,1) forwards}
-@keyframes entra{to{opacity:1;transform:none}}
-.revela{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
-.revela.visivel{opacity:1;transform:none}
-.mosaico .card{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
-.mosaico .card:hover{transform:translateY(-4px)}
-.par-wrap{will-change:translate}
-.par{transition:translate .3s ease-out}
-#solucoes,#operacao,#comecar,#contato{content-visibility:auto;contain-intrinsic-size:auto 800px}
-
-@media (max-width:420px){#tema span{display:none}#tema{min-width:0}nav{padding-left:16px}}
+/* Tema na nav: esconder abaixo de 480, mostrar no menu */
+@media (max-width:480px){#tema{display:none}}
+.nav__tema-menu{display:none}
+@media (max-width:480px){.nav__tema-menu{display:flex}}
+/* Menu ≡ escondido a partir de 1024 */
+@media (min-width:1024px){.nav__menu-bt{display:none !important}}
 
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
-  .entra,.revela{opacity:1;transform:none}
   html{scroll-behavior:auto}
-  .par{translate:none!important}
 }
-
-/* ===== Variáveis herdadas do site anterior, usadas pelo balão de atendimento ===== */
-:root{
-  --ground:#070f26; --surface:#0c1733; --rule:#1c2a4d;
-  --ink:#e8ebf5; --ink-2:#a1a8bf; --ink-3:#646b86;
-  --green:#00ff9d;
-}
-
-/* ===== Formulário de contato (Cloud Function submitLead) ===== */
-.lead-form{display:grid;gap:12px;max-width:440px;margin-top:22px;padding-top:22px;border-top:1px solid var(--deserto-linha)}
-.lead-form .row{display:grid;gap:6px}
-.lead-form label{font-family:"Space Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--deserto-txt-3)}
-.lead-form input,.lead-form textarea{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:14px;color:var(--deserto-txt);font:inherit;font-size:14.5px;padding:11px 14px}
-.lead-form input::placeholder,.lead-form textarea::placeholder{color:var(--deserto-txt-3)}
-.lead-form input:focus,.lead-form textarea:focus{border-color:var(--deserto-destaque);outline:none}
-.lead-form textarea{resize:vertical;min-height:72px}
-.lead-form .msg{font-size:13px;color:var(--deserto-txt-2);min-height:1.2em;margin:0}
-.lead-form .msg.ok{color:var(--deserto-destaque)}
-.lead-form .msg.err{color:#ff8aa6}
-.lead-form button[type=submit]{justify-self:start}
-.lead-form button[disabled]{opacity:.6;cursor:default;transform:none}
-.lead-consent{font-size:12.5px;line-height:1.45;color:var(--deserto-txt-3);margin:0}
-.lead-consent a{color:var(--deserto-txt-2);text-decoration:underline;text-underline-offset:2px}
-
-/* ===== Widget de contato ===== */
-.wa-fab{position:fixed; right:20px; bottom:20px; z-index:60; width:60px; height:60px; border-radius:50%;
-  background:var(--green); display:flex; align-items:center; justify-content:center; cursor:pointer;
-  box-shadow:0 6px 24px rgba(0,255,157,.35); border:0;
-  opacity:0; pointer-events:none; transform:translateY(8px);
-  transition:opacity .2s ease, transform .2s ease}
-.wa-fab.visivel{opacity:1; pointer-events:auto; transform:translateY(0)}
-.wa-fab.visivel:hover{transform:scale(1.06)}
-.wa-fab svg{width:28px; height:28px}
-.wa-fab .wa-dot{position:absolute; top:4px; right:4px; width:12px; height:12px; border-radius:50%;
-  background:#ff5b5b; border:2px solid var(--ground); display:none}
-.wa-fab .wa-dot.show{display:block}
-.wa-panel{position:fixed; right:20px; bottom:92px; z-index:60; width:min(360px,calc(100vw - 40px));
-  height:min(520px,calc(100vh - 140px)); background:var(--surface); border:1px solid var(--rule);
-  border-radius:8px; display:none; flex-direction:column; overflow:hidden;
-  box-shadow:0 20px 60px rgba(0,0,0,.5)}
-.wa-panel.open{display:flex}
-.wa-panel .wa-head{background:#0a3d2e; padding:14px 16px; display:flex; align-items:center; gap:10px;
-  border-bottom:1px solid var(--rule)}
-.wa-panel .wa-head b{font-size:14px}
-.wa-status{display:flex; align-items:center; gap:6px; font-size:11.5px; color:var(--ink-2); margin-top:2px}
-.wa-status-dot{width:7px; height:7px; border-radius:50%; background:#00C36E; box-shadow:0 0 6px rgba(0,195,110,.7);
-  flex:none; animation:wa-pulse 2.6s ease-in-out infinite}
-@keyframes wa-pulse{0%,100%{opacity:1}50%{opacity:.4}}
-@media (prefers-reduced-motion:reduce){.wa-status-dot{animation:none}}
-.wa-resposta{display:block; font-size:11px; color:var(--ink-3); margin-top:1px}
-.wa-zap-link{display:flex; align-items:center; justify-content:center; width:100%; padding:11px;
-  border-radius:4px; border:0; background:var(--green); color:var(--ground);
-  font-family:"Space Mono",ui-monospace,monospace; font-size:12px; letter-spacing:.03em;
-  text-decoration:none; font-weight:700; cursor:pointer; min-height:44px; text-align:center}
-.wa-panel .wa-close{margin-left:auto; cursor:pointer; color:var(--ink-2); font-size:20px; line-height:1;
-  background:none; border:0; padding:4px}
-.wa-body-simple{padding:16px}
-@media (max-width:480px){.wa-panel{right:10px; bottom:82px} .wa-fab{right:14px; bottom:14px}}
 </style>
 <!-- Google tag (gtag.js) - GA4 property da Agência 24/7 -->
 <script>
@@ -635,334 +139,278 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
 </script>
 </head>
 <body>
-<div class="cena dia" aria-hidden="true"></div>
-<div class="cena noite" aria-hidden="true"></div>
-<div class="brilho-cel" aria-hidden="true"></div>
-<div class="veu" aria-hidden="true"></div>
+<div class="s-atmosfera" aria-hidden="true"><span class="s-atmosfera__forma s-atmosfera__forma--1"></span><span class="s-atmosfera__forma s-atmosfera__forma--2"></span><span class="s-atmosfera__forma s-atmosfera__forma--3"></span></div>
 
-<nav class="vidro" aria-label="Principal">
-  <a class="mk" href="#topo" aria-label="Agência 24/7"><span class="num">24/7</span></a>
-  <div class="links" id="menu-links">
-    <a href="#solucoes"><span>Soluções</span><span aria-hidden="true">Soluções</span></a>
-    <a href="#operacao"><span>Como funciona</span><span aria-hidden="true">Como funciona</span></a>
-    <a href="#contato"><span>Contato</span><span aria-hidden="true">Contato</span></a>
+<header class="nav">
+  <div class="s-container">
+    <div class="nav__barra s-painel" style="padding-top:0;padding-bottom:0">
+      <a class="s-marca" href="#topo" aria-label="24por7, início">
+        <img class="s-marca__img" src="assets/brand/logo-24por7-horizontal.svg" alt="24por7">
+      </a>
+      <nav class="nav__links" id="menu-links" aria-label="Seções">
+        <a class="s-btn s-btn--link" href="#como-funciona">Como funciona</a>
+        <a class="s-btn s-btn--link" href="#solucoes">Tráfego pago</a>
+        <a class="s-btn s-btn--link" href="#solucoes">Sites</a>
+        <a class="s-btn s-btn--link" href="#solucoes">Agentes</a>
+        <a class="s-btn s-btn--link" href="#solucoes">CRM</a>
+        <a class="s-btn s-btn--link" href="#contato">Contato</a>
+      </nav>
+      <div class="nav__acoes">
+        <button class="s-btn s-btn--secundario s-btn--icone" id="tema" type="button" aria-label="Trocar para o tema noite">☾</button>
+        <button class="s-btn s-btn--secundario s-btn--icone nav__menu-bt" id="menu-bt" type="button" aria-expanded="false" aria-controls="menu-cel" aria-label="Abrir menu">☰</button>
+        <a class="s-btn s-btn--secundario" id="zap-topo" href="https://wa.me/5581992944339?text=Oi!%20Quero%20falar%20sobre%20a%20gest%C3%A3o%20da%20minha%20m%C3%ADdia." target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
   </div>
-  <div class="acoes-nav">
-    <button class="btn sec" id="tema" type="button"></button>
-    <button class="btn sec menu-bt" id="menu-bt" type="button" aria-expanded="false" aria-controls="menu-cel">Menu</button>
-    <a class="btn sec" id="zap-topo" href="https://wa.me/5581992944339?text=Oi!%20Quero%20falar%20sobre%20a%20gest%C3%A3o%20da%20minha%20m%C3%ADdia." target="_blank" rel="noopener">WhatsApp</a>
-  </div>
-</nav>
-<div class="menu-cel vidro" id="menu-cel" hidden>
-  <a href="#solucoes">Soluções</a>
-  <a href="#operacao">Como funciona</a>
-  <a href="#comecar">Como começamos</a>
-  <a href="#contato">Contato</a>
+</header>
+<div class="s-painel nav__menu" id="menu-cel" hidden>
+  <a class="s-btn s-btn--link" href="#como-funciona" style="display:flex;align-items:center;min-height:var(--alvo-toque);padding:0 var(--esp-16)">Como funciona</a>
+  <a class="s-btn s-btn--link" href="#solucoes" style="display:flex;align-items:center;min-height:var(--alvo-toque);padding:0 var(--esp-16)">Tráfego pago</a>
+  <a class="s-btn s-btn--link" href="#solucoes" style="display:flex;align-items:center;min-height:var(--alvo-toque);padding:0 var(--esp-16)">Sites</a>
+  <a class="s-btn s-btn--link" href="#solucoes" style="display:flex;align-items:center;min-height:var(--alvo-toque);padding:0 var(--esp-16)">Agentes</a>
+  <a class="s-btn s-btn--link" href="#solucoes" style="display:flex;align-items:center;min-height:var(--alvo-toque);padding:0 var(--esp-16)">CRM</a>
+  <a class="s-btn s-btn--link" href="#contato" style="display:flex;align-items:center;min-height:var(--alvo-toque);padding:0 var(--esp-16)">Contato</a>
+  <button class="s-btn s-btn--secundario s-btn--icone nav__tema-menu" id="tema-menu" type="button" aria-label="Trocar para o tema noite" style="display:flex;align-items:center;min-height:var(--alvo-toque);padding:0 var(--esp-16);justify-self:start">☾</button>
 </div>
 
 <main>
-<section id="topo" class="cont hero">
-  <div class="par-wrap par" data-p="10">
-  <div class="card vidro entra" style="animation-delay:.1s">
-    <h1>A agência de mídia AI-native que te ajuda a <strong>crescer</strong>.</h1>
-    <p class="sub">Agentes de IA acompanham seus anúncios 24 horas por dia e otimizam as campanhas. Nossos especialistas validam cada mudança de estratégia.</p>
-    <div class="acoes">
-      <a class="btn cta big" id="zap-hero" href="https://wa.me/5581992944339?text=Oi!%20Quero%20falar%20sobre%20a%20gest%C3%A3o%20da%20minha%20m%C3%ADdia." target="_blank" rel="noopener" aria-label="Falar com um humano no WhatsApp"><svg class="icone-zap" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path fill="currentColor" d="M12 0C5.373 0 0 5.373 0 12c0 2.025.507 3.932 1.395 5.608L.05 23.708a.6.6 0 00.734.734l6.1-1.345A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.6a9.56 9.56 0 01-4.972-1.392l-.357-.213-3.69.813.827-3.632-.234-.372A9.565 9.565 0 012.4 12 9.6 9.6 0 0112 2.4 9.6 9.6 0 0121.6 12 9.6 9.6 0 0112 21.6z"/></svg>Falar com um humano</a>
-      <a class="btn sec big" href="#solucoes">Conhecer as soluções</a>
-    </div>
-  </div>
-  </div>
-
-
-  <figure class="pin-video vidro" data-pronto aria-label="Vídeo: uma mão finca um alfinete no mapa e a sua empresa surge no ponto marcado, com o alcance se espalhando em volta.">
-    <img id="pin-poster" alt="" aria-hidden="true" src="assets/pin-capa.webp" width="540" height="960" loading="lazy">
-    <video id="pin-video" muted playsinline preload="none" width="432" height="768" aria-hidden="true">
-      <source src="assets/pin-loop.webm" type="video/webm">
-      <source src="assets/pin-loop.mp4" type="video/mp4">
-    </video>
-    <div class="pin-rotulo" aria-hidden="true">
-      <span class="dot"></span>
-      <span class="pr-txt"><b id="pin-nome">Sua empresa</b><span>12 contatos esta semana · exemplo</span></span>
-    </div>
-    <figcaption>Seu negócio no mapa de <b>quem procura</b>.</figcaption>
-  </figure>
-
-  <!-- Fallback sem JS: valores de AVISOS[0]. Se editar AVISOS[], atualize aqui tambem. -->
-  <div class="notif-wrap par" data-p="16">
-  <article class="notif vidro entra" style="animation-delay:.45s" aria-label="Exemplos de avisos do agente" aria-live="polite">
-    <div class="n-corpo">
-    <div class="n-topo">
-      <span class="n-icone"><span class="mk"><span class="num">24/7</span></span></span>
-      <span class="pil" id="n-prod">Tráfego Pago</span>
-    </div>
-    <p class="n-meta">Agente 24/7 <span id="n-meta">enviou para validação</span></p>
-    <p class="n-tit" id="n-tit">Mais verba para a campanha Conquista</p>
-    <div class="n-tags" id="n-tags"><span class="pil">2x a meta</span><span class="pil">Conquista + Preço</span></div>
-    <div class="n-base">
-      <div><b id="n-val">+ R$ 5.000</b><span class="chip">exemplo</span></div>
-      <button class="btn demo" id="aprovar-hero" type="button" aria-pressed="false">Validar</button>
-    </div>
-    </div>
-  </article>
-  </div>
-</section>
-
-<section id="solucoes" class="cont" aria-labelledby="sol-titulo">
-  <div class="painel revela">
-    <div class="sol-topo">
-      <h2 id="sol-titulo">Uma operação inteira, do anúncio ao <strong>fechamento</strong>.</h2>
-      <p>Quatro frentes que conversam entre si. O que acontece no atendimento e no CRM volta para os agentes de mídia, e o investimento melhora a cada semana.</p>
-    </div>
-    <div class="ciclo">
-      <div class="etapa">
-        <button class="et-bt" type="button" id="et-ads" aria-expanded="true" aria-controls="pn-ads">
-          <span class="et-fase"><span class="no" aria-hidden="true"></span>Atrair</span>
-          <span class="et-nome">Tráfego Pago (Ads)</span>
-        </button>
-        <div class="et-painel" id="pn-ads" role="region" aria-labelledby="et-ads">
-          <div class="et-txt">
-            <h3>Anúncios que melhoram sozinhos, todos os dias</h3>
-            <p>Gestão de Meta Ads e Google Ads com agentes lendo os números diariamente, dentro de uma estratégia e de limites de verba combinados com você antes.</p>
-            <ul><li>Estratégia, verba e limites de risco definidos juntos no início</li><li>Otimização diária: o que não traz retorno é pausado, o que funciona ganha espaço</li><li>Relatório semanal em linguagem simples, com o que foi feito e por quê</li></ul>
-            <a class="btn sec" href="https://wa.me/5581992944339?text=Oi!%20Quero%20conversar%20sobre%20Tr%C3%A1fego%20Pago%20(Ads)." data-zap="Oi! Quero conversar sobre Tráfego Pago (Ads)." target="_blank" rel="noopener">Conversar sobre Ads</a>
-          </div>
-          <div class="et-lado">
-            <p class="et-rot">O agente de mídia</p>
-            <p>Lê o custo por contato de cada anúncio e realoca a verba dentro do combinado. Qualquer mudança de estratégia vai para os especialistas validarem antes de entrar no ar.</p>
-            <div class="mini vidro">
-              <span class="n-icone" aria-hidden="true"><span class="mk"><span class="num">24/7</span></span></span>
-              <span><b>Anúncio pausado</b><span>Custo por contato acima do limite combinado</span></span>
-              <span class="chip">exemplo</span>
-            </div>
-          </div>
+  <!-- 1 · Topo: o 3D e a promessa numa tela só -->
+  <section id="topo" class="s-secao topo">
+    <div class="s-container topo__grade">
+      <div class="topo__texto">
+        <span class="s-tag s-tag--acento">Agência de mídia AI&#8209;native</span>
+        <h1 class="s-h1">Seu negócio no mapa de quem procura.</h1>
+        <p class="s-p">Agentes de IA acompanham seus anúncios 24 horas por dia e otimizam as campanhas. Nossos especialistas validam cada mudança de estratégia.</p>
+        <div class="topo__acoes">
+          <a class="s-btn s-btn--primario" id="zap-hero" href="https://wa.me/5581992944339?text=Oi!%20Quero%20falar%20sobre%20a%20gest%C3%A3o%20da%20minha%20m%C3%ADdia." target="_blank" rel="noopener" aria-label="Falar com um humano no WhatsApp"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 1 3.6 6.7L4 20l1.3-3.6A8 8 0 0 1 4 12z"/></svg>Falar com um humano</a>
+          <a class="s-btn s-btn--link" href="#como-funciona">Ver como funciona</a>
         </div>
       </div>
-      <div class="etapa">
-        <button class="et-bt" type="button" id="et-sites" aria-expanded="false" aria-controls="pn-sites">
-          <span class="et-fase"><span class="no" aria-hidden="true"></span>Converter</span>
-          <span class="et-nome">Sites e Landing Pages</span>
-        </button>
-        <div class="et-painel" id="pn-sites" role="region" aria-labelledby="et-sites" hidden>
-          <div class="et-txt">
-            <h3>Páginas feitas para transformar clique em contato</h3>
-            <p>Sites e landing pages rápidos no celular, pensados para cada campanha e já ligados ao WhatsApp, ao agente de atendimento e ao CRM.</p>
-            <ul><li>Página desenhada para a oferta e o público da campanha</li><li>Formulário e botão de WhatsApp integrados ao seu funil</li><li>Testes entre versões para descobrir o que converte mais</li></ul>
-            <a class="btn sec" href="https://wa.me/5581992944339?text=Oi!%20Quero%20conversar%20sobre%20Sites%20e%20Landing%20Pages." data-zap="Oi! Quero conversar sobre Sites e Landing Pages." target="_blank" rel="noopener">Conversar sobre sites</a>
-          </div>
-          <div class="et-lado">
-            <p class="et-rot">O agente de conversão</p>
-            <p>Acompanha a taxa de conversão de cada versão da página e avisa quando uma delas vence o teste.</p>
-            <div class="mini vidro">
-              <span class="n-icone" aria-hidden="true"><span class="mk"><span class="num">24/7</span></span></span>
-              <span><b>Teste concluído</b><span>A versão B converteu mais</span></span>
-              <span class="chip">exemplo</span>
-            </div>
-          </div>
+      <div class="s-painel topo__video">
+        <video id="pin-video" poster="assets/pin-capa.webp" muted playsinline preload="none" aria-label="Miniatura 3D de uma clínica surgindo sobre o mapa"><source src="assets/pin-loop.webm" type="video/webm"><source src="assets/pin-loop.mp4" type="video/mp4"></video>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · Como funciona: o roteiro gira em torno do negócio do cliente.
+       As 9 etapas são HTML de verdade (leem sem JS). O JS só posiciona e desenha os fios quando a escala fica ≥ 0,9. -->
+  <section id="como-funciona" class="s-secao roteiro" aria-labelledby="roteiro-titulo">
+    <div class="s-container">
+      <div class="s-cabecalho roteiro__cabecalho">
+        <h2 class="s-h2" id="roteiro-titulo">Como funciona</h2>
+        <p class="s-p">Do diagnóstico ao crescimento, cada etapa gira em torno do seu negócio.</p>
+      </div>
+      <div class="roteiro__palco">
+        <div class="roteiro__tela">
+          <div class="s-painel roteiro__painel" aria-hidden="true"></div>
+          <svg class="roteiro__fios" viewBox="0 0 1200 790" aria-hidden="true"></svg>
+          <div class="s-painel s-painel--forte roteiro__centro" aria-hidden="true"><span class="s-selo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span>Seu negócio</div>
+          <ol class="roteiro__lista">
+          <li class="roteiro__etapa"><span class="s-selo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><div class="s-painel s-painel--forte roteiro__cartao"><h3 class="s-h3"><span class="roteiro__num">01</span>Diagnóstico</h3><p class="s-p s-p--pequeno">Entendemos seu negócio, seu público e de onde você parte.</p></div></li>
+          <li class="roteiro__etapa"><span class="s-selo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span><div class="s-painel s-painel--forte roteiro__cartao"><h3 class="s-h3"><span class="roteiro__num">02</span>Estratégia combinada</h3><p class="s-p s-p--pequeno">Definimos para quem falar, a mensagem e os limites de verba.</p></div></li>
+          <li class="roteiro__etapa"><span class="s-selo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></span><div class="s-painel s-painel--forte roteiro__cartao"><h3 class="s-h3"><span class="roteiro__num">03</span>Anúncios</h3><p class="s-p s-p--pequeno">Campanhas no Google e no Instagram para quem já está procurando.</p></div></li>
+          <li class="roteiro__etapa"><span class="s-selo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 14h8"/></svg></span><div class="s-painel s-painel--forte roteiro__cartao"><h3 class="s-h3"><span class="roteiro__num">04</span>Página certa</h3><p class="s-p s-p--pequeno">Quem clica chega numa página feita para a sua empresa, com as informações que o cliente procura.</p></div></li>
+          <li class="roteiro__etapa"><span class="s-selo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 1 3.6 6.7L4 20l1.3-3.6A8 8 0 0 1 4 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></span><div class="s-painel s-painel--forte roteiro__cartao"><h3 class="s-h3"><span class="roteiro__num">05</span>Direto no WhatsApp</h3><p class="s-p s-p--pequeno">Cada clique cai na sua conversa, testado antes de ir ao ar.</p></div></li>
+          <li class="roteiro__etapa"><span class="s-selo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 1 3.6 6.7L4 20l1.3-3.6A8 8 0 0 1 4 12z"/><path d="M9 11h6M9 14h4"/></svg></span><div class="s-painel s-painel--forte roteiro__cartao"><h3 class="s-h3"><span class="roteiro__num">06</span>Agente de atendimento</h3><p class="s-p s-p--pequeno">Responde na hora e marca o horário, até de madrugada.</p></div></li>
+          <li class="roteiro__etapa"><span class="s-selo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span><div class="s-painel s-painel--forte roteiro__cartao"><h3 class="s-h3"><span class="roteiro__num">07</span>CRM</h3><p class="s-p s-p--pequeno">Cada contato com origem, situação e próximo passo no RD Station.</p></div></li>
+          <li class="roteiro__etapa"><span class="s-selo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><div class="s-painel s-painel--forte roteiro__cartao"><h3 class="s-h3"><span class="roteiro__num">08</span>Leitura diária</h3><p class="s-p s-p--pequeno">O agente lê os números todo dia e um especialista valida cada ajuste.</p></div></li>
+          <li class="roteiro__etapa"><span class="s-selo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><div class="s-painel s-painel--forte roteiro__cartao"><h3 class="s-h3"><span class="roteiro__num">09</span>Crescimento</h3><p class="s-p s-p--pequeno">Mais verba no que funciona, no ritmo que sua equipe consegue atender.</p></div></li>
+          </ol>
         </div>
       </div>
-      <div class="etapa">
-        <button class="et-bt" type="button" id="et-atendimento" aria-expanded="false" aria-controls="pn-atendimento">
-          <span class="et-fase"><span class="no" aria-hidden="true"></span>Atender</span>
-          <span class="et-nome">Agentes de Atendimento</span>
-        </button>
-        <div class="et-painel" id="pn-atendimento" role="region" aria-labelledby="et-atendimento" hidden>
-          <div class="et-txt">
-            <h3>Ninguém fica sem resposta, nem de madrugada</h3>
-            <p>Agentes de IA que atendem no seu site e no seu WhatsApp, a qualquer hora, e passam a conversa para uma pessoa do seu time quando é a hora certa.</p>
-            <ul><li>Resposta em segundos no site e no WhatsApp, 24 horas por dia</li><li>Perguntas de qualificação combinadas com você</li><li>Conversa entregue ao seu time com um resumo do que o cliente quer</li></ul>
-            <a class="btn sec" href="https://wa.me/5581992944339?text=Oi!%20Quero%20conversar%20sobre%20Agentes%20de%20Atendimento%20no%20site%20e%20no%20WhatsApp." data-zap="Oi! Quero conversar sobre Agentes de Atendimento no site e no WhatsApp." target="_blank" rel="noopener">Conversar sobre agentes</a>
-          </div>
-          <div class="et-lado">
-            <p class="et-rot">O agente de atendimento</p>
-            <p>Responde, qualifica e registra cada conversa no CRM, para o comercial já chegar sabendo o contexto.</p>
-            <div class="mini vidro">
-              <span class="n-icone" aria-hidden="true"><span class="mk"><span class="num">24/7</span></span></span>
-              <span><b>Lead atendido às 02:14</b><span>Qualificado e enviado ao comercial</span></span>
-              <span class="chip">exemplo</span>
-            </div>
-          </div>
-        </div>
+    </div>
+  </section>
+
+  <!-- 3 · Operação: a etapa 8 do roteiro ao vivo -->
+  <section id="operacao" class="s-secao s-secao--veu">
+    <div class="s-container">
+      <div class="s-cabecalho">
+        <h2 class="s-h2">A estratégia é lida, calculada e decidida todos os dias.</h2>
+        <p class="s-p">O agente lê o relatório, ajusta o que cabe na estratégia combinada e manda para um especialista validar antes de entrar no ar.</p>
       </div>
-      <div class="etapa">
-        <button class="et-bt" type="button" id="et-crm" aria-expanded="false" aria-controls="pn-crm">
-          <span class="et-fase"><span class="no" aria-hidden="true"></span>Organizar</span>
-          <span class="et-nome">CRM · RD Station</span>
-        </button>
-        <div class="et-painel" id="pn-crm" role="region" aria-labelledby="et-crm" hidden>
-          <div class="et-txt">
-            <h3>Seu funil de vendas organizado no RD Station</h3>
-            <p>Implantação do RD Station CRM configurado para a sua venda: etapas do funil, origem de cada contato e o caminho de volta dos dados para a mídia.</p>
-            <ul><li>Funil montado com as etapas reais da sua venda</li><li>Contatos do site, do WhatsApp e dos anúncios entrando sozinhos</li><li>Dados de venda voltando para os anúncios, que aprendem com quem compra de verdade</li></ul>
-            <a class="btn sec" href="https://wa.me/5581992944339?text=Oi!%20Quero%20conversar%20sobre%20a%20implanta%C3%A7%C3%A3o%20do%20RD%20Station%20CRM." data-zap="Oi! Quero conversar sobre a implantação do RD Station CRM." target="_blank" rel="noopener">Conversar sobre CRM</a>
+      <div class="s-painel s-painel--forte feed">
+        <div class="feed__topo"><span class="s-status">operação de hoje</span><span class="s-tag s-tag--exemplo">exemplo</span></div>
+        <ul class="feed__lista">
+          <li class="feed__item"><span class="feed__hora">04:12</span><span class="feed__evento"><span class="feed__canal">Google Ads</span><span>custo por lead qualificado 312 → 208</span><span class="feed__acao">verba realocada</span></span></li>
+          <li class="feed__item"><span class="feed__hora">07:03</span><span class="feed__evento"><span class="feed__canal">Meta</span><span>criativo 4 saturado, frequência 4,8</span><span class="feed__acao">pausado</span></span></li>
+          <li class="feed__item"><span class="feed__hora">09:30</span><span class="feed__evento"><span class="feed__canal">CRM</span><span>3% dos leads sem origem</span><span class="feed__acao">alerta aberto</span></span></li>
+          <li class="feed__item feed__item--vivo"><span class="feed__hora">11:47</span><span class="feed__evento"><span class="feed__canal">Google Ads</span><span>Conquista bate a meta pelo 3º dia</span><span class="feed__acao">pedido de verba enviado</span></span></li>
+          <li class="feed__item"><span class="feed__hora">23:58</span><span class="feed__evento"><span class="feed__canal">Fechamento</span><span>leitura do dia concluída</span><span class="feed__acao">2 reports enviados</span></span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · Soluções: quatro iguais -->
+  <section id="solucoes" class="s-secao">
+    <div class="s-container">
+      <div class="s-cabecalho">
+        <h2 class="s-h2">Uma operação inteira, do anúncio ao CRM.</h2>
+        <p class="s-p">Quatro frentes que se conversam. Comece por etapas ou monte toda sua estrutura de uma vez.</p>
+      </div>
+      <div class="quatro">
+        <div class="s-painel"><span class="s-selo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></span><div class="mini"><div class="mini__ui s-painel s-painel--forte"><div class="mini__linha"><span class="s-status">google ads</span><span class="s-legenda">04:12</span></div><div class="mini__linha"><span>custo por lead</span><span class="feed__acao">312 → 208</span></div><div class="mini__barra"><span></span></div></div></div><span class="quatro__num">01 · atrair</span><h3 class="s-h3">Tráfego pago</h3><p class="s-p s-p--pequeno">Anúncios que melhoram sozinhos, todos os dias, dentro dos limites combinados.</p><a class="s-btn s-btn--link" href="https://wa.me/5581992944339?text=Oi!%20Quero%20conversar%20sobre%20Tr%C3%A1fego%20Pago%20(Ads)." target="_blank" rel="noopener">Conversar sobre Ads</a></div>
+        <div class="s-painel"><span class="s-selo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 14h8"/></svg></span><div class="mini"><div class="mini__ui s-painel s-painel--forte"><div class="mini__linha"><span class="s-status">landing page</span><span class="s-legenda">hoje</span></div><div class="mini__campo"></div><div class="mini__linha"><span>formulários</span><span class="feed__acao">+ 38%</span></div></div></div><span class="quatro__num">02 · converter</span><h3 class="s-h3">Sites e landing pages</h3><p class="s-p s-p--pequeno">Página pensada para o anúncio que chega nela.</p><a class="s-btn s-btn--link" href="https://wa.me/5581992944339?text=Oi!%20Quero%20conversar%20sobre%20Sites%20e%20Landing%20Pages." target="_blank" rel="noopener">Conversar sobre sites</a></div>
+        <div class="s-painel"><span class="s-selo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 1 3.6 6.7L4 20l1.3-3.6A8 8 0 0 1 4 12z"/><path d="M9 11h6M9 14h4"/></svg></span><div class="mini"><div class="mini__ui s-painel s-painel--forte"><div class="mini__linha"><span class="s-status">atendimento</span><span class="s-legenda">22:40</span></div><span class="mini__bolha">Tem horário amanhã?</span><span class="mini__bolha mini__bolha--agente">Tem: 9h ou 10h30.</span></div></div><span class="quatro__num">03 · atender</span><h3 class="s-h3">Agentes de atendimento</h3><p class="s-p s-p--pequeno">Respondem, qualificam e agendam, dia e noite.</p><a class="s-btn s-btn--link" href="https://wa.me/5581992944339?text=Oi!%20Quero%20conversar%20sobre%20Agentes%20de%20Atendimento%20no%20site%20e%20no%20WhatsApp." target="_blank" rel="noopener">Conversar sobre agentes</a></div>
+        <div class="s-painel"><span class="s-selo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span><div class="mini"><div class="mini__ui s-painel s-painel--forte"><div class="mini__linha"><span class="s-status">crm</span><span class="s-legenda">pipeline</span></div><div class="mini__linha"><span>Clínica Horizonte</span><span class="s-tag s-tag--acento">proposta</span></div><div class="mini__linha"><span>Oficina do Paulo</span><span class="s-tag">contato</span></div></div></div><span class="quatro__num">04 · organizar</span><h3 class="s-h3">CRM · RD Station</h3><p class="s-p s-p--pequeno">Os dados voltam para os anúncios e o ciclo recomeça.</p><a class="s-btn s-btn--link" href="https://wa.me/5581992944339?text=Oi!%20Quero%20conversar%20sobre%20a%20implanta%C3%A7%C3%A3o%20do%20RD%20Station%20CRM." target="_blank" rel="noopener">Conversar sobre CRM</a></div>
+      </div>
+      <p class="centro"><a class="s-btn s-btn--link" href="https://wa.me/5581992944339?text=Oi!%20Quero%20montar%20a%20opera%C3%A7%C3%A3o%20completa%3A%20Ads%2C%20site%2C%20agentes%20de%20atendimento%20e%20CRM." target="_blank" rel="noopener">Quer as quatro frentes juntas? Montar minha operação</a></p>
+    </div>
+  </section>
+
+
+  <!-- 5 · Para quem: seletor (padrão Amigo) -->
+  <section id="para-quem" class="s-secao s-secao--respiro">
+    <div class="s-container">
+      <div class="s-cabecalho">
+        <h2 class="s-h2">Para quem vive de agenda, balcão e WhatsApp.</h2>
+        <p class="s-p">Como é o seu negócio?</p>
+      </div>
+      <div class="pq2">
+        <ul class="pq2__lista" role="tablist" aria-label="Perfis"><li><button class="pq2__item" type="button" role="tab" aria-selected="true" data-alvo="clinica"><span class="s-selo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/><rect x="4" y="4" width="16" height="16" rx="4"/></svg></span>Clínicas e consultórios</button></li><li><button class="pq2__item" type="button" role="tab" aria-selected="false" data-alvo="escritorio"><span class="s-selo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/></svg></span>Escritórios e serviços</button></li><li><button class="pq2__item" type="button" role="tab" aria-selected="false" data-alvo="liberal"><span class="s-selo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>Profissionais liberais</button></li><li><button class="pq2__item" type="button" role="tab" aria-selected="false" data-alvo="local"><span class="s-selo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l1-5h16l1 5M4 10v10h16V10M4 10a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 4 0M10 20v-6h4v6"/></svg></span>Negócios locais</button></li></ul>
+        <div class="pq2__paineis"><div class="pq2__painel ativo" data-perfil="clinica" role="tabpanel">
+          <div class="pq2__foto"><img src="assets/fotos/v3/03-clinica-recepcao.webp" width="1289" height="1600" alt="Recepcionista sorrindo em uma clínica movimentada" loading="lazy">
+            <div class="pq2__mini s-painel s-painel--forte"><span class="s-status">agenda desta semana<span class="pq2__exemplo">exemplo</span></span><p class="s-p s-p--pequeno s-p--forte valor">18 consultas confirmadas pelo agente</p></div>
           </div>
-          <div class="et-lado">
-            <p class="et-rot">O agente de dados</p>
-            <p>Cruza o que foi vendido com a origem de cada contato e mostra quais campanhas trazem cliente, não só clique.</p>
-            <div class="mini vidro">
-              <span class="n-icone" aria-hidden="true"><span class="mk"><span class="num">24/7</span></span></span>
-              <span><b>Funil atualizado</b><span>3 contatos avançaram para Proposta</span></span>
-              <span class="chip">exemplo</span>
-            </div>
+          <div class="pq2__texto"><h3 class="s-h3">Clínicas e consultórios</h3><p class="s-p s-p--pequeno">Agenda cheia vinda do anúncio certo, com atendimento que confirma sozinho.</p><a class="s-btn s-btn--link" href="#contato" style="align-self:flex-start">Conversar sobre clínicas</a></div>
+        </div><div class="pq2__painel" data-perfil="escritorio" role="tabpanel">
+          <div class="pq2__foto"><img src="assets/fotos/v3/01-escritorio-fim-de-dia.webp" width="1289" height="1600" alt="Profissional saindo do escritório no fim do dia" loading="lazy">
+            <div class="pq2__mini s-painel s-painel--forte"><span class="s-status">leads qualificados<span class="pq2__exemplo">exemplo</span></span><p class="s-p s-p--pequeno s-p--forte valor">7 reuniões marcadas, 0 curiosos</p></div>
+          </div>
+          <div class="pq2__texto"><h3 class="s-h3">Escritórios e serviços</h3><p class="s-p s-p--pequeno">Leads qualificados antes de chegar na sua mesa. O agente filtra, o especialista valida.</p><a class="s-btn s-btn--link" href="#contato" style="align-self:flex-start">Conversar sobre escritórios</a></div>
+        </div><div class="pq2__painel" data-perfil="liberal" role="tabpanel">
+          <div class="pq2__foto"><img src="assets/fotos/v3/06-cliente-lendo-relatorio.webp" width="1289" height="1600" alt="Cliente lendo o relatório da semana no celular" loading="lazy">
+            <div class="pq2__mini s-painel s-painel--forte"><span class="s-status">relatório da semana<span class="pq2__exemplo">exemplo</span></span><p class="s-p s-p--pequeno s-p--forte valor">custo por contato caiu 23%</p></div>
+          </div>
+          <div class="pq2__texto"><h3 class="s-h3">Profissionais liberais</h3><p class="s-p s-p--pequeno">O relatório chega no WhatsApp, em linguagem simples: o que foi feito e por quê.</p><a class="s-btn s-btn--link" href="#contato" style="align-self:flex-start">Conversar sobre profissionais</a></div>
+        </div><div class="pq2__painel" data-perfil="local" role="tabpanel">
+          <div class="pq2__foto"><img src="assets/fotos/v3/09-grafica.webp" width="1289" height="1600" alt="Dono de gráfica ao lado da plotter" loading="lazy">
+            <div class="pq2__mini s-painel s-painel--forte"><span class="s-status">no mapa de quem procura<span class="pq2__exemplo">exemplo</span></span><p class="s-p s-p--pequeno s-p--forte valor">12 contatos a menos de 3 km</p></div>
+          </div>
+          <div class="pq2__texto"><h3 class="s-h3">Negócios locais</h3><p class="s-p s-p--pequeno">No mapa de quem está perto e procurando agora. Anúncio no raio certo, na hora certa.</p><a class="s-btn s-btn--link" href="#contato" style="align-self:flex-start">Conversar sobre negócios</a></div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · Contato: dois painéis da mesma altura -->
+  <section id="contato" class="s-secao">
+    <div class="s-container">
+      <div class="s-cabecalho">
+        <h2 class="s-h2">Quer ver o que os agentes têm a dizer sobre a sua conta?</h2>
+        <p class="s-p">Uma pessoa do nosso time responde. Sem robô na primeira conversa.</p>
+      </div>
+      <div class="contato__grade">
+        <div class="s-painel quem">
+          <div class="quem__foto"><img src="assets/fotos/v3/cards/08-time-mesa.webp" width="1200" height="749" alt="Duas pessoas do time 24por7 analisando uma campanha no notebook" loading="lazy"></div>
+          <span class="s-status">time online</span>
+          <h3 class="s-h3">Quem valida a estratégia é quem responde você.</h3>
+          <p class="s-p s-p--pequeno">Uma pessoa do time lê sua mensagem e responde em horário comercial. Sem robô na primeira conversa.</p>
+          <div class="quem__acoes">
+            <a class="s-btn s-btn--primario" id="zap-fim" href="https://wa.me/5581992944339?text=Oi!%20Quero%20falar%20sobre%20a%20gest%C3%A3o%20da%20minha%20m%C3%ADdia." target="_blank" rel="noopener" aria-label="Falar com um humano no WhatsApp"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 1 3.6 6.7L4 20l1.3-3.6A8 8 0 0 1 4 12z"/></svg>Falar com um humano</a>
           </div>
         </div>
+        <form class="s-painel s-pilha" id="lead-form" novalidate>
+          <div class="s-campo"><label class="s-campo__rotulo" for="lead-nome">Nome</label><input class="s-campo__input" type="text" id="lead-nome" name="nome" autocomplete="name" required></div>
+          <div class="s-campo"><label class="s-campo__rotulo" for="lead-telefone">WhatsApp</label><input class="s-campo__input" type="tel" id="lead-telefone" name="telefone" autocomplete="tel" inputmode="tel" placeholder="(81) 9 9999-9999" required></div>
+          <div class="s-campo"><label class="s-campo__rotulo" for="lead-email">E-mail</label><input class="s-campo__input" type="email" id="lead-email" name="email" autocomplete="email" required><span class="s-campo__ajuda">Só usamos para responder você.</span></div>
+          <button type="submit" class="s-btn s-btn--secundario">Deixar meu contato</button>
+          <p class="s-legenda">Ao enviar, você concorda com a nossa <a class="s-link" href="/privacidade" target="_blank" rel="noopener">Política de Privacidade</a> e autoriza o contato pelo e-mail e WhatsApp informados.</p>
+          <p class="s-campo__erro" id="lead-msg" role="status" aria-live="polite"></p>
+        </form>
       </div>
     </div>
-    <p class="volta"><span aria-hidden="true">↺</span> Os dados do CRM voltam para os anúncios e o ciclo recomeça, mais afiado a cada volta.</p>
-    <div class="sol-fim card">
-      <div><h3>Quer o ciclo completo?</h3><p>Montamos as quatro frentes juntas, já conectadas desde o primeiro dia.</p></div>
-      <a class="btn cta big" href="https://wa.me/5581992944339?text=Oi!%20Quero%20montar%20a%20opera%C3%A7%C3%A3o%20completa%3A%20Ads%2C%20site%2C%20agentes%20de%20atendimento%20e%20CRM." data-zap="Oi! Quero montar a operação completa: Ads, site, agentes de atendimento e CRM." target="_blank" rel="noopener">Montar minha operação</a>
-    </div>
-  </div>
-</section>
-
-<section id="operacao" class="cont">
-  <div class="painel revela">
-    <div class="op-topo">
-      <div>
-        <h2>A estratégia é lida, calculada e <strong>decidida todos os dias</strong>.</h2>
-        <p class="op-sub">Toda semana o agente lê o relatório e ajusta o que cabe na estratégia combinada. Qualquer mudança de estratégia vai para os especialistas validarem antes de entrar no ar.</p>
-      </div>
-  <div class="agente">
-      <canvas id="nuvem" aria-hidden="true"></canvas>
-      <div class="relatorio vidro" id="relatorio" aria-hidden="true">
-        <div class="titulo"><span id="rel-titulo"></span><span class="chip">exemplo</span></div>
-        <div id="rel-linhas"></div>
-        <p class="ajuste" id="rel-ajuste"></p>
-      </div>
-      <p class="sr" id="rel-resumo"></p>
-    </div>
-    </div>
-
-    <div class="mosaico">
-      <div class="card feed">
-        <div class="head"><span class="dot" aria-hidden="true"></span>operação de hoje<span class="chip">exemplo</span></div>
-        <div id="feed-lines"></div>
-        <button class="feed-mais" id="feed-mais" type="button" aria-expanded="false">Ver o dia inteiro</button>
-      </div>
-      <div class="card mail" id="mail">
-        <div class="h">
-          <div class="lbl">e-mail do agente <span class="chip">exemplo</span></div>
-          <div class="subj">Pedido de verba · Conquista + Preço</div>
-        </div>
-        <div class="body">
-          <p>Posso aumentar a verba em <span class="hi">R$ 5.000</span> na campanha Conquista? Ela trouxe o dobro da meta esperada.</p>
-          <p>A projeção é trazer novas vendas ainda nesta quinzena.</p>
-        </div>
-        <div class="acts">
-          <span class="btn demo">Validar</span>
-          <span class="btn demo">Ver os números</span>
-        </div>
-      </div>
-
-
-    </div>
-    <div class="principios">
-      <div class="princ">
-        <span class="p-num">01</span>
-        <h3>O agente lê, calcula e otimiza</h3>
-        <p>Sozinho, todos os dias, dentro da estratégia combinada.</p>
-      </div>
-      <div class="princ aprova">
-        <span class="p-num">02</span>
-        <h3>Nada muda fora da estratégia sem validação dos especialistas</h3>
-        <div class="aprovacao">
-          <button class="chave" id="chave-aprovacao" type="button" role="switch" aria-checked="true" aria-labelledby="rot-aprovacao" aria-describedby="status-aprovacao"></button>
-          <div class="rot"><b id="rot-aprovacao">Validação dos especialistas</b><span id="status-aprovacao" aria-live="polite">Ligada: o agente segue a estratégia</span></div>
-        </div>
-      </div>
-      <div class="princ">
-        <span class="p-num">03</span>
-        <h3>Limites combinados antes</h3>
-        <p>Os limites de verba e de risco são definidos com você e ficam registrados.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="comecar" class="cont" aria-labelledby="comecar-titulo">
-  <div class="passos-topo revela">
-    <h2 id="comecar-titulo">Como <strong>começamos</strong></h2>
-    <p>Do primeiro contato à operação rodando, sem surpresa no caminho.</p>
-  </div>
-  <ol class="passos">
-    <li class="passo revela"><span class="p-num">01</span><h3>Conversa</h3><p>Você fala com uma pessoa do nosso time no WhatsApp e conta onde quer chegar.</p></li>
-    <li class="passo revela"><span class="p-num">02</span><h3>Diagnóstico</h3><p>Olhamos anúncios, site, atendimento e funil para entender o que já funciona e o que está travando.</p></li>
-    <li class="passo revela"><span class="p-num">03</span><h3>Estratégia e limites</h3><p>Combinamos juntos a estratégia, a verba e os limites de risco. Fica tudo registrado.</p></li>
-    <li class="passo revela"><span class="p-num">04</span><h3>Operação 24/7</h3><p>Os agentes começam a trabalhar e você recebe o relatório toda semana. O que sai do combinado é validado pelos nossos especialistas.</p></li>
-  </ol>
-</section>
-
-<section id="contato" class="cont">
-  <div class="fecho revela">
-    <div>
-      <h2>Quer ver o que os nossos agentes têm a dizer sobre a <strong>sua conta</strong>?</h2>
-      <p class="fecho-sub">Uma pessoa do nosso time responde. Sem robô na primeira conversa.</p>
-      <div class="acoes">
-        <a class="btn cta big" id="zap-fim" href="https://wa.me/5581992944339?text=Oi!%20Quero%20falar%20sobre%20a%20gest%C3%A3o%20da%20minha%20m%C3%ADdia." target="_blank" rel="noopener" aria-label="Falar com um humano no WhatsApp"><svg class="icone-zap" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path fill="currentColor" d="M12 0C5.373 0 0 5.373 0 12c0 2.025.507 3.932 1.395 5.608L.05 23.708a.6.6 0 00.734.734l6.1-1.345A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.6a9.56 9.56 0 01-4.972-1.392l-.357-.213-3.69.813.827-3.632-.234-.372A9.565 9.565 0 012.4 12 9.6 9.6 0 0112 2.4 9.6 9.6 0 0121.6 12 9.6 9.6 0 0112 21.6z"/></svg>Falar com um humano</a>
-        <a class="btn sec big" id="form-link" href="#lead-form">Deixar meu contato</a>
-      </div>
-      <form class="lead-form" id="lead-form" novalidate>
-        <div class="row">
-          <label for="lead-nome">Nome</label>
-          <input type="text" id="lead-nome" name="nome" autocomplete="name" required>
-        </div>
-        <div class="row">
-          <label for="lead-email">E-mail</label>
-          <input type="email" id="lead-email" name="email" autocomplete="email" required>
-        </div>
-        <div class="row">
-          <label for="lead-telefone">WhatsApp</label>
-          <input type="tel" id="lead-telefone" name="telefone" autocomplete="tel" inputmode="tel" placeholder="(81) 9 9999-9999" required>
-        </div>
-        <div class="row">
-          <label for="lead-mensagem">Mensagem (opcional)</label>
-          <textarea id="lead-mensagem" name="mensagem"></textarea>
-        </div>
-        <button type="submit" class="btn cta big">Deixar meu contato</button>
-        <p class="lead-consent">Ao enviar, você concorda com a nossa <a href="/privacidade" target="_blank" rel="noopener">Política de Privacidade</a> e autoriza o contato pelo e-mail e WhatsApp informados.</p>
-        <p class="msg" id="lead-msg" role="status" aria-live="polite"></p>
-      </form>
-    </div>
-    <div class="escolha">
-      <p class="esc-tit">Por onde você quer começar?</p>
-      <a class="esc" href="https://wa.me/5581992944339?text=Oi!%20Quero%20come%C3%A7ar%20pelo%20Tr%C3%A1fego%20Pago%20(Ads)." data-zap="Oi! Quero começar pelo Tráfego Pago (Ads)." target="_blank" rel="noopener"><span>Tráfego Pago (Ads)</span><span aria-hidden="true">→</span></a>
-      <a class="esc" href="https://wa.me/5581992944339?text=Oi!%20Quero%20come%C3%A7ar%20por%20um%20site%20ou%20landing%20page." data-zap="Oi! Quero começar por um site ou landing page." target="_blank" rel="noopener"><span>Sites e Landing Pages</span><span aria-hidden="true">→</span></a>
-      <a class="esc" href="https://wa.me/5581992944339?text=Oi!%20Quero%20come%C3%A7ar%20pelos%20Agentes%20de%20Atendimento%20no%20site%20e%20no%20WhatsApp." data-zap="Oi! Quero começar pelos Agentes de Atendimento no site e no WhatsApp." target="_blank" rel="noopener"><span>Agentes de Atendimento</span><span aria-hidden="true">→</span></a>
-      <a class="esc" href="https://wa.me/5581992944339?text=Oi!%20Quero%20come%C3%A7ar%20pela%20implanta%C3%A7%C3%A3o%20do%20RD%20Station%20CRM." data-zap="Oi! Quero começar pela implantação do RD Station CRM." target="_blank" rel="noopener"><span>CRM · RD Station</span><span aria-hidden="true">→</span></a>
-      <a class="esc todo" href="https://wa.me/5581992944339?text=Oi!%20Quero%20montar%20a%20opera%C3%A7%C3%A3o%20completa%3A%20Ads%2C%20site%2C%20agentes%20de%20atendimento%20e%20CRM." data-zap="Oi! Quero montar a operação completa: Ads, site, agentes de atendimento e CRM." target="_blank" rel="noopener"><span>O ciclo completo</span><span aria-hidden="true">→</span></a>
-    </div>
-  </div>
-</section>
+  </section>
 </main>
 
-<footer role="contentinfo">
-  <div class="rod-marca">
-    <a class="mk" href="#topo" aria-label="Agência 24/7, voltar ao topo"><span class="num">24/7</span></a>
-    <span>Sua mídia paga trabalhando enquanto você dorme.</span>
+<footer class="s-secao rodape">
+  <div class="s-container rodape__grade">
+    <div class="s-pilha s-pilha--apertada">
+      <a class="s-marca" href="#topo" aria-label="24por7, início"><img class="s-marca__img" src="assets/brand/logo-24por7-horizontal-mono-branco.svg" alt="24por7"></a>
+      <p class="s-legenda">Sua mídia paga trabalhando enquanto você dorme.</p>
+    </div>
+    <div class="rodape__links">
+      <a class="s-link" id="zap-rodape" href="https://wa.me/5581992944339?text=Oi!%20Quero%20falar%20sobre%20a%20gest%C3%A3o%20da%20minha%20m%C3%ADdia." target="_blank" rel="noopener">WhatsApp</a>
+      <a class="s-link" href="mailto:contato@agencia24por7.com">contato@agencia24por7.com</a>
+      <a class="s-link" id="insta-link" href="https://www.instagram.com/sou24por7" target="_blank" rel="noopener">@sou24por7</a>
+      <a class="s-link" id="privacidade-link" href="/privacidade">Política de privacidade</a>
+    </div>
   </div>
-  <div class="rod-contato">
-    <a href="https://wa.me/5581992944339?text=Oi!%20Quero%20falar%20sobre%20a%20gest%C3%A3o%20da%20minha%20m%C3%ADdia." id="zap-rodape" target="_blank" rel="noopener">WhatsApp</a>
-    <a href="mailto:contato@agencia24por7.com">contato@agencia24por7.com</a>
-    <a href="https://www.instagram.com/sou24por7" id="insta-link" target="_blank" rel="noopener">@sou24por7</a>
-  </div>
-  <div class="rod-links" role="navigation" aria-label="Rodapé">
-    <a href="#solucoes">Soluções</a>
-    <a href="#operacao">Como funciona</a>
-    <a href="#contato">Contato</a>
-  </div>
-  <div class="rod-legal">
-    <span class="rod-copy"></span>
-    <a href="/privacidade" id="privacidade-link">Política de Privacidade</a>
-    <a href="/exclusao-de-dados">Exclusão de dados</a>
-  </div>
-  <!-- Ponto de inserção futuro: razão social, CNPJ e endereço.
-       Descomentar quando a empresa estiver constituída.
-       <p class="rod-empresa">Razão Social · CNPJ 00.000.000/0001-00 · Endereço</p>
-  -->
 </footer>
 
+
 <script>
-/* Configuração: igual ao landing_base.html. Troque o número e o formulário aqui. */
+  /* Roteiro "Como funciona": palco radial só quando a escala fica ≥ 0,9 (texto efetivo ≥ 13,5 px) */
+  (function () {
+    var raiz = document.querySelector('.roteiro'); if (!raiz) return;
+    var palco = raiz.querySelector('.roteiro__palco'), fios = raiz.querySelector('.roteiro__fios');
+    var etapas = [].slice.call(raiz.querySelectorAll('.roteiro__etapa'));
+    var L = 1200, CX = 600, CY = 390, M = 28, R = 12, ESC_MIN = 0.9;
+    /* centro de cada selo; canto superior esquerdo de cada cartão (y nulo = centraliza no eixo) */
+    var SELO = [[370,290],[548,237],[750,256],[882,337],[882,443],[750,524],[548,543],[370,490],[322,390]];
+    var CARTAO = [[20,140],[418,24],[850,40],[940,205],[940,450],[800,620],[418,630],[20,560],[0,null]];
+    var ROTA = ['cima-esq','cima','cima-dir','cima-dir','baixo-dir','baixo-dir','baixo','baixo-esq','esq'];
+    var NS = 'http://www.w3.org/2000/svg';
+    function fio(d, cls) { var p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); p.setAttribute('class', cls); fios.appendChild(p); }
+    function doCentro(t) {
+      if (Math.abs(t[1] - CY) < 2) return 'M' + CX + ' ' + CY + 'H' + (t[0] + (t[0] < CX ? M : -M));
+      var sx = t[0] < CX ? -1 : 1, sy = t[1] < CY ? -1 : 1, fim = t[1] - sy * M;
+      return 'M' + CX + ' ' + CY + 'H' + (t[0] - sx * R) + 'Q' + t[0] + ' ' + CY + ' ' + t[0] + ' ' + (CY + sy * R) + 'V' + fim;
+    }
+    function aoCartao(t, c, rota) {
+      var meio = c.y + c.h / 2, cima = t[1] - M, baixo = t[1] + M;
+      switch (rota) {
+        case 'cima': return 'M' + t[0] + ' ' + cima + 'V' + (c.y + c.h);
+        case 'baixo': return 'M' + t[0] + ' ' + baixo + 'V' + c.y;
+        case 'cima-esq': return 'M' + t[0] + ' ' + cima + 'V' + meio + 'H' + (c.x + c.w);
+        case 'cima-dir': return 'M' + t[0] + ' ' + cima + 'V' + meio + 'H' + c.x;
+        case 'baixo-esq': return 'M' + t[0] + ' ' + baixo + 'V' + meio + 'H' + (c.x + c.w);
+        case 'baixo-dir': return 'M' + t[0] + ' ' + baixo + 'V' + meio + 'H' + c.x;
+        default: return 'M' + (t[0] - M) + ' ' + t[1] + 'H' + (c.x + c.w);
+      }
+    }
+    function desenhar() {
+      var esc = Math.min(1, palco.clientWidth / L);
+      var radial = esc >= ESC_MIN;
+      raiz.classList.toggle('roteiro--radial', radial);
+      while (fios.firstChild) fios.removeChild(fios.firstChild);
+      if (!radial) { etapas.forEach(function (li) { ['--x','--y','--sx','--sy'].forEach(function (k) { li.style.removeProperty(k); }); }); return; }
+      palco.style.setProperty('--escala', esc);
+      etapas.forEach(function (li, i) {
+        var c = CARTAO[i], alt = li.offsetHeight, y = c[1] === null ? Math.round(CY - alt / 2) : c[1];
+        li.style.setProperty('--x', c[0]); li.style.setProperty('--y', y);
+        li.style.setProperty('--sx', SELO[i][0] - M - c[0]); li.style.setProperty('--sy', SELO[i][1] - M - y);
+        fio(doCentro(SELO[i]), 'fio-centro');
+        fio(aoCartao(SELO[i], { x: c[0], y: y, w: li.offsetWidth, h: alt }, ROTA[i]), 'fio-cartao');
+      });
+    }
+    /* só redesenha quando a LARGURA muda: a altura do palco é consequência do desenho */
+    var largura = -1;
+    function aoMudar() { var w = palco.clientWidth; if (w === largura) return; largura = w; desenhar(); }
+    if (window.ResizeObserver) new ResizeObserver(aoMudar).observe(palco); else window.addEventListener('resize', aoMudar);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(desenhar);
+    aoMudar();
+  })();
+</script>
+
+<script>
+/* Para quem: seletor de perfis com rotação automática */
+(function () {
+  var raiz=document.querySelector('.pq2'); if(!raiz) return;
+  var abas=[].slice.call(document.querySelectorAll('.pq2__item')); var paineis=[].slice.call(document.querySelectorAll('.pq2 [data-perfil]'));
+  var i=0, tempo=6000, timer=null, reduz=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function mostrar(n){ i=n; abas.forEach(function(x,k){ x.setAttribute('aria-selected', k===n ? 'true':'false'); }); paineis.forEach(function(p,k){ p.classList.toggle('ativo', k===n); }); }
+  function proximo(){ mostrar((i+1)%abas.length); }
+  function ligar(){ if(reduz) return; clearInterval(timer); timer=setInterval(proximo, tempo); }
+  abas.forEach(function(b,k){ b.addEventListener('click', function(){ mostrar(k); ligar(); }); });
+  raiz.addEventListener('mouseenter', function(){ clearInterval(timer); raiz.classList.add('pausado'); });
+  raiz.addEventListener('mouseleave', function(){ raiz.classList.remove('pausado'); ligar(); });
+  raiz.addEventListener('focusin', function(){ clearInterval(timer); raiz.classList.add('pausado'); });
+  raiz.addEventListener('focusout', function(){ raiz.classList.remove('pausado'); ligar(); });
+  ligar();
+})();
+
+/* Configuração: número, links, copyright */
 (function () {
   var NUMERO = "5581992944339";
   var MENSAGEM = "Oi! Quero falar sobre a gestão da minha mídia.";
@@ -979,483 +427,65 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
   });
   var insta = document.getElementById("insta-link"); if (insta) { if (INSTAGRAM) insta.href = INSTAGRAM; else insta.style.display = "none"; }
   var priv = document.getElementById("privacidade-link"); if (priv) priv.href = PRIVACIDADE;
-  var form = document.getElementById("form-link");
-  if (form) form.href = FORMULARIO;
-  var copy = document.querySelector(".rod-copy");
-  if (copy) copy.textContent = "\u00A9 " + new Date().getFullYear() + " Agência 24/7";
-
-  /* Feed "operação de hoje": mesma lógica do original */
-  var eventos = [
-    ["04:12", "Google Ads", "custo por lead qualificado <i>312 \u2192 268</i>", "verba realocada"],
-    ["07:03", "Meta", "criativo 4 saturado, frequência <i>4,8</i>", "pausado"],
-    ["09:30", "CRM", "<i>3%</i> dos leads sem origem", "alerta aberto"],
-    ["11:47", "Google Ads", "Conquista bate a meta pelo 3º dia", "e-mail de verba enviado", true],
-    ["16:20", "Meta", "público frio abaixo do piso", "congelado"],
-    ["23:58", "Fechamento", "leitura do dia concluída", "2 reports enviados"]
-  ];
-  var alvo = document.getElementById("feed-lines");
-  var mail = document.getElementById("mail");
-  var reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!alvo) return;
-
-  function linha(e, atraso) {
-    var el = document.createElement("div");
-    el.className = "line";
-    el.style.animationDelay = atraso + "ms";
-    if (e[4]) el.classList.add("hit");
-    el.innerHTML = '<span class="t">' + e[0] + '</span><span>' + e[1] + " · " + e[2] + " · <b>" + e[3] + "</b></span>";
-    return el;
-  }
-  function abrirEmail() {
-    if (!mail || reduz) return;
-    mail.classList.remove("in");
-    void mail.offsetWidth;
-    mail.classList.add("in");
-  }
-  eventos.forEach(function (e, n) {
-    var atraso = reduz ? 0 : n * 110;
-    alvo.appendChild(linha(e, atraso));
-    if (e[4]) setTimeout(abrirEmail, atraso + 250);
-  });
-  if (reduz) return;
-  var i = eventos.length;
-  setInterval(function () {
-    if (document.hidden) return;
-    var e = eventos[i % eventos.length];
-    i++;
-    alvo.appendChild(linha(e, 0));
-    if (e[4]) setTimeout(abrirEmail, 250);
-    if (alvo.children.length > eventos.length) alvo.removeChild(alvo.firstElementChild);
-  }, 3600);
+  var copy = document.querySelector(".rodape__copy");
+  if (copy) copy.textContent = "\u00A9 " + new Date().getFullYear() + " Agência 24por7";
 })();
 
-/* Tema dia/noite: o botão alterna e a escolha fica salva. */
+/* Tema dia/noite: os dois botões alternam e a escolha fica salva. */
 (function () {
   var btn = document.getElementById("tema");
+  var btn2 = document.getElementById("tema-menu");
   function rotular() {
     var noite = document.documentElement.dataset.tema === "noite";
-    btn.innerHTML = noite ? "☀ <span>Dia</span>" : "☾ <span>Noite</span>";
-    btn.setAttribute("aria-label", noite ? "Mudar para o tema dia" : "Mudar para o tema noite");
+    var ico = noite ? "☀" : "☾";
+    var label = noite ? "Trocar para o tema dia" : "Trocar para o tema noite";
+    if (btn) { btn.textContent = ico; btn.setAttribute("aria-label", label); }
+    if (btn2) { btn2.textContent = ico; btn2.setAttribute("aria-label", label); }
   }
-  /* Baixa em segundo plano a cena do outro tema, para a troca ser imediata. */
-  window.addEventListener("load", function () {
-    var outra = document.documentElement.dataset.tema === "noite" ? "dia" : "noite";
-    var url = getComputedStyle(document.querySelector(".cena." + outra)).backgroundImage.slice(5, -2);
-    if (url) setTimeout(function () { var im = new Image(); im.src = url; }, 600);
-  });
-  btn.addEventListener("click", function () {
+  function trocar() {
     var novo = document.documentElement.dataset.tema === "noite" ? "dia" : "noite";
     document.documentElement.dataset.tema = novo;
     try { localStorage.setItem("tema-247", novo); } catch (e) {}
     rotular();
-  });
+  }
+  if (btn) btn.addEventListener("click", trocar);
+  if (btn2) btn2.addEventListener("click", trocar);
   rotular();
 })();
 
-/* Interruptor de aprovação */
+/* Video do topo: play/pause por IntersectionObserver; fallback = poster */
 (function () {
-  var chave = document.getElementById("chave-aprovacao");
-  if (!chave) return;
-  var card = chave.closest(".princ"), status = document.getElementById("status-aprovacao");
-  chave.addEventListener("click", function () {
-    var ligada = chave.getAttribute("aria-checked") !== "true";
-    chave.setAttribute("aria-checked", String(ligada));
-    card.classList.toggle("pausado", !ligada);
-    status.textContent = ligada ? "Ligada: o agente segue a estratégia" : "Desligada: agente aguardando validação";
-  });
-})();
-
-/* Notificações vivas: cada aviso vem de um produto. Chega, a ação é tocada, sai, chega o próximo.
-   Para no hover/foco. Com "reduzir movimento", fica parado no primeiro. */
-(function () {
-  var AVISOS = [
-    { prod: "Tráfego Pago", meta: "enviou para validação", tit: "Mais verba para a campanha Conquista", tags: ["2x a meta", "Conquista + Preço"], val: "+ R$ 5.000", acao: "Validar", feito: "Validado ✓" },
-    { prod: "Sites e Landing Pages", meta: "terminou um teste", tit: "A versão B da página converteu mais", tags: ["Teste A/B", "Landing page"], val: "+ 38% contatos", acao: "Publicar a B", feito: "Publicada ✓" },
-    { prod: "Agente de Atendimento", meta: "atendeu de madrugada", tit: "Lead respondido no WhatsApp às 02:14", tags: ["Qualificado", "Enviado ao comercial"], val: "8 s para responder", acao: "Ver conversa", feito: "Conversa aberta ✓" },
-    { prod: "CRM · RD Station", meta: "atualizou o funil", tit: "3 contatos avançaram para Proposta", tags: ["Origem: Meta Ads", "Funil de vendas"], val: "3 contatos", acao: "Abrir funil", feito: "Funil aberto ✓" }
-  ];
-  var card = document.querySelector(".notif"), b = document.getElementById("aprovar-hero");
-  if (!card || !b) return;
-  var el = function (id) { return document.getElementById(id); };
-  var brilho = document.querySelector(".brilho-cel");
-  var i = 0, pausa = false;
-  function feito(on) { b.setAttribute("aria-pressed", on); b.textContent = on ? AVISOS[i].feito : AVISOS[i].acao; }
-  function mostra(n) {
-    var a = AVISOS[n]; i = n;
-    el("n-prod").textContent = a.prod; el("n-meta").textContent = a.meta; el("n-tit").textContent = a.tit; el("n-val").textContent = a.val;
-    el("n-tags").innerHTML = a.tags.map(function (t) { return '<span class="pil">' + t + "</span>"; }).join("");
-    feito(false);
-    if (brilho) { brilho.classList.remove("pulso"); void brilho.offsetWidth; brilho.classList.add("pulso"); }
-  }
-  b.addEventListener("click", function () { feito(b.getAttribute("aria-pressed") !== "true"); });
-  card.addEventListener("animationend", function () { card.classList.remove("entra"); });
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  ["mouseenter", "focusin"].forEach(function (ev) { card.addEventListener(ev, function () { pausa = true; }); });
-  ["mouseleave", "focusout"].forEach(function (ev) { card.addEventListener(ev, function () { pausa = false; }); });
-  var t = 0;
-  requestAnimationFrame(function() {
-    var maxH = 0;
-    AVISOS.forEach(function(a, idx) { mostra(idx); maxH = Math.max(maxH, card.scrollHeight); });
-    card.style.setProperty("--notif-h", maxH + "px");
-    mostra(0);
-  });
-  setTimeout(function() {
-    setInterval(function () {
-      if (pausa || document.hidden || document.body.dataset.videoTocando) return;
-      t += 100;
-      if (t === 3200) feito(true);
-      if (t === 3650) card.classList.add("troca");
-      if (t >= 4000) { t = 0; mostra((i + 1) % AVISOS.length); card.classList.remove("troca"); }
-    }, 100);
-  }, 800);
-})();
-
-
-
-/* Pin-video: video do predio 3D com poster como fallback */
-(function () {
-  var fig = document.querySelector(".pin-video");
   var vid = document.getElementById("pin-video");
-  if (!fig) return;
-  fig.classList.add("mostra");
-
-  /* prefers-reduced-motion: poster estatico, sem video */
-  if (!vid || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    if (vid) vid.remove();
-    return;
-  }
-
-  var primeiraVez = true;
-
-  /* Loop parcial: toca inteiro uma vez, depois repete a partir de 4.5s */
-  vid.addEventListener("ended", function () {
-    vid.currentTime = 4.5;
-    vid.play().catch(function () {});
-  });
-
-  /* Erro ou falha de play: remove o video, poster permanece */
-  vid.addEventListener("error", function () { vid.remove(); });
-
-  /* Ao comecar a tocar, revela o video sobre o poster */
-  vid.addEventListener("playing", function () {
-    vid.style.opacity = "1";
-  });
-
-  if (!("IntersectionObserver" in window)) {
-    vid.preload = "auto";
-    vid.play().catch(function () { vid.remove(); });
-    return;
-  }
-
+  if (!vid) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { vid.removeAttribute("autoplay"); return; }
+  vid.addEventListener("error", function () { vid.removeAttribute("src"); vid.load(); });
+  vid.addEventListener("playing", function () { vid.style.opacity = "1"; });
+  if (!("IntersectionObserver" in window)) { vid.preload = "auto"; vid.loop = true; vid.play().catch(function(){}); return; }
+  var first = true;
   var io = new IntersectionObserver(function (es) {
-    var visivel = es[0].isIntersecting;
-    if (visivel) {
-      if (primeiraVez) {
-        primeiraVez = false;
-        vid.preload = "auto";
-      }
-      vid.play().catch(function () { vid.remove(); });
-    } else {
-      vid.pause();
-    }
+    if (es[0].isIntersecting) {
+      if (first) { first = false; vid.preload = "auto"; vid.loop = true; }
+      vid.play().catch(function () {});
+    } else { vid.pause(); }
   }, { threshold: 0.15 });
-  io.observe(fig);
+  io.observe(vid.closest(".topo__video") || vid);
 })();
 
 /* Menu do celular */
 (function () {
   var bt = document.getElementById("menu-bt"), m = document.getElementById("menu-cel");
   if (!bt || !m) return;
-  function fecha() { m.hidden = true; bt.setAttribute("aria-expanded", "false"); bt.textContent = "Menu"; }
+  function fecha() { m.hidden = true; bt.setAttribute("aria-expanded", "false"); bt.setAttribute("aria-label", "Abrir menu"); }
   bt.addEventListener("click", function () {
-    var abre = m.hidden; m.hidden = !abre; bt.setAttribute("aria-expanded", String(abre)); bt.textContent = abre ? "Fechar" : "Menu";
+    var abre = m.hidden; m.hidden = !abre; bt.setAttribute("aria-expanded", String(abre)); bt.setAttribute("aria-label", abre ? "Fechar menu" : "Abrir menu");
     if (abre) m.querySelector("a").focus();
   });
   m.addEventListener("click", function (e) { if (e.target.closest("a")) fecha(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !m.hidden) { fecha(); bt.focus(); } });
 })();
 
-/* Véu do fundo: some no hero e cresce conforme a rolagem */
-(function () {
-  var v = document.querySelector(".veu"); if (!v) return;
-  var pend = false;
-  function atualiza() { pend = false; v.style.opacity = Math.min(1, Math.max(0, (scrollY - innerHeight * 0.35) / (innerHeight * 0.5))).toFixed(3); }
-  addEventListener("scroll", function () { if (!pend) { pend = true; requestAnimationFrame(atualiza); } }, { passive: true });
-  atualiza();
-})();
-
-/* Feed no celular: 4 linhas e "Ver o dia inteiro" */
-(function () {
-  var b = document.getElementById("feed-mais"); if (!b) return;
-  b.addEventListener("click", function () {
-    var f = b.closest(".feed"), on = !f.classList.contains("aberto");
-    f.classList.toggle("aberto", on); b.setAttribute("aria-expanded", String(on)); b.textContent = on ? "Mostrar menos" : "Ver o dia inteiro";
-  });
-})();
-
-/* Seção de soluções: uma etapa aberta por vez */
-(function () {
-  var bts = document.querySelectorAll(".et-bt");
-  bts.forEach(function (bt) {
-    bt.addEventListener("click", function () {
-      bts.forEach(function (o) {
-        var on = o === bt;
-        o.setAttribute("aria-expanded", on);
-        document.getElementById(o.getAttribute("aria-controls")).hidden = !on;
-      });
-    });
-  });
-})();
-
-/* Brilho no vidro seguindo o mouse */
-(function () {
-  var vidros = document.querySelectorAll(".vidro"), pend = false, ex = 0, ey = 0;
-  window.addEventListener("pointermove", function (e) {
-    if (e.pointerType !== "mouse") return;
-    ex = e.clientX; ey = e.clientY;
-    if (pend) return; pend = true;
-    requestAnimationFrame(function () {
-      pend = false;
-      vidros.forEach(function (v) {
-        var r = v.getBoundingClientRect();
-        if (r.bottom < -300 || r.top > innerHeight + 300) return;
-        v.style.setProperty("--mx", (ex - r.left) + "px"); v.style.setProperty("--my", (ey - r.top) + "px");
-      });
-    });
-  }, { passive: true });
-})();
-/* Movimento: cards e cena acompanham o mouse; painéis revelam ao rolar. */
-(function () {
-  var reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var revelar = document.querySelectorAll(".revela");
-  if (reduz || !("IntersectionObserver" in window)) {
-    revelar.forEach(function (el) { el.classList.add("visivel"); });
-    return;
-  }
-  var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("visivel"); io.unobserve(e.target); } });
-  }, { threshold: 0.12 });
-  revelar.forEach(function (el) { io.observe(el); });
-
-  var pares = document.querySelectorAll(".par");
-  var cenas = document.querySelectorAll(".cena, .brilho-cel");
-  var parPend = false;
-  window.addEventListener("pointermove", function (e) {
-    if (e.pointerType !== "mouse") return;
-    var mx = e.clientX / innerWidth - 0.5, my = e.clientY / innerHeight - 0.5;
-    if (parPend) return; parPend = true;
-    requestAnimationFrame(function () {
-      parPend = false;
-      pares.forEach(function (el) { var p = +el.dataset.p; el.style.translate = (-mx * p) + "px " + (-my * p) + "px"; });
-      cenas.forEach(function (c) { c.style.transform = "translate(" + (mx * 14) + "px," + (my * 10) + "px)"; });
-    });
-  }, { passive: true });
-})();
-
-/* FAB condicional: visivel entre o hero e a secao de contato.
-   IntersectionObserver como fonte principal; scroll+rAF como fallback. */
-(function () {
-  var fab = document.getElementById("wa-fab");
-  if (!fab) return;
-  var hero = document.getElementById("topo");
-  var contato = document.getElementById("contato");
-  var heroVis = true, contatoVis = false, scrollPend = false;
-
-  function atualiza() { fab.classList.toggle("visivel", !heroVis && !contatoVis); }
-
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (e.target === hero) heroVis = e.isIntersecting;
-        else if (e.target === contato) contatoVis = e.isIntersecting;
-      });
-      atualiza();
-    }, { threshold: 0.05 });
-    if (hero) io.observe(hero);
-    if (contato) io.observe(contato);
-  }
-
-  /* Fallback: scroll passive + rAF para ambientes sem IO ou com IO lento */
-  function checar() {
-    if (hero) { var hr = hero.getBoundingClientRect(); heroVis = hr.bottom > 0 && hr.top < innerHeight; }
-    if (contato) { var cr = contato.getBoundingClientRect(); contatoVis = cr.top < innerHeight && cr.bottom > 0; }
-    atualiza();
-  }
-  addEventListener("scroll", function () {
-    if (scrollPend) return; scrollPend = true;
-    requestAnimationFrame(function () { scrollPend = false; checar(); });
-  }, { passive: true });
-  addEventListener("resize", checar);
-  checar();
-})();
-/* Notificacao mobile: no grid, sem posicionamento JS */
 </script>
 
-<script>
-/*
- * O AGENTE
- * Partículas que leem o relatório da semana, em loop:
- * dados soltos -> o relatório inteiro de uma vez (os valores em partículas) -> o nome 24por7 sozinho
- * -> dispersam e recomeçam. O mouse afasta as partículas, que voltam.
- *
- * Para trocar a campanha, edite só o RELATORIO abaixo. Os números aparecem com o selo "exemplo".
- */
-var RELATORIO = {
-  titulo: "24por7 · Relatório semanal · 26/10 a 01/11",
-  metricas: [
-    { rotulo: "Contatos recebidos no WhatsApp", valor: "41" },
-    { rotulo: "Custo por contato", valor: "R$ 31" },
-    { rotulo: "Investimento no período", valor: "R$ 1.271" }
-  ],
-  ajuste: "Ajuste: anúncio sem retorno pausado; investimento realocado para o anúncio com maior geração de contato.",
-  nome: "24por7"
-};
-(function () {
-  var box = document.querySelector(".agente");
-  var cv = document.getElementById("nuvem");
-  var card = document.getElementById("relatorio");
-  if (!box || !cv || !card) return;
-  var ctx = cv.getContext("2d");
-  var reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var w = 0, h = 0, dpr = 1, pts = [], alvos = {}, ativo = true, faseAtual = "";
-  var mouse = { x: -9999, y: -9999 };
-
-  /* Ciclo: dados soltos -> o relatório inteiro de uma vez -> 24por7 sozinho -> dispersa (13,5 s) */
-  var FASES = [{ id: "dados", ms: 1800 }, { id: "relatorio", ms: 6500 }, { id: "nome", ms: 4000 }, { id: "dispersa", ms: 1200 }];
-  var CICLO = FASES.reduce(function (s, f) { return s + f.ms; }, 0);
-
-  /* Monta o card com os dados do RELATORIO */
-  document.getElementById("rel-titulo").textContent = RELATORIO.titulo;
-  document.getElementById("rel-ajuste").textContent = RELATORIO.ajuste;
-  var linhas = document.getElementById("rel-linhas");
-  RELATORIO.metricas.forEach(function (m) {
-    var l = document.createElement("div"); l.className = "linha";
-    l.innerHTML = '<span class="rot"></span><span class="val"></span>';
-    l.querySelector(".rot").textContent = m.rotulo;
-    if (reduz) l.querySelector(".val").textContent = m.valor;
-    linhas.appendChild(l);
-  });
-  document.getElementById("rel-resumo").textContent = RELATORIO.titulo + " (exemplo). " +
-    RELATORIO.metricas.map(function (m) { return m.rotulo + ": " + m.valor; }).join("; ") + ". " + RELATORIO.ajuste;
-
-  function aleatorio(n) {
-    var a = [];
-    for (var i = 0; i < n; i++) a.push({ x: w * (0.05 + Math.random() * 0.9), y: h * (0.08 + Math.random() * 0.84) });
-    return a;
-  }
-  /* Amostra os pixels de um texto desenhado num retângulo (em coordenadas do canvas) */
-  function amostrar(o, passo) {
-    var d = o.getImageData(0, 0, o.canvas.width, o.canvas.height).data, cand = [];
-    for (var y = 0; y < o.canvas.height; y += passo) for (var x = 0; x < o.canvas.width; x += passo) if (d[(y * o.canvas.width + x) * 4 + 3] > 128) cand.push({ x: x, y: y });
-    return cand;
-  }
-  function distribuir(cand, n, passo) {
-    var a = [];
-    for (var i = 0; i < n; i++) { var c = cand[Math.floor(Math.random() * cand.length)] || { x: w / 2, y: h / 2 }; a.push({ x: c.x + (Math.random() - 0.5) * passo * 0.6, y: c.y + (Math.random() - 0.5) * passo * 0.6 }); }
-    return a;
-  }
-  function tela() { var oc = document.createElement("canvas"); oc.width = Math.max(1, Math.round(w)); oc.height = Math.max(1, Math.round(h)); return oc.getContext("2d"); }
-
-  /* Os três valores, cada um exatamente no espaço .val da sua linha do card */
-  function valores(n) {
-    var o = tela(), rc = cv.getBoundingClientRect(), slots = card.querySelectorAll(".val");
-    o.fillStyle = "#000"; o.textAlign = "right"; o.textBaseline = "middle";
-    slots.forEach(function (sl, i) {
-      var r = sl.getBoundingClientRect(), tam = r.height * 0.82;
-      o.font = "800 " + tam + "px 'Nunito', system-ui, sans-serif";
-      o.fillText(RELATORIO.metricas[i].valor, r.right - rc.left, r.top - rc.top + r.height / 2);
-    });
-    var passo = 1;
-    return distribuir(amostrar(o, passo), n, passo);
-  }
-  function nome(n) {
-    var o = tela(), tam = h * 0.6;
-    o.font = "700 " + tam + "px 'Space Mono', ui-monospace, monospace";
-    var larg = o.measureText(RELATORIO.nome).width;
-    if (larg > w * 0.9) { tam *= (w * 0.9) / larg; o.font = "700 " + tam + "px 'Space Mono', ui-monospace, monospace"; }
-    o.fillStyle = "#000"; o.textAlign = "center"; o.textBaseline = "middle"; o.fillText(RELATORIO.nome, w / 2, h / 2);
-    var passo = Math.max(2, Math.round(tam / 30));
-    return distribuir(amostrar(o, passo), n, passo);
-  }
-  function montar() {
-    var n = Math.round(Math.min(w < 450 ? 1400 : 2400, w * h * 0.016));
-    /* o card precisa estar no layout (mesmo invisível) para medir os espaços dos valores */
-    alvos = { dados: aleatorio(n), relatorio: valores(n), nome: nome(n), dispersa: aleatorio(n) };
-    if (pts.length !== n) pts = alvos.dados.map(function (p) { return { x: p.x, y: p.y, vx: 0, vy: 0, fase: Math.random() * 6.28, atraso: Math.random() * 0.5, brilho: Math.random() > 0.93 }; });
-  }
-  function medir() {
-    var r = cv.getBoundingClientRect();
-    if (!r.width) return;
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    w = r.width; h = r.height;
-    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    montar();
-  }
-  function faseEm(t) {
-    var m = t % CICLO, acc = 0;
-    for (var i = 0; i < FASES.length; i++) { if (m < acc + FASES[i].ms) return { f: FASES[i], p: (m - acc) / FASES[i].ms }; acc += FASES[i].ms; }
-    return { f: FASES[0], p: 0 };
-  }
-  function cor(p, f) {
-    var dia = false; /* vidro escuro nos dois temas */
-    if (f.id === "relatorio") return dia ? [15, 90, 78, 0.95] : [0, 255, 157, 0.92];
-    if (f.id === "nome") return p.brilho ? (dia ? [0, 175, 110, 1] : [214, 255, 233, 1]) : (dia ? [15, 90, 78, 0.92] : [0, 255, 157, 0.88]);
-    if (p.brilho) return dia ? [0, 175, 110, 0.9] : [226, 234, 255, 0.9];
-    return dia ? [15 + 30 * Math.sin(p.fase), 95, 85, 0.55] : [60, 110, 255, 0.6];
-  }
-  function desenhar(t) {
-    if (!w) return;
-    var fp = faseEm(t), f = fp.f, alvo = alvos[f.id];
-    if (f.id !== faseAtual) { faseAtual = f.id; card.classList.toggle("visivel", f.id === "relatorio"); }
-    ctx.clearRect(0, 0, w, h);
-    ctx.globalCompositeOperation = document.documentElement.dataset.tema === "noite" ? "lighter" : "source-over";
-    for (var i = 0; i < pts.length; i++) {
-      var p = pts[i], a = alvo[i];
-      var forca = fp.p > p.atraso * 0.3 ? (f.id === "dispersa" ? 0.02 : 0.085) : 0.012;
-      var flut = f.id === "dados" || f.id === "dispersa" ? 6 : (f.id === "relatorio" ? 0.25 : 0.7);
-      p.vx += (a.x + Math.sin(t * 0.0011 + p.fase) * flut - p.x) * forca;
-      p.vy += (a.y + Math.cos(t * 0.0013 + p.fase) * flut - p.y) * forca;
-      var dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy, raio = 70;
-      if (d2 < raio * raio) { var d = Math.sqrt(d2) || 1, emp = (1 - d / raio) * 4; p.vx += dx / d * emp; p.vy += dy / d * emp; }
-      p.vx *= 0.8; p.vy *= 0.8; p.x += p.vx; p.y += p.vy;
-      var c = cor(p, f), tam = f.id === "relatorio" ? 1.3 : (f.id === "nome" ? 1.9 : 1.6);
-      ctx.fillStyle = "rgba(" + (c[0] | 0) + "," + (c[1] | 0) + "," + (c[2] | 0) + "," + c[3] + ")";
-      ctx.fillRect(p.x, p.y, tam, tam);
-    }
-    ctx.globalCompositeOperation = "source-over";
-  }
-  box.addEventListener("pointermove", function (e) { var r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
-  box.addEventListener("pointerleave", function () { mouse.x = mouse.y = -9999; });
-  var rid = 0;
-  function laco(t) { if (ativo) { desenhar(t); rid = requestAnimationFrame(laco); } }
-  function iniciar() {
-    if (reduz) {
-      medir();
-      /* Renderiza um unico frame estatico na fase relatorio */
-      var alvo = alvos.relatorio;
-      for (var i = 0; i < pts.length; i++) { pts[i].x = alvo[i].x; pts[i].y = alvo[i].y; }
-      desenhar(6500); /* meio da fase relatorio */
-      card.classList.add("visivel");
-      return;
-    }
-    medir();
-  }
-  var fontes = document.fonts && document.fonts.load ? Promise.all([document.fonts.load("700 40px 'Space Mono'"), document.fonts.load("800 40px 'Nunito'")]) : Promise.resolve();
-  fontes.then(iniciar, iniciar);
-  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) {
-    ativo = es[0].isIntersecting;
-    if (ativo && !rid) { rid = requestAnimationFrame(laco); }
-  }).observe(box);
-  document.addEventListener("visibilitychange", function() {
-    if (document.hidden) { ativo = false; cancelAnimationFrame(rid); rid = 0; }
-    /* ao voltar, o IntersectionObserver reativa se o canvas estiver visível */
-  });
-  var tempo;
-  window.addEventListener("resize", function () { clearTimeout(tempo); tempo = setTimeout(function () { if (!reduz) medir(); }, 180); });
-})();
-
-</script>
 <!-- Formulário de contato: envia pro Cloud Function (Meta Conversions API + RD Station + e-mail) -->
 <script>
 (function () {
@@ -1469,8 +499,7 @@ var RELATORIO = {
     return m ? decodeURIComponent(m[1]) : "";
   }
 
-  // Captura de origem (gclid/fbclid/UTMs) — grava na primeira visita e mantém
-  // durante toda a sessão do visitante, mesmo navegando entre páginas/seções.
+  // Captura de origem (gclid/fbclid/UTMs)
   function capturarOrigem() {
     var CHAVE = "origem_247";
     var params = new URLSearchParams(window.location.search);
@@ -1491,7 +520,7 @@ var RELATORIO = {
       }
       var salvo = sessionStorage.getItem(CHAVE);
       if (salvo) return JSON.parse(salvo);
-    } catch (e) { /* sessionStorage indisponível — segue sem persistir */ }
+    } catch (e) {}
     return atual;
   }
 
@@ -1514,7 +543,7 @@ var RELATORIO = {
       nome: form.nome.value.trim(),
       email: form.email.value.trim(),
       telefone: form.telefone.value.trim(),
-      mensagem: form.mensagem.value.trim(),
+      mensagem: "",
       eventId: eventId,
       fbc: cookie("_fbc"),
       fbp: cookie("_fbp"),
@@ -1529,13 +558,13 @@ var RELATORIO = {
 
     if (!dados.email) {
       msg.textContent = "Preencha o e-mail pra gente conseguir te responder.";
-      msg.className = "msg err";
+      msg.className = "s-campo__erro";
       return;
     }
 
     if (btn) { btn.disabled = true; btn.textContent = "Enviando…"; }
     msg.textContent = "";
-    msg.className = "msg";
+    msg.className = "s-campo__erro";
 
     fetch(ENDPOINT, {
       method: "POST",
@@ -1544,16 +573,15 @@ var RELATORIO = {
     })
       .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
       .then(function () {
-        // Conversoes disparam somente apos sucesso da Cloud Function (2xx)
         if (window.fbq) fbq("track", "Lead", { content_name: "Formulário — Landing Page" }, { eventID: eventId });
         if (window.gtag) gtag("event", "conversion", { "send_to": "AW-18456597202/hLl8CK7V1vscENKl5eBE" });
-        msg.textContent = "Recebemos seu contato. Uma pessoa do time te chama no WhatsApp em até 6h.";
-        msg.className = "msg ok";
+        msg.textContent = "Recebemos. Uma pessoa do time responde em horário comercial.";
+        msg.className = "s-campo__sucesso";
         form.reset();
       })
       .catch(function () {
-        msg.innerHTML = 'Não conseguimos enviar agora. <a href="https://wa.me/5581992944339?text=Oi!%20Vim%20pelo%20site%20da%2024%2F7%20e%20quero%20entender%20como%20voc%C3%AAs%20podem%20ajudar%20a%20minha%20empresa." target="_blank" rel="noopener" style="color:var(--deserto-destaque);text-decoration:underline">Falar com uma pessoa no WhatsApp</a>';
-        msg.className = "msg err";
+        msg.innerHTML = 'Não deu para enviar agora. <a href="https://wa.me/5581992944339?text=Oi!%20Vim%20pelo%20site%20da%2024por7%20e%20quero%20entender%20como%20voc%C3%AAs%20podem%20ajudar%20a%20minha%20empresa." target="_blank" rel="noopener" class="s-link">Fale com uma pessoa no WhatsApp</a>';
+        msg.className = "s-campo__erro";
       })
       .finally(function () {
         if (btn) { btn.disabled = false; btn.textContent = "Deixar meu contato"; }
@@ -1562,42 +590,6 @@ var RELATORIO = {
 })();
 </script>
 
-
-<!-- Widget de contato -->
-<button class="wa-fab" id="wa-fab" aria-label="Falar com a Agência 24/7" type="button">
-  <span class="wa-dot" id="wa-dot"></span>
-  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2C6.48 2 2 6.28 2 11.5c0 2.02.67 3.9 1.8 5.44L2.6 21.4a.6.6 0 0 0 .76.76l4.6-1.47A10.6 10.6 0 0 0 12 21c5.52 0 10-4.28 10-9.5S17.52 2 12 2Z" fill="#070f26"/></svg>
-</button>
-
-<div class="wa-panel" id="wa-panel" role="dialog" aria-label="Contato com a Agência 24/7">
-  <div class="wa-head">
-    <div>
-      <b>Agência 24/7</b>
-      <span class="wa-status"><span class="wa-status-dot" aria-hidden="true"></span>Nossos agentes estão trabalhando agora</span>
-      <span class="wa-resposta">Uma pessoa do time te responde em até 6h</span>
-    </div>
-    <button class="wa-close" id="wa-close" aria-label="Fechar" type="button">&times;</button>
-  </div>
-  <div class="wa-body-simple">
-    <a class="wa-zap-link" id="wa-zap-widget" href="https://wa.me/5581992944339?text=Oi!%20Vim%20pelo%20site%20da%2024%2F7%20e%20quero%20entender%20como%20voc%C3%AAs%20podem%20ajudar%20a%20minha%20empresa." target="_blank" rel="noopener">Falar com uma pessoa no WhatsApp</a>
-  </div>
-</div>
-
-<script>
-/* Widget: abre/fecha o painel de contato */
-(function () {
-  var fab = document.getElementById("wa-fab");
-  var panel = document.getElementById("wa-panel");
-  var closeBtn = document.getElementById("wa-close");
-  if (!fab || !panel) return;
-  fab.addEventListener("click", function () {
-    panel.classList.toggle("open");
-  });
-  if (closeBtn) closeBtn.addEventListener("click", function () {
-    panel.classList.remove("open");
-  });
-})();
-</script>
 
 </body>
 </html>

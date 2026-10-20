@@ -131,6 +131,9 @@
   --grade-gap:   var(--esp-16);
   --nav-altura:  64px;
   --alvo-toque:  48px;
+  --marca-altura: 46px;
+  --marca-altura-mobile: 40px;
+  --card-largura: 400px;
 }
 @media (min-width: 768px)  { :root { --margem: 32px; --secao-y: var(--esp-96);  --grade-gap: var(--esp-24); } }
 @media (min-width: 1024px) { :root { --margem: 48px; --secao-y: var(--esp-128); } }
