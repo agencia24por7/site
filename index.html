@@ -61,6 +61,8 @@
 html { scroll-padding-top: calc(var(--nav-altura) + env(safe-area-inset-top, 0px)); scroll-behavior: smooth; }
 *, *::before, *::after { box-sizing: inherit; }
 body { margin: 0; background: var(--fundo); color: var(--texto); font-family: var(--fonte-texto); }
+/* Sucesso do formulário */
+.s-campo__sucesso { font-size: var(--t-legenda); color: var(--acento); margin: 0; }
 
 /* Tema na nav: esconder abaixo de 480, mostrar no menu */
 @media (max-width:480px){#tema{display:none}}
@@ -574,7 +576,7 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
         if (window.fbq) fbq("track", "Lead", { content_name: "Formulário — Landing Page" }, { eventID: eventId });
         if (window.gtag) gtag("event", "conversion", { "send_to": "AW-18456597202/hLl8CK7V1vscENKl5eBE" });
         msg.textContent = "Recebemos. Uma pessoa do time responde em horário comercial.";
-        msg.className = "s-campo__erro";
+        msg.className = "s-campo__sucesso";
         form.reset();
       })
       .catch(function () {

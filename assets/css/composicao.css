@@ -55,7 +55,7 @@
 /* palco radial */
 .roteiro--radial .roteiro__palco { position: relative; height: calc(var(--roteiro-altura) * var(--escala, 1)); }
 .roteiro--radial .roteiro__tela { position: absolute; left: 0; top: 0; width: var(--roteiro-largura); height: var(--roteiro-altura); transform-origin: 0 0; transform: scale(var(--escala, 1)); }
-.roteiro--radial .roteiro__painel { display: block; position: absolute; padding: 0; left: calc(230 * var(--unidade-palco)); top: calc(190 * var(--unidade-palco)); width: calc(740 * var(--unidade-palco)); height: calc(400 * var(--unidade-palco)); border-radius: calc(2 * var(--raio-m)); background: var(--vidro); }
+.roteiro--radial .roteiro__painel { display: block; position: absolute; padding: 0; left: calc(230 * var(--unidade-palco)); top: calc(190 * var(--unidade-palco)); width: calc(740 * var(--unidade-palco)); height: calc(400 * var(--unidade-palco)); border-radius: var(--raio-m); background: var(--vidro); }
 .roteiro--radial .roteiro__fios { display: block; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .roteiro__fios path { fill: none; stroke-width: 1.25; }
 .roteiro__fios .fio-centro { stroke: color-mix(in srgb, var(--acento) 50%, transparent); }
