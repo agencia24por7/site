@@ -187,3 +187,13 @@ section[data-cena], footer[data-cena] { contain: paint; }
 .cortina { position: absolute; inset: 0; z-index: 4; pointer-events: none; background: #0b1a2b; will-change: transform; }
 [data-tema="noite"] .cortina { background: #070f26; }
 section[data-cena] { position: relative; }
+
+/* Como funciona (desktop): a etapa atual acende o ícone em verde, as já vistas ficam com o ícone verde.
+   Vale para as duas classes do ícone (.selo na referência, .s-selo no site). */
+#como-funciona.roteiro--percurso .roteiro__etapa :is(.selo, .s-selo) { transition: background-color .3s, color .3s, border-color .3s, box-shadow .3s; }
+#como-funciona.roteiro--percurso .roteiro__etapa.aceso :is(.selo, .s-selo) { color: var(--acento); border-color: color-mix(in srgb, var(--acento) 45%, transparent); }
+#como-funciona.roteiro--percurso .roteiro__etapa.atual :is(.selo, .s-selo) {
+  background: var(--acento); color: #0b1a12; border-color: var(--acento);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--acento) 22%, transparent), 0 0 28px -2px var(--acento);
+}
+#como-funciona.roteiro--percurso .roteiro__etapa.atual :is(.selo, .s-selo) .ico { filter: none; }
