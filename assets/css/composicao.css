@@ -213,7 +213,7 @@
 .nav__menu-tema { display: flex; border-radius: var(--raio-pilula); overflow: hidden; border: 1px solid var(--linha); }
 .nav__menu-tema-btn {
   padding: var(--esp-4) var(--esp-16); border: none; background: none;
-  font-family: var(--fonte-texto); font-size: var(--t-pequeno); color: var(--texto-2); cursor: pointer;
+  min-height: var(--alvo-toque); font-family: var(--fonte-texto); font-size: var(--t-pequeno); font-weight: 600; color: var(--texto-2); cursor: pointer;
 }
 .nav__menu-tema-btn[aria-pressed="true"] { background: var(--acento); color: var(--acento-texto); }
 @media (min-width: 1024px) { .nav__menu { display: none !important; } }

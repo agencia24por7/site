@@ -102,6 +102,22 @@ for (const w of WIDTHS) {
   });
 }
 
+for (const w of WIDTHS) {
+  test(`botões de tema ≥ 48px em ${w}px`, async ({ browser }) => {
+    const ctx = await browser.newContext({ viewport: { width: w, height: 844 } });
+    const page = await ctx.newPage();
+    await page.goto(BASE, { waitUntil: "networkidle" });
+    await page.click("#menu-bt");
+    const btns = page.locator(".nav__menu-tema-btn");
+    const count = await btns.count();
+    for (let i = 0; i < count; i++) {
+      const box = await btns.nth(i).boundingBox();
+      expect(box!.height).toBeGreaterThanOrEqual(48);
+    }
+    await ctx.close();
+  });
+}
+
 test.describe("menu em 820px: tema único", () => {
   test.use({ viewport: { width: 820, height: 1180 } });
 
