@@ -42,7 +42,7 @@ const TETOS = {
   fundos:        12,  // vidro, vidro-forte, tags (acento, exemplo, base), selo, mini-UI (campo, barra, bolha), cta, status, pq2-mini
   paddingsSecao: 2,   // padrao + topo
   clicaveisCorpo: 18, // topo 2 + solucoes 5 + operacao-completa 1 + para-quem 4 tabs + 4 links perfil + contato 2
-  clicaveisNav:   9,  // logo + 6 links + tema + WhatsApp
+  clicaveisNav:   10, // logo + 7 links (Para quem, Como funciona, 4 Soluções, Contato) + tema + WhatsApp
   primarios:      3,  // topo, contato (2)
   setasEmLinks:   0,  // "→" no fim de link/botao
 };
