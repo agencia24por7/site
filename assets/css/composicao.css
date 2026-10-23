@@ -177,6 +177,48 @@
 .rodape .s-link:hover { color: var(--acento); }
 
 
+/* Menu celular: tela inteira, fundo sólido, sem vidro */
+.nav__menu {
+  display: none; flex-direction: column;
+  position: fixed; inset: 0; z-index: calc(var(--z-nav) - 1);
+  padding-top: calc(var(--nav-altura) + var(--esp-16) + env(safe-area-inset-top, 0px) + var(--esp-8));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-inline: var(--esp-24);
+  overflow-y: auto;
+  background: var(--fundo);
+  background-image: radial-gradient(ellipse 600px 500px at 10% 20%, rgba(139,255,169,.08), transparent 70%);
+}
+.nav__menu[hidden] { display: none !important; }
+.nav__menu:not([hidden]) { display: flex; }
+.nav__menu-links { display: flex; flex-direction: column; flex: 1; }
+.nav__menu-item {
+  display: flex; align-items: center; min-height: 52px;
+  font-family: var(--fonte-texto); font-size: var(--t-menu); font-weight: 600;
+  color: var(--texto); text-decoration: none; border: none; background: none;
+  padding: 0; cursor: pointer; width: 100%; text-align: left;
+}
+.nav__menu-item--sub { padding-left: var(--esp-16); color: var(--texto-2); }
+.nav__menu-accordion { gap: var(--esp-8); }
+.nav__menu-seta { transition: transform .2s; flex: none; }
+.nav__menu-accordion[aria-expanded="true"] .nav__menu-seta { transform: rotate(180deg); }
+.nav__menu-sub[hidden] { display: none; }
+.nav__menu-sub:not([hidden]) { display: flex; flex-direction: column; }
+.nav__menu-grupo { display: flex; flex-direction: column; }
+.nav__menu-rodape {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-top: var(--esp-16); margin-top: auto;
+  border-top: 1px solid var(--linha);
+}
+.nav__menu-rotulo { font-size: var(--t-pequeno); color: var(--texto-2); }
+.nav__menu-tema { display: flex; border-radius: var(--raio-pilula); overflow: hidden; border: 1px solid var(--linha); }
+.nav__menu-tema-btn {
+  padding: var(--esp-4) var(--esp-16); border: none; background: none;
+  font-family: var(--fonte-texto); font-size: var(--t-pequeno); color: var(--texto-2); cursor: pointer;
+}
+.nav__menu-tema-btn[aria-pressed="true"] { background: var(--acento); color: var(--acento-texto); }
+@media (min-width: 1024px) { .nav__menu { display: none !important; } }
+@media (prefers-reduced-motion: reduce) { .nav__menu-seta { transition: none; } }
+
 /* Responsivo */
 @media (max-width: 1023px) {
   .nav__barra { padding-inline: var(--esp-16) var(--esp-8); }
