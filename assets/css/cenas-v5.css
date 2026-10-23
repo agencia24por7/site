@@ -5,6 +5,8 @@
    Ordem de carga: tokens.css → components.css → composicao.css → cenas-v5.css
    ===================================================================== */
 
+:root { --tela-escura: #0c1a20; }
+
 /* ===== Fundo de Sinais (decidido em 21/10): grade de dados e pulsos, atrás das formas de vidro ===== */
 .trama { position: absolute; inset: 0; display: block; pointer-events: none; }
 /* C · rede com sinais: grade de dados e pulsos que correm pelas linhas */
@@ -66,7 +68,7 @@ section[data-cena="cor"] {
     radial-gradient(110% 80% at 88% 0%, rgba(139,255,169,.20), transparent 55%),
     linear-gradient(160deg, #0c5c53 0%, #083f3e 100%);
 }
-footer[data-cena="rodape"] { background: #050b10; position: relative; z-index: var(--z-conteudo); }
+footer[data-cena="rodape"] { background: var(--tela-escura); position: relative; z-index: var(--z-conteudo); }
 [data-tema="noite"] section[data-cena="cor"] { background: radial-gradient(110% 80% at 88% 0%, rgba(0,255,157,.16), transparent 55%), linear-gradient(160deg, #0a3d48 0%, #071f2e 100%); }
 
 /* areia: cena clara. Tokens trocados só dentro dela; o acento escurece para passar no contraste */
@@ -85,14 +87,14 @@ section[data-cena="areia"] {
     #efe8dc;
   background-size: 88px 88px, 88px 88px, auto;
 }
-section[data-cena="areia"] .s-selo, section[data-cena="areia"] .selo { background: #10201c; border-color: transparent; color: #f4f7f5; box-shadow: 0 10px 24px -14px rgba(16,32,28,.6); }
+section[data-cena="areia"] .s-selo, section[data-cena="areia"] .selo { background: var(--tela-escura); border-color: transparent; color: #f4f7f5; box-shadow: 0 10px 24px -14px rgba(16,32,28,.6); }
 section[data-cena="areia"] .s-selo::before, section[data-cena="areia"] .selo::before { background: rgba(16,32,28,.18); border-color: transparent; }
 /* a areia é clara nos dois temas (decisão do dono, 21/10): Para quem e Soluções continuam brancos à noite */
 /* Soluções: cena clara, mas os mini-UIs continuam escuros (a "tela" do produto) */
 section[data-cena="areia"] .mini {
   --texto: #eef3f1; --texto-2: rgba(238,243,241,.8); --texto-3: rgba(238,243,241,.6); --linha: rgba(255,255,255,.12);
-  --vidro-forte: rgba(255,255,255,.04); --vidro-borda: rgba(255,255,255,.12); --acento: #8BFFA9; --fundo: #0c1a20;
-  background: #0c1a20; color: var(--texto); border-color: transparent;
+  --vidro-forte: rgba(255,255,255,.04); --vidro-borda: rgba(255,255,255,.12); --acento: #8BFFA9; --fundo: var(--tela-escura);
+  background: var(--tela-escura); color: var(--texto); border-color: transparent;
 }
 
 /* fendas: a linha que marca a virada de cena */
@@ -105,7 +107,7 @@ section[data-cena="areia"] .mini {
 .fenda__texto::after { content: "_"; animation: cursor-pisca 1s steps(1) infinite; }
 
 /* Soluções sobe como uma folha por cima do terminal */
-#solucoes { z-index: calc(var(--z-conteudo) + 1); margin-top: -56px; box-shadow: 0 -30px 60px -30px rgba(0,0,0,.55); }
+#solucoes { z-index: calc(var(--z-conteudo) + 1); margin-top: -56px; box-shadow: 0 -30px 60px -30px rgba(0,0,0,.55); border-radius: var(--raio-m); }
 #operacao { padding-bottom: calc(var(--secao-y) / 2 + 56px); }
 body { background: #0b1a2b; }
 
@@ -120,7 +122,7 @@ body { background: #0b1a2b; }
 .roteiro--percurso .roteiro__fios path.aceso { opacity: 1; }
 .roteiro__progresso { display: none; }
 .roteiro--percurso .roteiro__progresso { display: flex; justify-content: center; gap: 6px; margin-top: var(--esp-24); }
-.roteiro__progresso i { width: 22px; height: 3px; border-radius: 2px; background: var(--linha); transition: background .3s; }
+.roteiro__progresso i { width: 22px; height: 3px; border-radius: var(--raio-pilula); background: var(--linha); transition: background .3s; }
 .roteiro__progresso i.aceso { background: var(--acento); }
 
 /* terminal: a linha que roda ganha barra de progresso; as anteriores esmaecem */

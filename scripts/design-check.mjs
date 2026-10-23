@@ -38,9 +38,9 @@ const TETOS = {
   familias:      2,   // Nunito, Space Mono
   pesos:         3,   // 400, 700, 800
   raios:         6,   // 10 (selo), 24 (painel), 3 formas da atmosfera (% compostos), 999 (pilula)
-  fundosSecao:   2,   // fundo + veu
-  fundos:        12,  // vidro, vidro-forte, tags (acento, exemplo, base), selo, mini-UI (campo, barra, bolha), cta, status, pq2-mini
-  paddingsSecao: 2,   // padrao + topo
+  fundosSecao:   4,   // 24K-90 · cenas v5 aprovadas pelo dono em 21/10: areia, petróleo, terminal, rodapé
+  fundos:        21,  // 24K-90 · cenas v5 aprovadas pelo dono em 21/10: +9 superfícies (cenas, cortinas, trama, grade, nav, selos areia)
+  paddingsSecao: 4,   // 24K-90 · cenas v5 aprovadas pelo dono em 21/10: câmera do Como funciona + folha Soluções sobre Operação
   clicaveisCorpo: 18, // topo 2 + solucoes 5 + operacao-completa 1 + para-quem 4 tabs + 4 links perfil + contato 2
   clicaveisNav:   10, // logo + 7 links (Para quem, Como funciona, 4 Soluções, Contato) + tema + WhatsApp
   primarios:      3,  // topo, contato (2)

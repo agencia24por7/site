@@ -298,7 +298,7 @@
     }, { inicio: 'top 92%', aoZerar: function () { feed.classList.remove('feed--rodou'); } });
 
     /* ---------- OPERAÇÃO → SOLUÇÕES · folha que sobe (scrub); o terminal recua por baixo ---------- */
-    gsap.fromTo(sol, { borderTopLeftRadius: 44, borderTopRightRadius: 44 }, { borderTopLeftRadius: 0, borderTopRightRadius: 0, ease: 'none',
+    gsap.to(sol, { borderRadius: '0px', ease: 'none',
       scrollTrigger: { trigger: sol, start: 'top bottom', end: 'top 20%', scrub: SUAVE } });
     gsap.matchMedia().add('(min-width: 1024px)', function () {
       gsap.to($('.s-container', op), { scale: 0.95, opacity: 0.5, yPercent: 4, ease: 'none',
