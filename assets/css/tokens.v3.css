@@ -132,6 +132,7 @@
   --t-corpo:   1.0625rem;    /* parágrafo · 17 */
   --t-pequeno: 0.9375rem;    /* nav, botão · 15 */
   --t-legenda: 0.8125rem;    /* tag, rodapé, feed mono · 13 */
+  --t-menu:    1.25rem;      /* menu celular · 20 */
 
   --peso-regular: 400;
   --peso-forte:   700;

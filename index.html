@@ -69,10 +69,8 @@ body { margin: 0; background: var(--fundo); color: var(--texto); font-family: va
 /* Sucesso do formulário */
 .s-campo__sucesso { font-size: var(--t-legenda); color: var(--acento); margin: 0; }
 
-/* Tema na nav: esconder abaixo de 480, mostrar no menu */
-@media (max-width:480px){#tema{display:none}}
-.nav__tema-menu{display:none}
-@media (max-width:480px){.nav__tema-menu{display:flex}}
+/* Tema na barra: esconder abaixo de 1024, mostrar só no desktop */
+@media (max-width:1023px){#tema{display:none}}
 /* Menu ≡ escondido a partir de 1024 */
 @media (min-width:1024px){.nav__menu-bt{display:none !important}}
 
@@ -169,16 +167,29 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
     </div>
   </div>
 </header>
-<div class="s-painel nav__menu" id="menu-cel" hidden>
-  <a class="s-btn s-btn--link" href="#para-quem" style="display:flex;align-items:center;min-height:var(--alvo-toque);padding:0 var(--esp-16)">Para quem</a>
-  <a class="s-btn s-btn--link" href="#como-funciona" style="display:flex;align-items:center;min-height:var(--alvo-toque);padding:0 var(--esp-16)">Como funciona</a>
-  <a class="s-btn s-btn--link" href="#solucoes" style="display:flex;align-items:center;min-height:var(--alvo-toque);padding:0 var(--esp-16)">Tráfego pago</a>
-  <a class="s-btn s-btn--link" href="#solucoes" style="display:flex;align-items:center;min-height:var(--alvo-toque);padding:0 var(--esp-16)">Sites</a>
-  <a class="s-btn s-btn--link" href="#solucoes" style="display:flex;align-items:center;min-height:var(--alvo-toque);padding:0 var(--esp-16)">Agentes</a>
-  <a class="s-btn s-btn--link" href="#solucoes" style="display:flex;align-items:center;min-height:var(--alvo-toque);padding:0 var(--esp-16)">CRM</a>
-  <a class="s-btn s-btn--link" href="#contato" style="display:flex;align-items:center;min-height:var(--alvo-toque);padding:0 var(--esp-16)">Contato</a>
-  <button class="s-btn s-btn--secundario s-btn--icone nav__tema-menu" id="tema-menu" type="button" aria-label="Trocar para o tema noite" style="display:flex;align-items:center;min-height:var(--alvo-toque);padding:0 var(--esp-16);justify-self:start">☾</button>
-</div>
+<nav class="nav__menu" id="menu-cel" aria-label="Menu" hidden>
+  <div class="nav__menu-links">
+    <a class="nav__menu-item" href="#para-quem">Para quem</a>
+    <a class="nav__menu-item" href="#como-funciona">Como funciona</a>
+    <div class="nav__menu-grupo">
+      <button class="nav__menu-item nav__menu-accordion" type="button" aria-expanded="false" aria-controls="menu-solucoes">Soluções<svg class="nav__menu-seta" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="nav__menu-sub" id="menu-solucoes" hidden>
+        <a class="nav__menu-item nav__menu-item--sub" href="#solucoes">Tráfego pago</a>
+        <a class="nav__menu-item nav__menu-item--sub" href="#solucoes">Sites</a>
+        <a class="nav__menu-item nav__menu-item--sub" href="#solucoes">Agentes</a>
+        <a class="nav__menu-item nav__menu-item--sub" href="#solucoes">CRM</a>
+      </div>
+    </div>
+    <a class="nav__menu-item" href="#contato">Contato</a>
+  </div>
+  <div class="nav__menu-rodape">
+    <span class="nav__menu-rotulo">Tema</span>
+    <div class="nav__menu-tema" role="group" aria-label="Tema">
+      <button class="nav__menu-tema-btn" type="button" data-tema-valor="noite" aria-pressed="false">noite</button>
+      <button class="nav__menu-tema-btn" type="button" data-tema-valor="dia" aria-pressed="false">dia</button>
+    </div>
+  </div>
+</nav>
 
 <main>
   <!-- 1 · Topo: o 3D e a promessa numa tela só -->
@@ -452,25 +463,26 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
   if (copy) copy.textContent = "\u00A9 " + new Date().getFullYear() + " Agência 24por7";
 })();
 
-/* Tema dia/noite: os dois botões alternam e a escolha fica salva. */
+/* Tema dia/noite: botão do desktop alterna e a escolha fica salva. */
 (function () {
   var btn = document.getElementById("tema");
-  var btn2 = document.getElementById("tema-menu");
   function rotular() {
     var noite = document.documentElement.dataset.tema === "noite";
     var ico = noite ? "☀" : "☾";
     var label = noite ? "Trocar para o tema dia" : "Trocar para o tema noite";
     if (btn) { btn.textContent = ico; btn.setAttribute("aria-label", label); }
-    if (btn2) { btn2.textContent = ico; btn2.setAttribute("aria-label", label); }
   }
   function trocar() {
     var novo = document.documentElement.dataset.tema === "noite" ? "dia" : "noite";
     document.documentElement.dataset.tema = novo;
     try { localStorage.setItem("tema-247", novo); } catch (e) {}
     rotular();
+    /* sincroniza botões do menu celular */
+    [].slice.call(document.querySelectorAll(".nav__menu-tema-btn")).forEach(function (b) {
+      b.setAttribute("aria-pressed", b.dataset.temaValor === novo ? "true" : "false");
+    });
   }
   if (btn) btn.addEventListener("click", trocar);
-  if (btn2) btn2.addEventListener("click", trocar);
   rotular();
 })();
 
@@ -492,17 +504,81 @@ src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"
   io.observe(vid.closest(".topo__video") || vid);
 })();
 
-/* Menu do celular */
+/* Menu do celular: tela inteira, accordion, tema, scroll lock */
 (function () {
   var bt = document.getElementById("menu-bt"), m = document.getElementById("menu-cel");
   if (!bt || !m) return;
-  function fecha() { m.hidden = true; bt.setAttribute("aria-expanded", "false"); bt.setAttribute("aria-label", "Abrir menu"); }
+  var mainEl = document.querySelector("main"), footerEl = document.querySelector("footer");
+  var accordion = m.querySelector(".nav__menu-accordion");
+  var subMenu = document.getElementById("menu-solucoes");
+  var temaBtns = [].slice.call(m.querySelectorAll(".nav__menu-tema-btn"));
+
+  function atualizarTemaBtns() {
+    var atual = document.documentElement.dataset.tema;
+    temaBtns.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.temaValor === atual ? "true" : "false"); });
+  }
+
+  function abre() {
+    m.hidden = false;
+    bt.textContent = "✕";
+    bt.setAttribute("aria-expanded", "true");
+    bt.setAttribute("aria-label", "Fechar menu");
+    document.body.style.overflow = "hidden";
+    if (mainEl) mainEl.setAttribute("inert", "");
+    if (footerEl) footerEl.setAttribute("inert", "");
+    atualizarTemaBtns();
+    var primeiro = m.querySelector("a");
+    if (primeiro) primeiro.focus();
+  }
+
+  function fecha() {
+    m.hidden = true;
+    bt.textContent = "☰";
+    bt.setAttribute("aria-expanded", "false");
+    bt.setAttribute("aria-label", "Abrir menu");
+    document.body.style.overflow = "";
+    if (mainEl) mainEl.removeAttribute("inert");
+    if (footerEl) footerEl.removeAttribute("inert");
+  }
+
   bt.addEventListener("click", function () {
-    var abre = m.hidden; m.hidden = !abre; bt.setAttribute("aria-expanded", String(abre)); bt.setAttribute("aria-label", abre ? "Fechar menu" : "Abrir menu");
-    if (abre) m.querySelector("a").focus();
+    if (m.hidden) abre(); else { fecha(); bt.focus(); }
   });
-  m.addEventListener("click", function (e) { if (e.target.closest("a")) fecha(); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !m.hidden) { fecha(); bt.focus(); } });
+
+  m.addEventListener("click", function (e) {
+    var link = e.target.closest("a");
+    if (link) { fecha(); bt.focus(); }
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !m.hidden) { fecha(); bt.focus(); }
+  });
+
+  /* Accordion Soluções */
+  if (accordion && subMenu) {
+    accordion.addEventListener("click", function () {
+      var aberto = accordion.getAttribute("aria-expanded") === "true";
+      accordion.setAttribute("aria-expanded", aberto ? "false" : "true");
+      subMenu.hidden = aberto;
+    });
+  }
+
+  /* Tema noite | dia */
+  temaBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var novo = b.dataset.temaValor;
+      document.documentElement.dataset.tema = novo;
+      try { localStorage.setItem("tema-247", novo); } catch (e) {}
+      atualizarTemaBtns();
+      /* atualiza o botão do desktop também */
+      var btnDesktop = document.getElementById("tema");
+      if (btnDesktop) {
+        var noite = novo === "noite";
+        btnDesktop.textContent = noite ? "☀" : "☾";
+        btnDesktop.setAttribute("aria-label", noite ? "Trocar para o tema dia" : "Trocar para o tema noite");
+      }
+    });
+  });
 })();
 
 </script>
