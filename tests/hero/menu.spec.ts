@@ -103,6 +103,20 @@ for (const w of WIDTHS) {
 }
 
 for (const w of WIDTHS) {
+  test(`rodapé do menu ≥ 16px da borda inferior em ${w}px`, async ({ browser }) => {
+    const ctx = await browser.newContext({ viewport: { width: w, height: 844 } });
+    const page = await ctx.newPage();
+    await page.goto(BASE, { waitUntil: "networkidle" });
+    await page.click("#menu-bt");
+    const rodape = page.locator(".nav__menu-rodape");
+    const box = await rodape.boundingBox();
+    const gap = 844 - (box!.y + box!.height);
+    expect(gap).toBeGreaterThanOrEqual(16);
+    await ctx.close();
+  });
+}
+
+for (const w of WIDTHS) {
   test(`botões de tema ≥ 48px em ${w}px`, async ({ browser }) => {
     const ctx = await browser.newContext({ viewport: { width: w, height: 844 } });
     const page = await ctx.newPage();

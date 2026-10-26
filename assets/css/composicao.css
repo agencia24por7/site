@@ -182,7 +182,7 @@
   display: none; flex-direction: column;
   position: fixed; inset: 0; z-index: calc(var(--z-nav) - 1);
   padding-top: calc(var(--nav-altura) + var(--esp-16) + env(safe-area-inset-top, 0px) + var(--esp-8));
-  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-bottom: calc(var(--esp-16) + env(safe-area-inset-bottom, 0px));
   padding-inline: var(--esp-24);
   overflow-y: auto;
   background: var(--fundo);
