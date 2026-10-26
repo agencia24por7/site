@@ -41,7 +41,7 @@ const TETOS = {
   fundosSecao:   4,   // 24K-90 · cenas v5 aprovadas pelo dono em 21/10: areia, petróleo, terminal, rodapé
   fundos:        21,  // 24K-90 · cenas v5 aprovadas pelo dono em 21/10: +9 superfícies (cenas, cortinas, trama, grade, nav, selos areia)
   paddingsSecao: 4,   // 24K-90 · cenas v5 aprovadas pelo dono em 21/10: câmera do Como funciona + folha Soluções sobre Operação
-  clicaveisCorpo: 18, // topo 2 + solucoes 5 + operacao-completa 1 + para-quem 4 tabs + 4 links perfil + contato 2
+  clicaveisCorpo: 19, // 19 desde a 24K-95: botão de envio do formulário Raio-X
   clicaveisNav:   10, // logo + 7 links (Para quem, Como funciona, 4 Soluções, Contato) + tema + WhatsApp
   primarios:      3,  // topo, contato (2)
   setasEmLinks:   0,  // "→" no fim de link/botao

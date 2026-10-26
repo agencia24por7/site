@@ -1,0 +1,95 @@
+<!-- NOVO · fenda: a areia de Soluções se recolhe e revela o Raio-X -->
+  <div class="fenda fenda--pulso fenda--raiox" aria-hidden="true"><span class="fenda__linha"></span></div>
+  <!-- NOVO · Raio-X da conta de anúncios -->
+  <section data-cena="petroleo" id="raio-x" class="s-secao raiox" aria-labelledby="raiox-titulo">
+    <div class="s-container raiox__grade">
+      <div class="raiox__texto">
+        <div class="raiox__tags"><span class="s-tag s-tag--acento">gratuito</span><span class="s-tag">sem compromisso</span></div>
+        <h2 class="s-h2" id="raiox-titulo">Veja o que sua conta de anúncios está perdendo.</h2>
+        <p class="s-p">Quatro perguntas. Em até 48 horas úteis, uma pessoa do time responde com as três correções mais prováveis para o seu caso.</p>
+        <ul class="raiox__lista">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Quem responde é uma pessoa, não um robô</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Três correções em ordem de impacto</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Sem pedir acesso à sua conta</li>
+        </ul>
+        <p class="s-legenda raiox__qualifica">Para quem investe a partir de R$ 5.000 por mês em anúncios.</p>
+      </div>
+      <form class="s-painel s-painel--forte raiox__form" id="raiox-form" data-endpoint="" data-agenda="normal" method="post">
+        <input class="raiox__hp" type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <span class="raiox__scan" aria-hidden="true"></span>
+        <span class="s-status raiox__status"><span class="raiox__status-texto">raio-x · 4 perguntas</span></span>
+        <div class="raiox__campos">
+          <div class="s-campo raiox__campo">
+            <label class="s-campo__rotulo" for="rx-verba">Quanto você investe por mês em anúncios?</label>
+            <select class="s-campo__input raiox__select" id="rx-verba" required>
+              <option value="">Escolha uma faixa</option>
+              <option>Até R$ 5 mil</option>
+              <option>De R$ 5 a 15 mil</option>
+              <option>De R$ 15 a 40 mil</option>
+              <option>Acima de R$ 40 mil</option>
+            </select>
+          </div>
+          <fieldset class="s-campo raiox__campo raiox__canais">
+            <legend class="s-campo__rotulo">Onde você anuncia hoje?</legend>
+            <div class="raiox__chips">
+              <label class="raiox__chip"><input type="checkbox" name="canal" value="Google">Google</label>
+              <label class="raiox__chip"><input type="checkbox" name="canal" value="Meta">Meta</label>
+              <label class="raiox__chip"><input type="checkbox" name="canal" value="Outros">Outros</label>
+            </div>
+          </fieldset>
+          <div class="s-campo raiox__campo">
+            <label class="s-campo__rotulo" for="rx-custo">Quanto custa cada contato hoje?</label>
+            <input class="s-campo__input" id="rx-custo" inputmode="decimal" placeholder="R$ 0,00">
+            <label class="raiox__naosei"><input type="checkbox" id="rx-naosei">Não sei, e tudo bem</label>
+          </div>
+          <div class="s-campo raiox__campo">
+            <label class="s-campo__rotulo" for="rx-meta">O que você mais quer agora?</label>
+            <select class="s-campo__input raiox__select" id="rx-meta">
+              <option value="">Escolha uma meta</option>
+              <option>Mais contatos</option>
+              <option>Contato mais barato</option>
+              <option>Agenda cheia</option>
+              <option>Vender mais online</option>
+            </select>
+          </div>
+          <div class="s-campo raiox__campo"><label class="s-campo__rotulo" for="rx-nome">Nome</label><input class="s-campo__input" id="rx-nome" autocomplete="name" required></div>
+          <div class="s-campo raiox__campo"><label class="s-campo__rotulo" for="rx-zap">WhatsApp</label><input class="s-campo__input" id="rx-zap" inputmode="tel" placeholder="(81) 9 9999-9999" autocomplete="tel" required></div>
+        </div>
+        <div class="raiox__envio">
+          <button class="s-btn s-btn--primario" type="submit">Pedir meu Raio-X<svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <span class="s-legenda raiox__prazo">Respondemos em até 48 horas úteis.</span>
+          <span class="s-legenda raiox__agenda" hidden>Agenda cheia esta semana: o prazo passa para 72 horas úteis.</span>
+        </div>
+        <p class="raiox__ok" role="status" aria-live="polite"></p>
+        <p class="s-legenda">Ao enviar, você autoriza o contato pelo WhatsApp informado.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- NOVO · Perguntas frequentes: folha de areia que sobe por cima do Raio-X -->
+  <section data-cena="areia" id="perguntas" class="s-secao faq" aria-labelledby="faq-titulo">
+    <div class="s-container faq__grade">
+      <div class="s-cabecalho faq__cabecalho">
+        <h2 class="s-h2" id="faq-titulo">Antes de falar com a gente.</h2>
+        <p class="s-p">O que mais perguntam na primeira conversa.</p>
+      </div>
+      <div class="faq__lista">
+        <details class="faq__item" open>
+          <summary>Como começa?<span class="faq__mais" aria-hidden="true"></span></summary>
+          <p class="s-p">Uma conversa de 20 minutos para entender o seu negócio. Depois, um plano com a ordem do que montar primeiro.</p>
+        </details>
+        <details class="faq__item">
+          <summary>Em quanto tempo vejo resultado?<span class="faq__mais" aria-hidden="true"></span></summary>
+          <p class="s-p">O prazo é combinado com você, porque depende da conta, dos acessos e da página. Com tudo em dia, os primeiros anúncios entram no ar em uma semana. O relatório completo de desempenho sai no fim de cada mês.</p>
+        </details>
+        <details class="faq__item">
+          <summary>Como vocês cobram?<span class="faq__mais" aria-hidden="true"></span></summary>
+          <p class="s-p">Uma taxa fixa mensal da 24por7, combinada com você na primeira conversa. A verba de anúncios é à parte: mínimo de R$ 5.000 por mês, por 3 meses, que você paga direto ao Google Ads e à Meta Ads (Instagram e Facebook), na sua própria conta e na forma de pagamento que preferir. Esse dinheiro não passa pela 24por7.</p>
+        </details>
+        <details class="faq__item">
+          <summary>Preciso ter CRM ou site?<span class="faq__mais" aria-hidden="true"></span></summary>
+          <p class="s-p">Não. Começamos pelo que você já tem e montamos o resto quando fizer sentido.</p>
+        </details>
+      </div>
+    </div>
+  </section>
