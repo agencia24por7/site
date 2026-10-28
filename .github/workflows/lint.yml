@@ -1,0 +1,32 @@
+name: Lint
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: HTML + CSS + JS
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - run: npm ci
+
+      - name: html-validate (teto 14)
+        run: npm run lint:html -- --max-warnings 14
+
+      - name: stylelint (teto 71)
+        run: npm run lint:css -- --max-warnings 71
+
+      - name: eslint (teto 138)
+        run: npm run lint:js -- --max-warnings 138
