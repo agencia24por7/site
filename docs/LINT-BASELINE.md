@@ -12,7 +12,9 @@ Contagem de partida antes das T3–T7 zerarem.
 | element-permitted-content | 1 |
 | aria-label-misuse | 1 |
 
-## stylelint (71 warnings, 0 errors)
+## stylelint (71 warnings, 0 errors · teto 71)
+Nota: `tokens*.css` isento de `color-no-hex`; os 40 hex abaixo vêm de `cenas-v5.css` (34), `complemento-v5.css` (5) e `funil.css` (1).
+
 | Regra | Quantidade |
 |---|---|
 | color-no-hex | 40 |
