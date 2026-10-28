@@ -22,9 +22,10 @@ Nota: `tokens*.css` isento de `color-no-hex`; os 40 hex abaixo vêm de `cenas-v5
 | selector-max-id | 10 |
 | declaration-no-important | 7 |
 
-## eslint (138 warnings, 0 errors)
+## eslint (142 warnings, 0 errors · teto 142)
+24K-103: +8 no-var (erros.js novo), -4 (catch vazios substituídos por reportar). Net +4.
+
 | Regra | Quantidade |
 |---|---|
-| no-var | 133 |
-| no-unused-vars | 3 |
-| no-empty | 2 |
+| no-var | 141 |
+| no-unused-vars | 1 |

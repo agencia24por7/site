@@ -197,3 +197,30 @@ exports.submitLead = onRequest({ cors: true, region: "us-central1" }, async (req
 
   res.json({ ok: true, eventId: finalEventId });
 });
+
+// --- POST /erro: recebe erros de JS do navegador ---
+// Grava com console.error estruturado (Cloud Logging, sem custo extra de Firestore).
+// Limite: ≤ 4 KB, 30 req/min por IP (best-effort via mapa em memória).
+const erroLimite = new Map();
+exports.erro = onRequest({ cors: true, region: "us-central1" }, async (req, res) => {
+  if (req.method !== "POST") { res.status(405).end(); return; }
+  const contentLength = parseInt(req.headers["content-length"] || "0", 10);
+  if (contentLength > 4096) { res.status(413).end(); return; }
+  const ip = (req.headers["x-forwarded-for"] || req.ip || "").toString().split(",")[0].trim();
+  const agora = Date.now();
+  const hist = erroLimite.get(ip) || [];
+  const recente = hist.filter(function (t) { return agora - t < 60000; });
+  if (recente.length >= 30) { res.status(429).end(); return; }
+  recente.push(agora);
+  erroLimite.set(ip, recente);
+  try {
+    const dados = req.body || {};
+    console.error("[24por7-erro]", JSON.stringify({
+      msg: dados.msg, src: dados.src, linha: dados.linha, col: dados.col,
+      modulo: dados.modulo, tema: dados.tema, largura: dados.largura,
+      url: dados.url, stack: (dados.stack || "").slice(0, 500),
+      ip: ip, ts: dados.ts
+    }));
+  } catch (_) { /* best-effort */ }
+  res.status(204).end();
+});

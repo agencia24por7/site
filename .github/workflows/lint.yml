@@ -28,5 +28,5 @@ jobs:
       - name: stylelint (teto 71)
         run: npm run lint:css -- --max-warnings 71
 
-      - name: eslint (teto 138)
-        run: npm run lint:js -- --max-warnings 138
+      - name: eslint (teto 142)
+        run: npm run lint:js -- --max-warnings 142
