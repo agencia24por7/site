@@ -22,14 +22,11 @@ jobs:
 
       - run: npm ci
 
-      - name: html-validate
-        run: npm run lint:html -- --max-warnings 0 || true
+      - name: html-validate (teto 14)
+        run: npm run lint:html -- --max-warnings 14
 
-      - name: stylelint
-        run: npm run lint:css -- --max-warnings 9999 || true
+      - name: stylelint (teto 71)
+        run: npm run lint:css -- --max-warnings 71
 
-      - name: eslint
-        run: npm run lint:js -- --max-warnings 9999 || true
-
-      - name: lint (erros novos bloqueiam)
-        run: npm run lint
+      - name: eslint (teto 138)
+        run: npm run lint:js -- --max-warnings 138
