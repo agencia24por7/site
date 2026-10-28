@@ -382,7 +382,7 @@
     window.addEventListener('load', function () {
       var ocioso = window.requestIdleCallback || function (f) { return setTimeout(f, 300); };
       ocioso(function () {
-        q('img[loading="lazy"]').forEach(function (img) { img.loading = 'eager'; if (img.decode) img.decode().catch(function () {}); });
+        q('img[loading="lazy"]').forEach(function (img) { img.loading = 'eager'; if (img.decode) img.decode().catch(function (e) { erros24.modulo('transicoes').reportar(e); }); });
       });
     });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ScrollTrigger.refresh(); });

@@ -43,8 +43,8 @@
           .then(function () {
             fim('Recebido' + (primeiro ? ', ' + primeiro : '') + '. Seu Raio-X chega no WhatsApp em até ' + PRAZO + '.');
             form.reset(); custo.disabled = false;
-            try { if (window.gtag) gtag('event', 'raiox_enviado', { origem: 'raio-x' }); } catch (_) {}
-            try { if (window.fbq) fbq('trackCustom', 'RaioXEnviado'); } catch (_) {}
+            try { if (window.gtag) gtag('event', 'raiox_enviado', { origem: 'raio-x' }); } catch (_e) { erros24.modulo('raioX').reportar(_e); }
+            try { if (window.fbq) fbq('trackCustom', 'RaioXEnviado'); } catch (_e) { erros24.modulo('raioX').reportar(_e); }
           })
           .catch(function (err) { console.error('raiox:', err); fim('Não consegui enviar agora. Chame no WhatsApp que a gente resolve.'); });
       });

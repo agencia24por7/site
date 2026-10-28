@@ -22,6 +22,9 @@
       "README.md",
       "CLAUDE.md"
     ],
+    "rewrites": [
+      { "source": "/erro", "function": "erro" }
+    ],
     "cleanUrls": true,
     "headers": [
       {
