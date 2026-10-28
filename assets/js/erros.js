@@ -1,14 +1,14 @@
 'use strict';
 (function () {
-  var LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-  var MAX = 10;
-  var sent = 0;
-  var seen = {};
-  var modulo = '';
+  const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  const MAX = 10;
+  let sent = 0;
+  const seen = {};
+  let modulo = '';
 
   function enviar(payload) {
     if (sent >= MAX) return;
-    var key = (payload.msg || '') + ':' + (payload.linha || 0);
+    const key = (payload.msg || '') + ':' + (payload.src || '') + ':' + (payload.linha || 0);
     if (seen[key]) return;
     seen[key] = true;
     sent++;
@@ -23,7 +23,7 @@
       console.error('%c[24por7]%c [' + payload.modulo + '] ' + payload.msg, 'color:#8BFFA9;font-weight:bold', '', payload);
       return;
     }
-    var body = JSON.stringify(payload);
+    const body = JSON.stringify(payload);
     if (typeof navigator.sendBeacon === 'function') {
       navigator.sendBeacon('/erro', body);
     } else {
@@ -42,7 +42,7 @@
   });
 
   window.addEventListener('unhandledrejection', function (e) {
-    var reason = e.reason || {};
+    const reason = e.reason || {};
     enviar({
       msg: 'Unhandled: ' + (reason.message || String(reason)),
       src: '',
