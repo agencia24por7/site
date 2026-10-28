@@ -1,0 +1,35 @@
+name: Lint
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: HTML + CSS + JS
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - run: npm ci
+
+      - name: html-validate
+        run: npm run lint:html -- --max-warnings 0 || true
+
+      - name: stylelint
+        run: npm run lint:css -- --max-warnings 9999 || true
+
+      - name: eslint
+        run: npm run lint:js -- --max-warnings 9999 || true
+
+      - name: lint (erros novos bloqueiam)
+        run: npm run lint

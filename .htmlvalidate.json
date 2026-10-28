@@ -1,0 +1,14 @@
+{
+  "extends": ["html-validate:recommended"],
+  "rules": {
+    "wcag/h32": "error",
+    "wcag/h37": "error",
+    "no-inline-style": "warn",
+    "void-style": "warn",
+    "element-permitted-content": "warn",
+    "aria-label-misuse": "warn",
+    "form-dup-name": "warn",
+    "no-implicit-input-type": "warn"
+  },
+  "root": true
+}
