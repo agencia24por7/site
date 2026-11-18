@@ -16,7 +16,7 @@ gcloud iam service-accounts create github-deploy \
   --project agencia-24-7 --display-name "GitHub Actions deploy"
 
 SA=github-deploy@agencia-24-7.iam.gserviceaccount.com
-for ROLE in roles/firebasehosting.admin roles/cloudfunctions.developer \
+for ROLE in roles/firebasehosting.admin roles/cloudfunctions.admin \
             roles/iam.serviceAccountUser roles/firebase.viewer \
             roles/serviceusage.serviceUsageConsumer roles/artifactregistry.writer \
             roles/cloudbuild.builds.editor roles/run.admin; do
@@ -26,6 +26,11 @@ done
 gcloud iam service-accounts keys create sa.json --iam-account "$SA"
 gh secret set FIREBASE_SERVICE_ACCOUNT < sa.json && rm sa.json
 ```
+
+`roles/cloudfunctions.admin` (e não só `developer`) é necessário para publicar uma
+function HTTPS **nova**: o deploy precisa de `cloudfunctions.functions.setIamPolicy`
+para liberar a invocação pública. Sem ele o deploy falha com "Missing required
+permission ... to deploy new HTTPS functions" (caso da function `erro`, nov/2026).
 
 ### `FUNCTIONS_ENV`
 
