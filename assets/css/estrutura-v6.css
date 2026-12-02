@@ -892,7 +892,6 @@ html.menu-aberto { overflow: hidden; }
 .s-p.s-apoio {
   max-width: 34ch;
   margin: 0;
-  text-indent: 2.25em;
   font-size: clamp(1.125rem, 1rem + .55vw, 1.5rem);
   font-weight: 500;
   line-height: 1.28;
@@ -900,6 +899,7 @@ html.menu-aberto { overflow: hidden; }
   color: var(--texto-3);
 }
 .s-apoio__forte { color: var(--texto); }
+.topo__base .s-p.s-apoio { max-width: 40ch; }
 
 [data-tema] [data-cena="areia"].tom-platina {
   --vidro-borda: rgba(30, 64, 120, .1);

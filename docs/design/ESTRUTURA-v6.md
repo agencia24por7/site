@@ -209,7 +209,8 @@ IBM Plex carregada.
 ## Texto de apoio em dois tons
 
 Os parágrafos de apoio dos heros e dos cabeçalhos (`.s-apoio`) seguem o padrão
-da Insany: 18 → 24px, peso 500, espaçamento justo, recuo na primeira linha; a
+da Insany: 18 → 24px, peso 500, espaçamento justo (sem recuo na primeira
+linha, que parecia erro sem um ícone ocupando o espaço); a
 primeira frase (até o primeiro ponto ou dois-pontos) em `.s-apoio__forte`, na
 cor forte, e o resto esmaecido.
 
