@@ -8,8 +8,6 @@
     /* o formulário funciona com ou sem animação (prévia: confirma na tela, sem enviar a lugar nenhum) */
     var form = document.getElementById('raiox-form');
     if (form) {
-      var naoSei = document.getElementById('rx-naosei'), custo = document.getElementById('rx-custo');
-      naoSei.addEventListener('change', function () { custo.disabled = naoSei.checked; if (naoSei.checked) custo.value = ''; });
       /* agenda cheia: o dono troca data-agenda="normal" por "cheia" no #raiox-form; o aviso aparece e o prazo vira 72 h */
       var agendaCheia = form.dataset.agenda === 'cheia', aviso = form.querySelector('.raiox__agenda');
       if (agendaCheia && aviso) aviso.hidden = false;
@@ -24,15 +22,16 @@
         var nome = document.getElementById('rx-nome').value.trim(), primeiro = nome ? nome.split(' ')[0] : '';
         var canais = [].slice.call(form.querySelectorAll('input[name="canal"]:checked')).map(function (c) { return c.value; });
         var zap = document.getElementById('rx-zap').value.trim();
-        var verba = document.getElementById('rx-verba').value;
-        var custoVal = naoSei.checked ? 'não sei' : custo.value.trim();
-        var metaVal = document.getElementById('rx-meta').value;
+        var verbaEl = form.querySelector('input[name="verba"]:checked'), verba = verbaEl ? verbaEl.value : '';
+        var empresa = document.getElementById('rx-empresa').value.trim(), facebook = document.getElementById('rx-facebook').value.trim() || 'não informou';
+        var metaEl = form.querySelector('input[name="meta"]:checked'), metaVal = metaEl ? metaEl.value : '';
         var dados = {
           origem: 'raio-x',
           nome: nome,
           telefone: zap,
           whatsapp: zap,
-          mensagem: 'Raio-X · verba: ' + verba + ' · canais: ' + canais.join(', ') + ' · custo por contato: ' + custoVal + ' · meta: ' + metaVal + ' · página: ' + location.href
+          empresa: empresa,
+          mensagem: 'Raio-X · empresa: ' + empresa + ' · facebook: ' + facebook + ' · verba: ' + verba + ' · canais: ' + canais.join(', ') + ' · meta: ' + metaVal + ' · página: ' + location.href
         };
         var endpoint = (form.dataset.endpoint || '').trim();
         function fim(msg) { ok.textContent = msg; botao.disabled = false; }
@@ -42,7 +41,7 @@
           .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r; })
           .then(function () {
             fim('Recebido' + (primeiro ? ', ' + primeiro : '') + '. Seu Raio-X chega no WhatsApp em até ' + PRAZO + '.');
-            form.reset(); custo.disabled = false;
+            form.reset();
             try { if (window.gtag) gtag('event', 'raiox_enviado', { origem: 'raio-x' }); } catch (_e) { erros24.modulo('raioX').reportar(_e); }
             try { if (window.fbq) fbq('trackCustom', 'RaioXEnviado'); } catch (_e) { erros24.modulo('raioX').reportar(_e); }
           })
@@ -85,26 +84,25 @@
         var v = Math.abs(self && self.getVelocity ? self.getVelocity() : 0);
         if (v > 2600) { tl.progress(1).pause(); } else { tl.timeScale(Math.min(4, Math.max(1, v / 700))).restart(); }
       };
-      var zerar = function () { tl.pause(0); };
+      var zerar = function () {};
       var st = ScrollTrigger.create({ trigger: gatilho, start: opc.inicio || 'top 86%', end: opc.fim || 'bottom 14%', onEnter: tocar, onEnterBack: tocar });
       ScrollTrigger.create({ trigger: gatilho, start: 'top bottom', end: 'bottom top', onLeave: zerar, onLeaveBack: zerar });
       cenas.push({ tl: tl, st: st, tocar: tocar });
       return tl;
     }
-    function conferir() { cenas.forEach(function (c) { if (c.st.isActive && c.tl.paused() && c.tl.progress() === 0) c.tocar(c.st); }); }
+    function conferir() {
+      cenas.forEach(function (c) {
+        if (c.tl.progress() !== 0) return;
+        if (c.st.isActive) c.tocar(c.st); else if (c.st.progress === 1) c.tl.progress(1).pause();
+      });
+    }
     ScrollTrigger.addEventListener('scrollEnd', conferir);
     ScrollTrigger.addEventListener('refresh', function () { requestAnimationFrame(conferir); });
     window.addEventListener('pageshow', function () { requestAnimationFrame(conferir); });
     function titulo(tl, raiz, pos) { var h = $('.s-h2', raiz); if (h) tl.from(dividir(h), { yPercent: 110, duration: D, ease: E, stagger: P }, pos || 0); }
-    function recuar(anterior, proxima, intensidade, extra) {
-      gsap.matchMedia().add('(min-width: 1024px)', function () {
-        gsap.to($('.s-container', anterior), Object.assign({ opacity: intensidade || 0.6, y: -24, ease: 'none',
-          scrollTrigger: { trigger: proxima, start: 'top 60%', end: 'top 15%', scrub: SUAVE } }, extra || {}));
-      });
-    }
-    function cortina(secao, classe) {
-      var c = document.createElement('div'); c.className = 'cortina' + (classe ? ' ' + classe : ''); c.setAttribute('aria-hidden', 'true');
-      secao.insertBefore(c, secao.firstChild); return c;
+    function recuar() {}
+    function cortina() {
+      return document.createElement('div');
     }
 
     /* ---------- SOLUÇÕES → RAIO-X · a linha abre e a areia se recolhe para cima, como persiana (scrub) ---------- */
@@ -120,16 +118,14 @@
     var texto = $('.raiox__texto', rx), formEl = $('.raiox__form', rx), feixe = $('.raiox__scan', rx);
     var campos = q('.raiox__campo', rx), statusTxt = $('.raiox__status-texto', rx);
     cena(texto, function (tl) {
-      tl.from($('.raiox__tags', texto), { y: 12, opacity: 0, duration: D, ease: E }, 0);
-      titulo(tl, texto, 0.05);
+      titulo(tl, rx, 0);
       tl.from($('.s-p', texto), { y: 14, opacity: 0, duration: D, ease: E }, 0.2)
-        .from(q('.raiox__lista li', texto), { x: -14, opacity: 0, duration: D, ease: E, stagger: P }, 0.3)
         .from($('.raiox__qualifica', texto), { opacity: 0, duration: D, ease: E }, 0.5);
     }, { inicio: 'top 86%' });
     cena(formEl, function (tl) {
-      tl.from(formEl, { y: 24, opacity: 0, duration: D, ease: E }, 0)
-        .add(decodificar(statusTxt, 0.6), 0.15)
-        .set(campos, { opacity: 0.18 }, 0)
+      tl.from(formEl, { y: 24, opacity: 0, duration: D, ease: E }, 0);
+      if (statusTxt) tl.add(decodificar(statusTxt, 0.6), 0.15);
+      tl.set(campos, { opacity: 0.18 }, 0)
         .fromTo(feixe, { opacity: 1, y: -130 }, { y: function () { return formEl.offsetHeight + 10; }, duration: 1.5, ease: 'power1.inOut' }, 0.25)
         .to(feixe, { opacity: 0, duration: 0.25 }, '>-0.2');
       /* cada pergunta acende quando o feixe passa por ela */
@@ -144,10 +140,6 @@
     /* ---------- RAIO-X → PERGUNTAS · folha de areia que sobe; o Raio-X recua por baixo (scrub) ---------- */
     gsap.fromTo(faq, { borderTopLeftRadius: 44, borderTopRightRadius: 44 }, { borderTopLeftRadius: 0, borderTopRightRadius: 0, immediateRender: false, ease: 'none',
       scrollTrigger: { trigger: faq, start: 'top bottom', end: 'top 20%', scrub: SUAVE } });
-    gsap.matchMedia().add('(min-width: 1024px)', function () {
-      gsap.to($('.s-container', rx), { scale: 0.95, opacity: 0.5, yPercent: 4, ease: 'none',
-        scrollTrigger: { trigger: faq, start: 'top 60%', end: 'top 15%', scrub: SUAVE } });
-    });
     var cabF = $('.faq__cabecalho', faq);
     cena(cabF, function (tl) { titulo(tl, cabF, 0); tl.from($('.s-p', cabF), { y: 14, opacity: 0, duration: D, ease: E }, 0.2); }, { inicio: 'top 88%' });
     cena($('.faq__lista', faq), function (tl) {
