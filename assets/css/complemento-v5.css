@@ -51,12 +51,12 @@ fieldset.raiox__campo legend { padding: 0; margin-bottom: var(--esp-8); }
 .raiox__form > :not(.raiox__scan) { position: relative; z-index: 1; }
 
 /* a areia de Soluções se recolhe para cima, como uma persiana (placa movida só por transform) */
-.cortina--areia { background: #efe8dc !important; }
-[data-tema="noite"] .cortina--areia { background: #efe8dc !important; }
+.cortina--areia { background: var(--fundo-pagina, #efe8dc) !important; }
+[data-tema="noite"] .cortina--areia { background: var(--fundo-pagina, #efe8dc) !important; }
 
 /* ---------- Perguntas: folha de areia que sobe por cima do Raio-X ---------- */
-#raio-x { padding-bottom: calc(var(--secao-y) / 2 + 56px); }
-#perguntas { z-index: calc(var(--z-conteudo) + 1); margin-top: -56px; box-shadow: 0 -30px 60px -30px rgba(0,0,0,.55); }
+#raio-x { padding-bottom: var(--respiro, calc(var(--secao-y) / 2)); }
+#perguntas { z-index: calc(var(--z-conteudo) + 1); }
 .faq__grade { display: grid; gap: var(--esp-32); align-items: start; }
 @media (min-width: 1024px) { .faq__grade { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: var(--esp-64); } }
 .faq__cabecalho { margin-bottom: 0; }
