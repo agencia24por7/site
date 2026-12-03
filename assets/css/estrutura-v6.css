@@ -935,12 +935,16 @@ html.menu-aberto { overflow: hidden; }
   .pq2__texto { left: var(--esp-16); right: var(--esp-16); bottom: var(--esp-16); }
   .pq2__texto .s-h3 { font-size: 1.75rem; }
 
-  .fluxo { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--esp-8); }
-  .fluxo__seta { display: none; }
-  .fluxo__passo { padding: var(--esp-16); gap: var(--esp-8); }
-  .fluxo__nome { font-size: 1.125rem; }
-  .fluxo__passo .s-p { font-size: 13px; line-height: 1.4; }
-  .fluxo__detalhe { padding: var(--esp-24) var(--esp-16); }
+  main > #como-funciona { min-height: 0; padding-block: var(--esp-48); }
+  .fluxo { grid-template-columns: minmax(0, 1fr); gap: 0; counter-reset: passo; }
+  .fluxo__seta, .fluxo__abrir, .fluxo__detalhes { display: none; }
+  [data-tema] section[data-cena] .fluxo__passo, .fluxo__passo { counter-increment: passo; gap: var(--esp-4); min-height: 0; padding: 0 0 var(--esp-24) 56px; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+  .fluxo--interativo .fluxo__passo, .fluxo--interativo .fluxo__passo:hover { cursor: default; transform: none; }
+  .fluxo__passo::before { content: counter(passo, decimal-leading-zero); position: absolute; top: 0; left: 0; display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--raio-pilula); background: var(--tinta); color: var(--cartao-claro); font-size: 13px; font-weight: 600; }
+  .fluxo__passo:not(:last-child)::after { content: ""; position: absolute; top: 40px; bottom: 0; left: 20px; width: 1px; background: rgba(10, 10, 10, .15); }
+  .fluxo__passo:last-child { padding-bottom: 0; }
+  .fluxo__nome { margin-top: var(--esp-8); font-size: 1.25rem; }
+  .fluxo__passo .s-p { margin-top: 0; font-size: 15px; line-height: 1.45; }
 
   .painel__etapa { padding: var(--esp-12) var(--esp-16); }
   .painel__num { font-size: 1.25rem; }
@@ -1000,4 +1004,22 @@ html.menu-aberto { overflow: hidden; }
   .contato__grade .quem::before, .contato__grade .quem::after { display: none; }
   .quem__acoes, .quem__acoes .s-btn { width: 100%; }
   .quem__acoes .s-btn { justify-content: center; }
+}
+
+@media (max-width: 767px) {
+  .painel__funil { grid-template-columns: minmax(0, 1fr); padding: var(--esp-8) 0; }
+  .painel__etapa,
+  .painel__etapa:nth-child(n) { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; grid-template-rows: auto; align-items: center; column-gap: var(--esp-12); row-gap: 2px; isolation: isolate; padding: var(--esp-12) var(--esp-24); border: 0; background: transparent; }
+  .painel__etapa::before { content: ""; position: absolute; z-index: -1; inset: 1px 0; background: var(--tom); opacity: .55; clip-path: polygon(calc(50% - var(--de) / 2) 0, calc(50% + var(--de) / 2) 0, calc(50% + var(--ate) / 2) 100%, calc(50% - var(--ate) / 2) 100%); }
+  .painel__etapa .painel__rotulo { grid-column: 1; grid-row: 1; }
+  .painel__etapa .painel__taxa { display: none; }
+  .painel__etapa .painel__num { grid-column: 2; grid-row: 1; justify-self: end; font-size: 1.25rem; }
+  .painel__etapa .painel__var { grid-column: 3; grid-row: 1; justify-self: end; }
+  .painel .painel__var { padding: 0; background: none; color: var(--tinta); font-size: 12px; }
+  .painel .painel__var > [aria-hidden] { color: rgb(10, 113, 72); }
+  .painel__resumo .painel__destaque .painel__var { color: var(--cartao-claro); }
+  .painel__resumo .painel__destaque .painel__var > [aria-hidden] { color: rgb(0, 255, 157); }
+  .painel__fase { display: none; }
+  .painel__etapa--pos:nth-child(6) { margin-top: var(--esp-16); }
+  .painel__etapa--pos:nth-child(6)::after { content: "depois da venda"; position: absolute; top: calc(-1 * var(--esp-16)); left: var(--esp-24); font-family: var(--fonte-mono); font-size: 11px; letter-spacing: .04em; color: var(--azul); }
 }
