@@ -22,6 +22,10 @@
       "README.md",
       "CLAUDE.md"
     ],
+    "redirects": [
+      { "source": "/credaz/privacidade", "destination": "https://www.credaz.com.br/privacidade.html", "type": 301 },
+      { "source": "/credaz/privacidade.html", "destination": "https://www.credaz.com.br/privacidade.html", "type": 301 }
+    ],
     "rewrites": [
       { "source": "/erro", "function": "erro" }
     ],
