@@ -130,5 +130,5 @@
   new IntersectionObserver((entradas) => {
     visivel = entradas[0].isIntersecting;
     if (visivel && quadro === null) quadro = window.requestAnimationFrame(animar);
-  }, { threshold: 0.3 }).observe(figura);
+  }, { rootMargin: '0px 0px 25% 0px' }).observe(figura);
 })();
