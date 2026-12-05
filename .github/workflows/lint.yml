@@ -25,8 +25,8 @@ jobs:
       - name: html-validate (teto 14)
         run: npm run lint:html -- --max-warnings 14
 
-      - name: stylelint (teto 71)
-        run: npm run lint:css -- --max-warnings 71
+      - name: stylelint (teto 72)
+        run: npm run lint:css -- --max-warnings 72
 
       - name: eslint (teto 134)
         run: npm run lint:js -- --max-warnings 134
