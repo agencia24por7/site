@@ -217,10 +217,10 @@
       criarInterruptor('a247-cookies-marketing', 'Marketing e anúncios', 'Google Ads, Pixel da Meta e RD Station: medem e otimizam anúncios.', Boolean(escolhaAtual && escolhaAtual.marketing))
     ]);
 
-    const aceitar = criarElemento('button', { type: 'button', class: 'a247-cookies__btn', 'data-acao': 'aceitar', texto: 'Aceitar todos' });
-    const recusar = criarElemento('button', { type: 'button', class: 'a247-cookies__btn', 'data-acao': 'recusar', texto: 'Recusar' });
-    const ajustar = criarElemento('button', { type: 'button', class: 'a247-cookies__btn', 'data-acao': 'preferencias', 'aria-expanded': 'false', 'aria-controls': 'a247-cookies-preferencias', texto: 'Preferências' });
-    const salvar = criarElemento('button', { type: 'button', class: 'a247-cookies__btn a247-cookies__btn--salvar', 'data-acao': 'salvar', hidden: '', texto: 'Salvar preferências' });
+    const aceitar = criarElemento('button', { type: 'button', class: 'a247-cookies__btn s-btn s-btn--contorno', 'data-acao': 'aceitar', texto: 'Aceitar todos' });
+    const recusar = criarElemento('button', { type: 'button', class: 'a247-cookies__btn s-btn s-btn--contorno', 'data-acao': 'recusar', texto: 'Recusar' });
+    const ajustar = criarElemento('button', { type: 'button', class: 'a247-cookies__btn s-btn s-btn--contorno', 'data-acao': 'preferencias', 'aria-expanded': 'false', 'aria-controls': 'a247-cookies-preferencias', texto: 'Preferências' });
+    const salvar = criarElemento('button', { type: 'button', class: 'a247-cookies__btn a247-cookies__btn--salvar s-btn s-btn--primario', 'data-acao': 'salvar', hidden: '', texto: 'Salvar preferências' });
     const acoes = criarElemento('div', { class: 'a247-cookies__acoes' }, [aceitar, recusar, ajustar, salvar]);
 
     const el = criarElemento('section', {
