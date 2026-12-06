@@ -46,10 +46,14 @@
     return erros;
   }
 
+  function sanitizarUtm(valor) {
+    return String(valor || '').replace(/[^\p{L}\p{N} _.-]/gu, '').trim().slice(0, 60);
+  }
+
   function textoOrigem(origem) {
     const partes = CAMPOS_ORIGEM
-      .filter(function (campo) { return origem && origem[campo] && campo.indexOf('utm_') === 0; })
-      .map(function (campo) { return campo + '=' + origem[campo]; });
+      .filter(function (campo) { return origem && campo.indexOf('utm_') === 0 && sanitizarUtm(origem[campo]); })
+      .map(function (campo) { return campo + '=' + sanitizarUtm(origem[campo]); });
     return partes.join(', ');
   }
 
@@ -85,6 +89,7 @@
 
   const logica = {
     SOLUCOES: SOLUCOES,
+    sanitizarUtm: sanitizarUtm,
     mascararTelefone: mascararTelefone,
     telefoneValido: telefoneValido,
     emailValido: emailValido,
@@ -228,6 +233,9 @@
       sucesso
     ]);
 
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && aberto) fecharPainel();
+    });
     fechar.addEventListener('click', fecharPainel);
     raiz.addEventListener('keydown', function (ev) {
       if (ev.key === 'Escape') { ev.preventDefault(); fecharPainel(); }
@@ -305,7 +313,7 @@
     const eventId = novoId();
     const carga = montarCarga(dados, origem, {
       eventId: eventId,
-      pagina: location.href,
+      pagina: location.origin + location.pathname,
       marketing: c.permite('marketing'),
       fbc: c.permite('marketing') ? lerCookie('_fbc') : '',
       fbp: c.permite('marketing') ? lerCookie('_fbp') : ''
@@ -340,7 +348,17 @@
     painel.focus({ preventScroll: true });
   }
 
-  function abrirPainel() {
+  function anunciar(texto) {
+    let aviso = document.getElementById('a247-aviso');
+    if (!aviso) {
+      aviso = el('p', { id: 'a247-aviso', class: 'a247-sr-only', role: 'status', 'aria-live': 'polite' });
+      document.body.appendChild(aviso);
+    }
+    aviso.textContent = '';
+    window.setTimeout(function () { aviso.textContent = texto; }, 100);
+  }
+
+  function abrirPainel(porAcaoDoUsuario) {
     if (aberto || jaVisto()) return;
     if (!painel) {
       painel = montarPainel();
@@ -351,7 +369,8 @@
     painel.hidden = false;
     aberto = true;
     document.documentElement.classList.add('a247-painel-aberto');
-    painel.focus({ preventScroll: true });
+    if (porAcaoDoUsuario === true) painel.focus({ preventScroll: true });
+    else anunciar('Painel de contato aberto no fim da página. Pressione Esc para fechar.');
   }
 
   function fecharPainel() {
@@ -424,7 +443,7 @@
     observarFimDaPagina();
   }
 
-  window.a247Contato = { abrirPainel: abrirPainel, fecharPainel: fecharPainel };
+  window.a247Contato = { abrirPainel: function () { abrirPainel(true); }, fecharPainel: fecharPainel };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar);
   else iniciar();

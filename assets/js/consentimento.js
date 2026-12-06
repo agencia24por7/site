@@ -141,12 +141,12 @@
     }
   }
 
-  function agendarCarregamento(escolha) {
+  function agendarCarregamento() {
     let feito = false;
     function rodar() {
       if (feito) return;
       feito = true;
-      aplicarTrackers(escolha);
+      if (escolhaAtual) aplicarTrackers(escolhaAtual);
     }
     ['pointerdown', 'keydown', 'scroll'].forEach(function (nome) {
       window.addEventListener(nome, rodar, { once: true, passive: true });
@@ -337,7 +337,7 @@
     escolha: function () { return escolhaAtual ? { analytics: escolhaAtual.analytics, marketing: escolhaAtual.marketing } : null; }
   };
 
-  if (escolhaAtual) agendarCarregamento(escolhaAtual);
+  if (escolhaAtual) agendarCarregamento();
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar);
   else iniciar();

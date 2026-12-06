@@ -116,3 +116,12 @@ test('carga do formulário só leva dígitos no telefone e marca o consentimento
   assert.equal(carga.utm_source, 'meta');
   assert.match(carga.mensagem, /interesse: CRM e automação/);
 });
+
+test('UTM no texto do WhatsApp: só letras, números, espaço, hífen, underline e ponto, até 60', () => {
+  assert.equal(contato.sanitizarUtm('google<script>alert(1)</script>'), 'googlescriptalert1script');
+  assert.equal(contato.sanitizarUtm('promo verão_2026-a.b'), 'promo verão_2026-a.b');
+  assert.equal(contato.sanitizarUtm('x'.repeat(100)).length, 60);
+  const texto = contato.montarTextoWhatsApp({ utm_source: 'a&b=c%20', utm_campaign: 'y'.repeat(80) }, '/');
+  assert.doesNotMatch(texto, /[&%=]c/);
+  assert.match(texto, new RegExp('utm_campaign=y{60}\\)'));
+});
