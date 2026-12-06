@@ -202,19 +202,50 @@
     return criarElemento('div', { class: 'a247-cookies__opcao' }, [input, rotulo]);
   }
 
+  function criarCategoria(nome, resumo) {
+    return criarElemento('li', { class: 'a247-cookies__cat' }, [
+      criarElemento('strong', { class: 'a247-cookies__cat-nome', texto: nome }),
+      criarElemento('span', { class: 'a247-cookies__cat-desc', texto: resumo })
+    ]);
+  }
+
+  function criarDetalhe(resumo, filhos) {
+    return criarElemento('details', { class: 'a247-cookies__detalhe' }, [
+      criarElemento('summary', { class: 'a247-cookies__resumo', texto: resumo })
+    ].concat(filhos));
+  }
+
+  function criarParagrafo(partes) {
+    return criarElemento('p', { class: 'a247-cookies__detalhe-texto' }, partes.map(function (parte) {
+      return typeof parte === 'string' ? document.createTextNode(parte) : parte;
+    }));
+  }
+
   function montarBanner() {
     const titulo = criarElemento('h2', { id: 'a247-cookies-titulo', class: 'a247-cookies__titulo', texto: 'Sua privacidade' });
-    const link = criarElemento('a', { href: '/privacidade#cookies', class: 'a247-cookies__link', texto: 'Política de Privacidade' });
-    const texto = criarElemento('p', { id: 'a247-cookies-texto', class: 'a247-cookies__texto' }, [
-      document.createTextNode('Usamos cookies para medir visitas e anúncios. Você escolhe o que permitir. Detalhes na '),
-      link,
-      document.createTextNode('.')
+    const texto = criarElemento('p', { id: 'a247-cookies-texto', class: 'a247-cookies__texto', texto: 'Usamos cookies para lembrar sua escolha e medir visitas e anúncios. Sem permissão, só os essenciais.' });
+
+    const categorias = criarElemento('ul', { class: 'a247-cookies__categorias', id: 'a247-cookies-categorias', 'aria-label': 'Categorias de cookies' }, [
+      criarCategoria('Essenciais', 'sempre ativos'),
+      criarCategoria('Medição', 'Google Analytics'),
+      criarCategoria('Marketing', 'Google Ads, Meta Pixel, RD Station')
+    ]);
+
+    const linkPrivacidade = criarElemento('a', { href: '/privacidade#cookies', class: 'a247-cookies__link', texto: 'Política de Privacidade' });
+    const detalhes = criarElemento('div', { class: 'a247-cookies__detalhes', id: 'a247-cookies-detalhes' }, [
+      criarDetalhe('Saiba mais', [
+        criarParagrafo(['Cookies são pequenos arquivos que o navegador guarda quando você visita um site.']),
+        criarParagrafo(['Essenciais: lembram a sua escolha e mantêm o site funcionando. Não rastreiam você.']),
+        criarParagrafo(['Medição: o Google Analytics ajuda a entender as visitas de forma agregada.']),
+        criarParagrafo(['Marketing: Google Ads e Meta Pixel medem anúncios e conversões. O RD Station entra em ação quando você preenche um formulário.']),
+        criarParagrafo(['A sua escolha fica salva no navegador por 12 meses. Para mudar depois, use o link “Preferências de cookies” no rodapé de qualquer página. Mais em ', linkPrivacidade, '.'])
+      ])
     ]);
 
     const preferencias = criarElemento('div', { class: 'a247-cookies__preferencias', id: 'a247-cookies-preferencias', hidden: '' }, [
-      criarElemento('p', { class: 'a247-cookies__essencial', texto: 'Essenciais (sempre ativos): guardam a sua escolha e o tema do site no seu navegador, sem rastrear você.' }),
-      criarInterruptor('a247-cookies-analytics', 'Análise de visitas', 'Google Analytics: mostra como o site é usado.', Boolean(escolhaAtual && escolhaAtual.analytics)),
-      criarInterruptor('a247-cookies-marketing', 'Marketing e anúncios', 'Google Ads, Pixel da Meta e RD Station: medem e otimizam anúncios.', Boolean(escolhaAtual && escolhaAtual.marketing))
+      criarElemento('p', { class: 'a247-cookies__essencial', texto: 'Essenciais (sempre ativos): lembram a sua escolha e o funcionamento do site no seu navegador, sem rastrear você.' }),
+      criarInterruptor('a247-cookies-analytics', 'Análise de visitas', 'Google Analytics: mostra como o site é usado, de forma agregada, para melhorarmos as páginas.', Boolean(escolhaAtual && escolhaAtual.analytics)),
+      criarInterruptor('a247-cookies-marketing', 'Marketing e anúncios', 'Google Ads e Meta Pixel: medem anúncios e conversões. RD Station: relaciona o contato ao anúncio de origem quando você preenche um formulário.', Boolean(escolhaAtual && escolhaAtual.marketing))
     ]);
 
     const aceitar = criarElemento('button', { type: 'button', class: 'a247-cookies__btn s-btn s-btn--contorno', 'data-acao': 'aceitar', texto: 'Aceitar todos' });
@@ -223,6 +254,8 @@
     const salvar = criarElemento('button', { type: 'button', class: 'a247-cookies__btn a247-cookies__btn--salvar s-btn s-btn--primario', 'data-acao': 'salvar', hidden: '', texto: 'Salvar preferências' });
     const acoes = criarElemento('div', { class: 'a247-cookies__acoes' }, [aceitar, recusar, ajustar, salvar]);
 
+    const corpo = criarElemento('div', { class: 'a247-cookies__corpo' }, [titulo, texto, categorias, detalhes, preferencias]);
+
     const el = criarElemento('section', {
       class: 'a247-cookies',
       role: 'dialog',
@@ -230,7 +263,7 @@
       'aria-labelledby': 'a247-cookies-titulo',
       'aria-describedby': 'a247-cookies-texto',
       tabindex: '-1'
-    }, [titulo, texto, preferencias, acoes]);
+    }, [corpo, acoes]);
 
     el.addEventListener('click', function (ev) {
       const botao = ev.target.closest('button[data-acao]');
@@ -238,7 +271,14 @@
       tratarAcao(botao.getAttribute('data-acao'));
     });
     el.addEventListener('keydown', function (ev) {
-      if (ev.key === 'Escape' && escolhaAtual) { ev.preventDefault(); fecharBanner(); }
+      if (ev.key !== 'Escape') return;
+      if (modoPreferencias) {
+        ev.preventDefault();
+        alternarPreferencias(false);
+        banner.querySelector('[data-acao="preferencias"]').focus();
+        return;
+      }
+      if (escolhaAtual) { ev.preventDefault(); fecharBanner(); }
     });
     return el;
   }
@@ -246,6 +286,8 @@
   function alternarPreferencias(abrir) {
     modoPreferencias = abrir;
     banner.querySelector('.a247-cookies__preferencias').hidden = !abrir;
+    banner.querySelector('.a247-cookies__categorias').hidden = abrir;
+    banner.querySelector('.a247-cookies__detalhes').hidden = abrir;
     banner.querySelector('[data-acao="salvar"]').hidden = !abrir;
     banner.querySelector('[data-acao="preferencias"]').setAttribute('aria-expanded', String(abrir));
     publicarAltura();
