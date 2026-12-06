@@ -65,6 +65,7 @@ body > footer {
 }
 
 .a247-painel {
+  color-scheme: light;
   --a247-fundo: var(--cartao-claro, rgb(255 255 255));
   --a247-texto: var(--tinta, rgb(10 10 10));
   --a247-texto-2: rgb(10 10 10 / 0.72);
@@ -100,8 +101,7 @@ body > footer {
 }
 
 .a247-painel:focus-visible {
-  outline: 2px solid var(--a247-destaque);
-  outline-offset: -4px;
+  outline: none;
 }
 
 .a247-painel__titulo {
