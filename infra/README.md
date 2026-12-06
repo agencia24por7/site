@@ -8,7 +8,7 @@ Projeto Google Cloud `agencia-24-7` (organização `agencia24por7.com`). Estado 
 |---|---|
 | `apis.tf` | APIs do projeto (Firebase, Hosting, Functions, Cloud Run, Artifact Registry, Cloud Build, IAM, Credenciais IAM, STS, Analytics Admin e Data) |
 | `hosting.tf` | Projeto Firebase, site do Hosting `agencia-24-7`, domínios `agencia24por7.com` (redireciona) e `www.agencia24por7.com`, app web "Agência 24/7 - Landing Page" |
-| `github.tf` | Conta de serviço `github-deploy` e seus 9 papéis, e o Workload Identity (pool e provedor `github`, só o repositório `agencia24por7/site` na `main`) para o deploy sem chave JSON |
+| `github.tf` | Conta de serviço `github-deploy` e seus 9 papéis, e o Workload Identity (pool e provedor `github`, só o repositório `agencia24por7/site`, na `main` e no ambiente `production`) para o deploy sem chave JSON |
 
 Tudo o que já existia foi trazido com blocos `import`, sem recriar nada. O primeiro `apply` (06/12/2026): 27 importados, 4 criados (pool, provedor, vínculo de identidade e a API `sts`), 0 alterados e 0 destruídos.
 
@@ -43,3 +43,8 @@ Leia o `plan` antes de aplicar. Os blocos `import` podem ficar: depois do primei
 3. Rode o deploy uma vez e confira. Só então apague o secret `FIREBASE_SERVICE_ACCOUNT` e a chave JSON da conta `github-deploy`.
 
 O `pr-check.yml` (preview de PR) continua com a chave, porque o provedor só aceita a `main`.
+
+## Revisão de segurança (06/12/2026)
+
+- Os 9 papéis da conta `github-deploy` são os que já existiam em produção (trazidos por `import`, sem ampliar). Reduzir depois da migração para o Workload Identity: tirar `cloudfunctions.developer` (o `admin` já cobre), limitar `iam.serviceAccountUser` e `run.admin` à conta de execução das functions e criar para elas uma conta própria de menor privilégio.
+- O provedor do Workload Identity só confia no repositório, na `main` e no ambiente `production`.
