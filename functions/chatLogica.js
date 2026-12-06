@@ -9,6 +9,8 @@ const ORIGENS_PERMITIDAS = [
 const MAX_MENSAGEM = 1000;
 const MAX_RESPOSTAS = 3;
 const MAX_TEXTO_RESPOSTA = 1500;
+const MAX_OPCOES = 4;
+const MAX_TEXTO_OPCAO = 40;
 
 function texto(valor, max) {
   return String(valor == null ? "" : valor)
@@ -76,4 +78,13 @@ function extrairRespostas(resposta) {
     .slice(0, MAX_RESPOSTAS);
 }
 
-module.exports = { ORIGENS_PERMITIDAS, validarPedido, criarLimitador, extrairRespostas, origemPermitida, telefoneValido };
+function extrairOpcoes(resposta) {
+  const lista = resposta && Array.isArray(resposta.opcoes) ? resposta.opcoes : [];
+  return lista
+    .filter((item) => typeof item === "string")
+    .map((item) => item.trim().slice(0, MAX_TEXTO_OPCAO))
+    .filter(Boolean)
+    .slice(0, MAX_OPCOES);
+}
+
+module.exports = { ORIGENS_PERMITIDAS, validarPedido, criarLimitador, extrairRespostas, extrairOpcoes, origemPermitida, telefoneValido };

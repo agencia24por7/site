@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const { validarPedido, criarLimitador, extrairRespostas, origemPermitida } = require('../functions/chatLogica.js');
+const { validarPedido, criarLimitador, extrairRespostas, extrairOpcoes, origemPermitida } = require('../functions/chatLogica.js');
 
 const base = {
   sessao: '123e4567-e89b-42d3-a456-426614174000',
@@ -55,6 +55,13 @@ test('respostas do n8n são filtradas, cortadas e limitadas a três', () => {
   assert.deepEqual(extrairRespostas({ respostas: ['a', ' ', 3, 'b', 'c', 'd'] }), ['a', 'b', 'c']);
   assert.equal(extrairRespostas({ respostas: ['y'.repeat(4000)] })[0].length, 1500);
   assert.deepEqual(extrairRespostas(null), []);
+});
+
+test('opções de horário são filtradas, cortadas e limitadas a quatro', () => {
+  assert.deepEqual(extrairOpcoes({ opcoes: ['Segunda, 07/12 às 10h', ' ', 3, 'b', 'c', 'd', 'e'] }), ['Segunda, 07/12 às 10h', 'b', 'c', 'd']);
+  assert.equal(extrairOpcoes({ opcoes: ['y'.repeat(200)] })[0].length, 40);
+  assert.deepEqual(extrairOpcoes({}), []);
+  assert.deepEqual(extrairOpcoes(null), []);
 });
 
 test('só as origens do site são aceitas', () => {

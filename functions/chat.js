@@ -1,6 +1,6 @@
 const { onRequest } = require("firebase-functions/v2/https");
 const { defineString } = require("firebase-functions/params");
-const { validarPedido, criarLimitador, extrairRespostas, origemPermitida } = require("./chatLogica");
+const { validarPedido, criarLimitador, extrairRespostas, extrairOpcoes, origemPermitida } = require("./chatLogica");
 
 const SDR_CHAT_URL = defineString("SDR_CHAT_URL", { default: "" });
 const SDR_CHAT_SEGREDO = defineString("SDR_CHAT_SEGREDO", { default: "" });
@@ -56,7 +56,7 @@ exports.chat = onRequest({ region: "us-central1", timeoutSeconds: 60, maxInstanc
     const dados = await resposta.json();
     const respostas = extrairRespostas(dados);
     if (!respostas.length) return responder(res, 502, { ok: false, erro: "indisponivel" });
-    return responder(res, 200, { ok: true, respostas });
+    return responder(res, 200, { ok: true, respostas, opcoes: extrairOpcoes(dados) });
   } catch (erro) {
     console.error("chat: falha ao falar com o n8n", erro && erro.name);
     return responder(res, 502, { ok: false, erro: "indisponivel" });

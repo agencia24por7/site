@@ -202,6 +202,33 @@
   color: var(--a247-fundo);
 }
 
+.a247-chatbox__opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-self: flex-start;
+  max-width: 100%;
+}
+
+.a247-chatbox__opcao {
+  padding: 9px 14px;
+  border: 1px solid var(--a247-texto);
+  border-radius: 999px;
+  background: var(--a247-fundo);
+  color: var(--a247-texto);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.a247-chatbox__opcao:hover,
+.a247-chatbox__opcao:focus-visible {
+  background: var(--a247-texto);
+  color: var(--a247-fundo);
+}
+
 .a247-chatbox__status {
   margin: 0;
   padding: 0 20px 8px;
