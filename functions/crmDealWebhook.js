@@ -1,6 +1,7 @@
 const { onRequest } = require("firebase-functions/v2/https");
 const { defineString } = require("firebase-functions/params");
 const crypto = require("crypto");
+const { dealTemConsentimentoMarketing } = require("./consentimento");
 
 const RD_CRM_TOKEN = defineString("RD_CRM_TOKEN", { default: "" });
 const CRM_WEBHOOK_SECRET = defineString("CRM_WEBHOOK_SECRET", { default: "" });
@@ -225,6 +226,12 @@ exports.crmDealWebhook = onRequest({ region: "us-central1" }, async (req, res) =
 
     if (!gclid && !fbclid && !email && !telefone) {
       console.warn(`Deal ${dealId} ganho mas sem origem nem contato. Payload do deal:`, JSON.stringify(deal).slice(0, 2000));
+    }
+
+    if (!dealTemConsentimentoMarketing(deal)) {
+      console.log(`Deal ${dealId} sem a tag consentimento-marketing — Google Ads e Meta não recebem a conversão.`);
+      res.status(200).json({ ok: true, ignored: "sem_consentimento_marketing", dealId });
+      return;
     }
 
     const resultados = await Promise.allSettled([
