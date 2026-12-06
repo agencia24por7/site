@@ -168,7 +168,7 @@ exports.submitLead = onRequest({ cors: true, region: "us-central1" }, async (req
     return;
   }
 
-  const { nome, email, telefone, mensagem, eventId, fbc, fbp, gclid, fbclid, utm_source, utm_medium, utm_campaign, utm_content, utm_term } = req.body || {};
+  const { nome, email, telefone, mensagem, eventId, marketingConsent, fbc, fbp, gclid, fbclid, utm_source, utm_medium, utm_campaign, utm_content, utm_term } = req.body || {};
 
   if (!email && !telefone) {
     res.status(400).json({ ok: false, error: "informe ao menos e-mail ou telefone" });
@@ -184,7 +184,9 @@ exports.submitLead = onRequest({ cors: true, region: "us-central1" }, async (req
   const finalFbc = fbc || (fbclid ? `fb.1.${Math.floor(Date.now() / 1000)}.${fbclid}` : undefined);
 
   const results = await Promise.allSettled([
-    sendMetaConversion({ nome, email, telefone, eventId: finalEventId, eventSourceUrl, clientIp, userAgent, fbc: finalFbc, fbp }),
+    marketingConsent === true
+      ? sendMetaConversion({ nome, email, telefone, eventId: finalEventId, eventSourceUrl, clientIp, userAgent, fbc: finalFbc, fbp })
+      : Promise.resolve(),
     sendToRDStation({ nome, email, telefone, mensagem, gclid, fbclid, utm_source, utm_medium, utm_campaign, utm_content, utm_term }),
     sendEmailNotification({ nome, email, telefone, mensagem }),
   ]);

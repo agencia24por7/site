@@ -50,61 +50,9 @@ body { margin: 0; background: var(--fundo); color: var(--texto); font-family: va
   html{scroll-behavior:auto}
 }
 </style>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-HCG53EWM1E');
-  gtag('config', 'AW-18456597202');
-</script>
-
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1842425873858751');
-fbq('track', 'PageView');
-</script>
-
-<script>
-
-(function(){
-  var loaded = false;
-  function loadTrackers(){
-    if(loaded) return; loaded = true;
-    
-    var g = document.createElement('script');
-    g.src = 'https://www.googletagmanager.com/gtag/js?id=G-HCG53EWM1E';
-    g.async = true;
-    document.head.appendChild(g);
-    
-    var f = document.createElement('script');
-    f.src = 'https://connect.facebook.net/en_US/fbevents.js';
-    f.async = true;
-    document.head.appendChild(f);
-    
-    var r = document.createElement('script');
-    r.src = 'https://d335luupugsy2.cloudfront.net/js/loader-scripts/b0f17603-1ff4-4a81-a38c-b41a90aba0b5-loader.js';
-    r.async = true;
-    document.head.appendChild(r);
-  }
-  
-  ['pointerdown','keydown','scroll'].forEach(function(evt){
-    addEventListener(evt, loadTrackers, {once:true, passive:true});
-  });
-  
-  addEventListener('load', function(){
-    if('requestIdleCallback' in window){
-      requestIdleCallback(loadTrackers, {timeout:2000});
-    } else {
-      setTimeout(loadTrackers, 2000);
-    }
-  });
-})();
-</script>
+<script src="/assets/js/consentimento.js"></script>
+<link rel="stylesheet" href="/assets/css/consentimento.css">
+<link rel="stylesheet" href="/assets/css/contato-flutuante.css">
 </head>
 <body class="pagina-mapa">
 <noscript><img height="1" width="1" hidden alt="" src="https://www.facebook.com/tr?id=1842425873858751&ev=PageView&noscript=1"></noscript>
@@ -221,6 +169,7 @@ fbq('track', 'PageView');
         <li><a id="privacidade-link" href="/privacidade">Política de privacidade</a></li>
         <li><a href="/exclusao-de-dados">Exclusão de dados</a></li>
         <li><a href="/mapa-do-site">Mapa do site</a></li>
+        <li><a href="/privacidade#cookies" data-a247-preferencias>Preferências de cookies</a></li>
       </ul>
     </div>
   </div>
@@ -229,5 +178,6 @@ fbq('track', 'PageView');
 <script src="/assets/js/erros.js"></script>
 <script src="/assets/js/abas.js"></script>
 <script src="/assets/js/nav.js"></script>
+<script src="/assets/js/contato-flutuante.js"></script>
 </body>
 </html>
