@@ -12,17 +12,11 @@ Relatório completo em `docs/ux-audit/README.md`, com tabela de achados (A/B/C) 
 
 ## Pendências legais
 
-### Banner de cookies (PR separado)
+### Consentimento de cookies (resolvido)
 
-Os seguintes scripts de rastreamento disparam **antes de qualquer consentimento do visitante**:
+O aceite de cookies segue o Consent Mode v2 e vive em `assets/js/consentimento.js` e `assets/css/consentimento.css`, incluídos em todas as páginas HTML. GA4 (`G-HCG53EWM1E`), Google Ads (`AW-18456597202`), Meta Pixel (`1842425873858751`) e RD Station só carregam depois do aceite da categoria correspondente (análise ou marketing). A escolha fica em `localStorage` (`a247-consentimento`, 12 meses) e é reaberta pelo link "Preferências de cookies" do rodapé. A API de Conversões da Meta (`functions/index.js`) só recebe dados quando o formulário envia `marketingConsent: true`.
 
-| Script | ID | Onde |
-|--------|----|------|
-| Google Analytics 4 (gtag.js) | `G-HCG53EWM1E` | `<head>`, carrega incondicionalmente |
-| Google Ads | `AW-18456597202` | Mesma tag gtag.js + conversion no formulário |
-| Meta Pixel | `1842425873858751` | `<head>`, dispara `PageView` ao carregar e `Lead` no formulário |
-
-**Ação necessária:** implementar banner de cookies com opt-in que condicione o carregamento desses scripts ao aceite. A Política de Privacidade (`/privacidade`, seção 08) já menciona cookies mas não há mecanismo de consentimento prévio.
+Ao criar uma página nova, inclua `consentimento.css`, `contato-flutuante.css`, `consentimento.js` (no `<head>`) e `contato-flutuante.js` (antes de `</body>`), e o link `data-a247-preferencias` no rodapé.
 
 ### Razão social, CNPJ e endereço
 

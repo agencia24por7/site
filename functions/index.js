@@ -17,6 +17,7 @@
 const { onRequest } = require("firebase-functions/v2/https");
 const { defineString } = require("firebase-functions/params");
 const crypto = require("crypto");
+const { tagsRdStation, validarCorpoDoPainel } = require("./consentimento");
 
 exports.crmDealWebhook = require("./crmDealWebhook").crmDealWebhook;
 
@@ -99,7 +100,7 @@ async function sendMetaConversion({ nome, email, telefone, eventId, eventSourceU
   }
 }
 
-async function sendToRDStation({ nome, email, telefone, mensagem, gclid, fbclid, utm_source, utm_medium, utm_campaign, utm_content, utm_term }) {
+async function sendToRDStation({ nome, email, telefone, mensagem, marketingConsent, gclid, fbclid, utm_source, utm_medium, utm_campaign, utm_content, utm_term }) {
   const token = RD_STATION_TOKEN.value();
   if (!token) {
     console.log("RD_STATION_TOKEN não configurado — pulando envio ao RD Station.");
@@ -107,11 +108,7 @@ async function sendToRDStation({ nome, email, telefone, mensagem, gclid, fbclid,
   }
   // API clássica de conversões do RD Station Marketing (token público, plano gratuito).
   // Confirmado funcionando em 17/09/2026 via teste manual (curl).
-  const tags = ["site-agencia247", "formulario-contato"];
-  if (gclid) tags.push(`gclid:${gclid}`);
-  if (fbclid) tags.push(`fbclid:${fbclid}`);
-  if (utm_content) tags.push(`utm_content:${utm_content}`);
-  if (utm_term) tags.push(`utm_term:${utm_term}`);
+  const tags = tagsRdStation({ gclid, fbclid, utm_content, utm_term, marketingConsent });
 
   const payload = {
     token_rdstation: token,
@@ -168,7 +165,13 @@ exports.submitLead = onRequest({ cors: true, region: "us-central1" }, async (req
     return;
   }
 
-  const { nome, email, telefone, mensagem, eventId, fbc, fbp, gclid, fbclid, utm_source, utm_medium, utm_campaign, utm_content, utm_term } = req.body || {};
+  const { nome, email, telefone, mensagem, eventId, marketingConsent, fbc, fbp, gclid, fbclid, utm_source, utm_medium, utm_campaign, utm_content, utm_term } = req.body || {};
+
+  const rejeitado = validarCorpoDoPainel(req.body);
+  if (rejeitado) {
+    res.status(400).json({ ok: false, error: rejeitado });
+    return;
+  }
 
   if (!email && !telefone) {
     res.status(400).json({ ok: false, error: "informe ao menos e-mail ou telefone" });
@@ -184,8 +187,10 @@ exports.submitLead = onRequest({ cors: true, region: "us-central1" }, async (req
   const finalFbc = fbc || (fbclid ? `fb.1.${Math.floor(Date.now() / 1000)}.${fbclid}` : undefined);
 
   const results = await Promise.allSettled([
-    sendMetaConversion({ nome, email, telefone, eventId: finalEventId, eventSourceUrl, clientIp, userAgent, fbc: finalFbc, fbp }),
-    sendToRDStation({ nome, email, telefone, mensagem, gclid, fbclid, utm_source, utm_medium, utm_campaign, utm_content, utm_term }),
+    marketingConsent === true
+      ? sendMetaConversion({ nome, email, telefone, eventId: finalEventId, eventSourceUrl, clientIp, userAgent, fbc: finalFbc, fbp })
+      : Promise.resolve(),
+    sendToRDStation({ nome, email, telefone, mensagem, marketingConsent, gclid, fbclid, utm_source, utm_medium, utm_campaign, utm_content, utm_term }),
     sendEmailNotification({ nome, email, telefone, mensagem }),
   ]);
 
