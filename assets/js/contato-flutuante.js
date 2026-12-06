@@ -198,7 +198,7 @@
       el('input', { type: 'text', id: 'a247-site', name: 'site', tabindex: '-1', autocomplete: 'off' })
     ]);
 
-    const enviar = el('button', { type: 'submit', class: 'a247-painel__enviar', texto: 'Quero conversar' });
+    const enviar = el('button', { type: 'submit', class: 'a247-painel__enviar s-btn s-btn--primario', texto: 'Quero conversar' });
     const status = el('p', { class: 'a247-painel__status', role: 'status', 'aria-live': 'polite' });
 
     formulario = el('form', { class: 'a247-painel__form', novalidate: '' }, [
@@ -214,27 +214,30 @@
 
     const sucesso = el('div', { class: 'a247-painel__sucesso', role: 'status', hidden: '' }, [
       el('p', { class: 'a247-painel__sucesso-texto', texto: 'Recebemos seu contato. Uma pessoa do time responde em horário comercial.' }),
-      el('a', { class: 'a247-painel__zap', href: montarLinkWhatsApp(origem, location.pathname), target: '_blank', rel: 'noopener', texto: 'Adiantar pelo WhatsApp' })
+      el('a', { class: 'a247-painel__zap s-btn s-btn--contorno', href: montarLinkWhatsApp(origem, location.pathname), target: '_blank', rel: 'noopener', texto: 'Adiantar pelo WhatsApp' })
     ]);
 
     const fechar = el('button', { type: 'button', class: 'a247-painel__fechar', 'aria-label': 'Fechar painel de contato', texto: '×' });
     const raiz = el('section', {
       class: 'a247-painel',
       role: 'dialog',
-      'aria-modal': 'false',
+      'aria-modal': 'true',
       'aria-labelledby': 'a247-painel-titulo',
+      'aria-describedby': 'a247-painel-apoio',
       tabindex: '-1',
       hidden: ''
     }, [
       fechar,
       el('h2', { class: 'a247-painel__titulo', id: 'a247-painel-titulo', texto: 'Vamos conversar?' }),
-      el('p', { class: 'a247-painel__apoio', texto: 'Deixe seu contato e a gente responde em horário comercial.' }),
+      el('p', { class: 'a247-painel__apoio', id: 'a247-painel-apoio', texto: 'Deixe seu contato e a gente responde em horário comercial.' }),
       formulario,
       sucesso
     ]);
 
     document.addEventListener('keydown', function (ev) {
-      if (ev.key === 'Escape' && aberto) fecharPainel();
+      if (!aberto) return;
+      if (ev.key === 'Escape') fecharPainel();
+      else if (ev.key === 'Tab') prenderTab(ev);
     });
     fechar.addEventListener('click', fecharPainel);
     raiz.addEventListener('keydown', function (ev) {
@@ -243,6 +246,31 @@
     telefone.addEventListener('input', function () { telefone.value = mascararTelefone(telefone.value); });
     formulario.addEventListener('submit', tratarEnvio);
     return raiz;
+  }
+
+  function focaveis() {
+    return Array.prototype.filter.call(
+      painel.querySelectorAll('a[href], button, input, select, textarea'),
+      function (item) { return !item.disabled && item.tabIndex >= 0 && item.offsetParent !== null; }
+    );
+  }
+
+  function prenderTab(ev) {
+    const itens = focaveis();
+    if (!itens.length) return;
+    const primeiro = itens[0];
+    const ultimo = itens[itens.length - 1];
+    const atual = document.activeElement;
+    if (!painel.contains(atual)) {
+      ev.preventDefault();
+      (ev.shiftKey ? ultimo : primeiro).focus();
+    } else if (ev.shiftKey && (atual === primeiro || atual === painel)) {
+      ev.preventDefault();
+      ultimo.focus();
+    } else if (!ev.shiftKey && atual === ultimo) {
+      ev.preventDefault();
+      primeiro.focus();
+    }
   }
 
   function lerFormulario() {
@@ -370,7 +398,7 @@
     aberto = true;
     document.documentElement.classList.add('a247-painel-aberto');
     if (porAcaoDoUsuario === true) painel.focus({ preventScroll: true });
-    else anunciar('Painel de contato aberto no fim da página. Pressione Esc para fechar.');
+    else anunciar('Painel de contato aberto. Pressione Esc para fechar.');
   }
 
   function fecharPainel() {
@@ -402,6 +430,10 @@
     document.body.appendChild(link);
   }
 
+  function alvoDoGatilho() {
+    return document.getElementById('como-funciona') || criarSentinela();
+  }
+
   function criarSentinela() {
     const sentinela = el('div', { class: 'a247-sentinela', 'aria-hidden': 'true' });
     const rodape = document.querySelector('footer');
@@ -412,7 +444,7 @@
 
   function observarFimDaPagina() {
     if (!('IntersectionObserver' in window) || jaVisto()) return;
-    const sentinela = criarSentinela();
+    const sentinela = alvoDoGatilho();
     let rolou = window.scrollY > 0;
     let agendado = false;
     function chegouAoFim() {
