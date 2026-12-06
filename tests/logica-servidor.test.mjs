@@ -40,3 +40,9 @@ test('painel: honeypot e consentimento de contato são exigidos; outras origens 
   assert.equal(validarCorpoDoPainel({ nome: 'x', email: 'a@b.co' }), null);
   assert.equal(validarCorpoDoPainel(undefined), null);
 });
+
+test('chat do site exige o consentimento de contato como o painel', () => {
+  assert.equal(validarCorpoDoPainel({ origem: 'chat-do-site', consentimentoContato: true }), null);
+  assert.equal(validarCorpoDoPainel({ origem: 'chat-do-site' }), 'consentimento_contato_obrigatorio');
+  assert.equal(validarCorpoDoPainel({ origem: 'chat-do-site', consentimentoContato: true, site: 'robo' }), 'spam');
+});

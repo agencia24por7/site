@@ -45,16 +45,20 @@ jobs:
         run: |
           node --check index.js
           node --check crmDealWebhook.js
+          node --check chat.js
+          node --check chatLogica.js
 
       - name: Gera functions/.env a partir do secret
         env:
           FUNCTIONS_ENV: ${{ secrets.FUNCTIONS_ENV }}
+          SDR_CHAT_ENV: ${{ secrets.SDR_CHAT_ENV }}
         run: |
           if [ -z "$FUNCTIONS_ENV" ]; then
             echo "::error::Secret FUNCTIONS_ENV não configurado. Veja .github/workflows/README.md"
             exit 1
           fi
           printf '%s\n' "$FUNCTIONS_ENV" > functions/.env
+          if [ -n "$SDR_CHAT_ENV" ]; then printf '%s\n' "$SDR_CHAT_ENV" >> functions/.env; fi
 
       - name: Credencial do Firebase
         env:

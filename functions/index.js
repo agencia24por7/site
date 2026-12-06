@@ -20,6 +20,7 @@ const crypto = require("crypto");
 const { tagsRdStation, validarCorpoDoPainel } = require("./consentimento");
 
 exports.crmDealWebhook = require("./crmDealWebhook").crmDealWebhook;
+exports.chat = require("./chat").chat;
 
 // --- Parâmetros de configuração (definidos no deploy via --set-params ou .env) ---
 const META_PIXEL_ID = defineString("META_PIXEL_ID", { default: "1842425873858751" });
