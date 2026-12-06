@@ -27,7 +27,8 @@
       { "source": "/credaz/privacidade.html", "destination": "https://www.credaz.com.br/privacidade.html", "type": 301 }
     ],
     "rewrites": [
-      { "source": "/erro", "function": "erro" }
+      { "source": "/erro", "function": "erro" },
+      { "source": "/api/chat", "function": "chat" }
     ],
     "cleanUrls": true,
     "headers": [

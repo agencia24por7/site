@@ -1,4 +1,5 @@
 const TAG_CONSENTIMENTO_MARKETING = "consentimento-marketing";
+const ORIGENS_COM_CONSENTIMENTO_DE_CONTATO = ["painel-fim-de-pagina", "chat-do-site"];
 
 function decidirEnviosDoNegocio({ gclid, fbclid, fbp }) {
   return {
@@ -21,7 +22,7 @@ function tagsRdStation({ gclid, fbclid, utm_content, utm_term, marketingConsent 
 }
 
 function validarCorpoDoPainel(corpo) {
-  if (!corpo || corpo.origem !== "painel-fim-de-pagina") return null;
+  if (!corpo || !ORIGENS_COM_CONSENTIMENTO_DE_CONTATO.includes(corpo.origem)) return null;
   if (corpo.site) return "spam";
   if (corpo.consentimentoContato !== true) return "consentimento_contato_obrigatorio";
   return null;
