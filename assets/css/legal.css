@@ -1,59 +1,169 @@
-:root{
-  --ground:#070f26; --surface:#0c1733; --rule:#1c2a4d;
-  --ink:#e8ebf5; --ink-2:#a1a8bf; --ink-3:#8790ab;
-  --blue:#1f4fff; --green:#00ff9d;
-  --gutter:clamp(20px,5vw,72px);
+.pagina-legal .legal {
+  padding-top: calc(var(--nav-faixa) + var(--esp-64));
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0; background:var(--ground); color:var(--ink);
-  font-family:"IBM Plex Sans",system-ui,-apple-system,sans-serif; font-size:16px; line-height:1.65;
-  -webkit-font-smoothing:antialiased}
-a{color:var(--green); text-underline-offset:3px}
-a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:2px solid var(--green); outline-offset:3px}
 
-header{display:flex; align-items:center; justify-content:space-between; gap:16px;
-  padding:18px var(--gutter); border-bottom:1px solid var(--rule)}
-.brand{font-family:"IBM Plex Sans",system-ui,sans-serif; font-weight:700; font-size:26px;
-  letter-spacing:-.06em; text-decoration:none; color:var(--green);
-  text-shadow:0 0 .35em rgba(0,255,157,.45)}
-.back{font-family:"IBM Plex Sans",system-ui,sans-serif; font-size:12px; letter-spacing:.1em;
-  text-transform:uppercase; color:var(--ink-2); text-decoration:none}
-.back:hover{color:var(--ink)}
+.legal__container {
+  max-width: 52rem;
+}
 
-main{max-width:760px; margin:0 auto; padding:48px var(--gutter) 72px}
-.lbl{font-family:"IBM Plex Sans",system-ui,sans-serif; font-size:11px; letter-spacing:.16em;
-  text-transform:uppercase; color:var(--ink-3); margin:0 0 10px}
-h1{font-size:clamp(28px,5vw,40px); line-height:1.15; font-weight:600; margin:0 0 14px;
-  text-wrap:balance}
-.lead{color:var(--ink-2); font-size:18px; margin:0 0 36px}
-h2{font-size:20px; font-weight:600; margin:40px 0 10px; padding-top:22px;
-  border-top:1px solid var(--rule)}
-h2 span{font-family:"IBM Plex Sans",system-ui,sans-serif; font-size:12px; color:var(--ink-3);
-  margin-right:10px; font-weight:400}
-p,li{color:var(--ink-2)}
-p{margin:0 0 14px}
-ul,ol{margin:0 0 14px; padding-left:22px}
-li{margin:6px 0}
-strong{color:var(--ink); font-weight:600}
-.note{border-left:3px solid var(--blue); background:var(--surface); padding:14px 18px;
-  margin:0 0 32px; border-radius:0 8px 8px 0}
-.note p{margin:0; color:var(--ink-2)}
+.legal__cabecalho {
+  display: grid;
+  gap: var(--esp-16);
+  padding-bottom: var(--esp-32);
+}
 
-.tbl{overflow-x:auto; margin:0 0 16px}
-table{border-collapse:collapse; width:100%; min-width:560px; font-size:15px}
-th,td{text-align:left; padding:10px 14px 10px 0; border-bottom:1px solid var(--rule);
-  vertical-align:top; color:var(--ink-2)}
-th{font-family:"IBM Plex Sans",system-ui,sans-serif; font-size:11px; letter-spacing:.12em;
-  text-transform:uppercase; color:var(--ink-3); font-weight:400}
-td:first-child{color:var(--ink); white-space:nowrap}
+.legal__rotulo {
+  margin: 0;
+  font-size: var(--t-legenda);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texto-3);
+}
 
-footer{border-top:1px solid var(--rule); padding:26px var(--gutter) 40px; display:flex;
-  flex-wrap:wrap; gap:14px 28px; align-items:center; justify-content:space-between;
-  font-family:"IBM Plex Sans",system-ui,sans-serif; font-size:11px; letter-spacing:.08em;
-  color:var(--ink-3); text-transform:uppercase}
-footer a{color:var(--ink-2); text-decoration:none}
-footer a:hover{color:var(--ink)}
-footer nav{display:flex; gap:22px; flex-wrap:wrap}
-@media (max-width:560px){td:first-child{white-space:normal}}
+.legal__titulo {
+  margin: 0;
+  max-width: 24ch;
+  text-wrap: balance;
+}
+
+.legal__apoio {
+  margin: 0;
+  max-width: 46ch;
+  color: var(--texto-2);
+}
+
+.legal__corpo {
+  font-size: var(--t-corpo);
+  line-height: 1.65;
+  letter-spacing: var(--tracking-texto);
+  color: var(--texto-2);
+}
+
+.legal__corpo h2 {
+  margin: var(--esp-48) 0 var(--esp-12);
+  padding-top: var(--esp-24);
+  border-top: var(--borda) solid var(--linha);
+  font-size: var(--t-sub);
+  font-weight: var(--peso-titulo);
+  letter-spacing: var(--tracking-sub);
+  line-height: 1.25;
+  color: var(--tinta);
+  scroll-margin-top: calc(var(--nav-faixa) + var(--esp-16));
+}
+
+.legal__corpo h2 span {
+  margin-right: var(--esp-12);
+  font-size: var(--t-legenda);
+  font-weight: 500;
+  color: var(--texto-3);
+}
+
+.legal__corpo p,
+.legal__corpo li {
+  color: var(--texto-2);
+}
+
+.legal__corpo p {
+  margin: 0 0 var(--esp-16);
+}
+
+.legal__corpo ul,
+.legal__corpo ol {
+  margin: 0 0 var(--esp-16);
+  padding-left: var(--esp-24);
+}
+
+.legal__corpo li {
+  margin: var(--esp-8) 0;
+}
+
+.legal__corpo strong {
+  font-weight: var(--peso-forte);
+  color: var(--tinta);
+}
+
+.legal__corpo a {
+  color: var(--tinta);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.legal__corpo a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.legal__corpo a:focus-visible {
+  outline: var(--foco-largura) solid var(--tinta);
+  outline-offset: var(--foco-offset);
+  border-radius: 4px;
+}
+
+.legal__corpo code {
+  padding: 0.1em 0.4em;
+  border-radius: 6px;
+  background: rgb(10 10 10 / 0.06);
+  font-size: 0.9em;
+}
+
+.legal__corpo .note {
+  margin: 0 0 var(--esp-32);
+  padding: var(--esp-16) var(--esp-24);
+  border: var(--borda) solid rgb(10 10 10 / 0.06);
+  border-radius: var(--raio-m);
+  background: var(--cartao-claro);
+}
+
+.legal__corpo .note p {
+  margin: 0;
+}
+
+.legal__corpo .tbl {
+  margin: 0 0 var(--esp-16);
+  overflow-x: auto;
+  border: var(--borda) solid rgb(10 10 10 / 0.06);
+  border-radius: var(--raio-m);
+  background: var(--cartao-claro);
+}
+
+.legal__corpo table {
+  width: 100%;
+  min-width: 34rem;
+  border-collapse: collapse;
+  font-size: var(--t-pequeno);
+}
+
+.legal__corpo th,
+.legal__corpo td {
+  padding: var(--esp-12) var(--esp-16);
+  border-bottom: var(--borda) solid var(--linha);
+  text-align: left;
+  vertical-align: top;
+  color: var(--texto-2);
+}
+
+.legal__corpo tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.legal__corpo th {
+  font-size: var(--t-legenda);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--texto-3);
+}
+
+.legal__corpo td:first-child {
+  color: var(--tinta);
+}
+
+@media (max-width: 767px) {
+  .pagina-legal .legal {
+    padding-top: calc(var(--nav-faixa) + var(--esp-24));
+  }
+
+  .legal__corpo td:first-child {
+    white-space: normal;
+  }
+}
