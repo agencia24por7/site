@@ -202,14 +202,10 @@
     return criarElemento('div', { class: 'a247-cookies__opcao' }, [input, rotulo]);
   }
 
-  function criarCategoria(nome, selo, descricao) {
-    const cabecalho = criarElemento('span', { class: 'a247-cookies__cat-topo' }, [
-      criarElemento('strong', { class: 'a247-cookies__cat-nome', texto: nome }),
-      criarElemento('span', { class: 'a247-cookies__selo', texto: selo })
-    ]);
+  function criarCategoria(nome, resumo) {
     return criarElemento('li', { class: 'a247-cookies__cat' }, [
-      cabecalho,
-      criarElemento('span', { class: 'a247-cookies__cat-desc', texto: descricao })
+      criarElemento('strong', { class: 'a247-cookies__cat-nome', texto: nome }),
+      criarElemento('span', { class: 'a247-cookies__cat-desc', texto: resumo })
     ]);
   }
 
@@ -226,27 +222,23 @@
   }
 
   function montarBanner() {
-    const titulo = criarElemento('h2', { id: 'a247-cookies-titulo', class: 'a247-cookies__titulo', texto: 'Sua privacidade, sua escolha' });
-    const link = criarElemento('a', { href: '/privacidade#cookies', class: 'a247-cookies__link', texto: 'Política de Privacidade' });
-    const texto = criarElemento('p', { id: 'a247-cookies-texto', class: 'a247-cookies__texto' }, [
-      document.createTextNode('Cookies são pequenos arquivos que o navegador guarda quando você visita um site. Usamos cookies para lembrar a sua escolha, entender como o site é usado e medir a eficácia dos nossos anúncios. Sem a sua permissão, só os essenciais ficam ativos. Detalhes na '),
-      link,
-      document.createTextNode('.')
-    ]);
+    const titulo = criarElemento('h2', { id: 'a247-cookies-titulo', class: 'a247-cookies__titulo', texto: 'Sua privacidade' });
+    const texto = criarElemento('p', { id: 'a247-cookies-texto', class: 'a247-cookies__texto', texto: 'Usamos cookies para lembrar sua escolha e medir visitas e anúncios. Sem permissão, só os essenciais.' });
 
     const categorias = criarElemento('ul', { class: 'a247-cookies__categorias', id: 'a247-cookies-categorias', 'aria-label': 'Categorias de cookies' }, [
-      criarCategoria('Essenciais', 'Sempre ativos', 'Lembram a sua escolha e mantêm o site funcionando. Não rastreiam você.'),
-      criarCategoria('Medição', 'Opcional', 'Google Analytics: ajuda a entender as visitas de forma agregada.'),
-      criarCategoria('Marketing', 'Opcional', 'Google Ads e Meta Pixel medem anúncios e conversões. O RD Station entra em ação quando você preenche um formulário.')
+      criarCategoria('Essenciais', 'sempre ativos'),
+      criarCategoria('Medição', 'Google Analytics'),
+      criarCategoria('Marketing', 'Google Ads, Meta Pixel, RD Station')
     ]);
 
     const linkPrivacidade = criarElemento('a', { href: '/privacidade#cookies', class: 'a247-cookies__link', texto: 'Política de Privacidade' });
     const detalhes = criarElemento('div', { class: 'a247-cookies__detalhes', id: 'a247-cookies-detalhes' }, [
-      criarDetalhe('Por quanto tempo a escolha fica salva', [
-        criarParagrafo(['A sua escolha fica salva no seu navegador por 12 meses. Depois disso, perguntamos de novo.'])
-      ]),
-      criarDetalhe('Como mudar a escolha depois', [
-        criarParagrafo(['Use o link “Preferências de cookies” no rodapé de qualquer página. Se você retirar um consentimento, os cookies correspondentes são apagados. Veja mais na ', linkPrivacidade, '.'])
+      criarDetalhe('Saiba mais', [
+        criarParagrafo(['Cookies são pequenos arquivos que o navegador guarda quando você visita um site.']),
+        criarParagrafo(['Essenciais: lembram a sua escolha e mantêm o site funcionando. Não rastreiam você.']),
+        criarParagrafo(['Medição: o Google Analytics ajuda a entender as visitas de forma agregada.']),
+        criarParagrafo(['Marketing: Google Ads e Meta Pixel medem anúncios e conversões. O RD Station entra em ação quando você preenche um formulário.']),
+        criarParagrafo(['A sua escolha fica salva no navegador por 12 meses. Para mudar depois, use o link “Preferências de cookies” no rodapé de qualquer página. Mais em ', linkPrivacidade, '.'])
       ])
     ]);
 
