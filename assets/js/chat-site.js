@@ -134,6 +134,11 @@
     return null;
   }
 
+  function limparListaOpcoes(lista) {
+    if (!Array.isArray(lista)) return [];
+    return lista.filter(function (item) { return typeof item === 'string' && item.trim(); }).map(function (item) { return item.trim().slice(0, 40); }).slice(0, 4);
+  }
+
   function guardarEstado(estado) {
     try {
       estado.mensagens = podarMensagens(estado.mensagens);
@@ -263,12 +268,35 @@
     return new Promise(function (resolver) { window.setTimeout(resolver, ms); });
   }
 
-  async function mostrarRespostas(respostas) {
+  function limparOpcoes() {
+    const atuais = caixa.querySelector('.a247-chatbox__opcoes');
+    if (atuais) atuais.remove();
+    estado.opcoes = [];
+  }
+
+  function mostrarOpcoes(opcoes) {
+    const lista = parte('.a247-chatbox__lista');
+    const grupo = el('div', { class: 'a247-chatbox__opcoes', role: 'group', 'aria-label': 'Horários sugeridos' });
+    opcoes.forEach(function (texto) {
+      const botao = el('button', { class: 'a247-chatbox__opcao', type: 'button', texto: texto });
+      botao.addEventListener('click', function () {
+        if (enviando) return;
+        enviarMensagem(texto);
+      });
+      grupo.appendChild(botao);
+    });
+    lista.appendChild(grupo);
+    lista.scrollTop = lista.scrollHeight;
+  }
+
+  async function mostrarRespostas(respostas, opcoes) {
     for (let i = 0; i < respostas.length; i++) {
       if (i > 0) await pausar(700);
       bolha('agente', respostas[i]);
       estado.mensagens.push({ de: 'agente', texto: respostas[i] });
     }
+    estado.opcoes = opcoes;
+    if (opcoes.length) mostrarOpcoes(opcoes);
     guardarEstado(estado);
   }
 
@@ -277,6 +305,7 @@
     enviando = true;
     const botao = parte('.a247-chatbox__enviar-mini');
     botao.disabled = true;
+    limparOpcoes();
     bolha('voce', texto);
     estado.mensagens.push({ de: 'voce', texto: texto });
     guardarEstado(estado);
@@ -299,7 +328,7 @@
         guardarEstado(estado);
         registrarLead(novoId());
       }
-      await mostrarRespostas(Array.isArray(dados.respostas) ? dados.respostas : []);
+      await mostrarRespostas(Array.isArray(dados.respostas) ? dados.respostas : [], limparListaOpcoes(dados.opcoes));
       return true;
     } catch {
       status('Não consegui responder agora.', true);
@@ -373,6 +402,8 @@
   function restaurarConversa() {
     mostrarConversa();
     estado.mensagens.forEach(function (item) { bolha(item.de === 'voce' ? 'voce' : 'agente', item.texto); });
+    const opcoes = limparListaOpcoes(estado.opcoes);
+    if (opcoes.length) mostrarOpcoes(opcoes);
   }
 
   function abrirChat() {
