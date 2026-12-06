@@ -159,3 +159,9 @@ venv/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+
+# Terraform
+infra/.terraform/
+infra/tfplan
+infra/*.tfstate
+infra/*.tfstate.*
