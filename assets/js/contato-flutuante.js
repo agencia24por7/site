@@ -233,7 +233,6 @@
       el('figure', { class: 'a247-painel__midia' }, [
         el('img', { class: 'a247-painel__foto', src: '/assets/fotos/02-especialista-laptop.webp', width: '1289', height: '1600', alt: 'Profissional trabalhando no notebook diante de uma janela com vista da cidade', decoding: 'async' }),
         el('figcaption', { class: 'a247-painel__legenda' }, [
-          el('span', { class: 'a247-painel__selo', texto: 'Agência 24/7' }),
           el('span', { class: 'a247-painel__frase', texto: 'O futuro não espera. Ele se constrói.' })
         ])
       ]),

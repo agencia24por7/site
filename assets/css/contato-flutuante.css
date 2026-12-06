@@ -78,7 +78,7 @@ body > footer {
   inset: 0;
   box-sizing: border-box;
   display: grid;
-  grid-template-rows: 160px auto;
+  grid-template-rows: 100px auto;
   width: min(480px, calc(100vw - 32px));
   height: fit-content;
   max-height: calc(100dvh - 32px);
@@ -109,7 +109,7 @@ body > footer {
 .a247-painel__midia {
   position: relative;
   margin: 0;
-  min-height: 160px;
+  min-height: 100px;
   overflow: hidden;
   background: rgb(8 28 36);
 }
@@ -135,28 +135,14 @@ body > footer {
   position: absolute;
   z-index: 1;
   right: 20px;
-  bottom: 16px;
+  bottom: 12px;
   left: 20px;
   display: grid;
-  gap: 6px;
   color: rgb(255 255 255);
 }
 
-.a247-painel__selo {
-  justify-self: start;
-  padding: 3px 10px;
-  border: 1px solid rgb(139 255 169 / 0.7);
-  border-radius: 999px;
-  background: rgb(4 20 26 / 0.55);
-  color: rgb(139 255 169);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
 .a247-painel__frase {
-  font-size: 1.0625rem;
+  font-size: 1rem;
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.25;
@@ -342,42 +328,97 @@ body > footer {
   }
 
   .a247-painel {
-    grid-template-columns: 1fr 1.1fr;
+    grid-template-columns: 0.95fr 1.5fr;
     grid-template-rows: auto;
-    width: min(960px, calc(100vw - 64px));
-    min-height: min(640px, calc(100dvh - 32px));
+    width: min(1000px, calc(100vw - 64px));
+    min-height: 300px;
     overflow: hidden;
   }
 
   .a247-painel__conteudo {
     max-height: calc(100dvh - 32px);
     overflow-y: auto;
-    padding: 56px 48px 40px;
+    padding: 24px 32px 20px;
   }
 
   .a247-painel__titulo {
-    font-size: 2rem;
+    margin: 0 0 4px;
+    font-size: 1.1875rem;
   }
 
   .a247-painel__apoio {
-    margin-bottom: 24px;
-    font-size: 1.0625rem;
+    margin-bottom: 14px;
+    font-size: 0.9375rem;
+  }
+
+  .a247-painel__form {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 16px;
+  }
+
+  .a247-painel__form > :nth-child(n + 5) {
+    grid-column: 1 / -1;
+  }
+
+  .a247-painel__campo {
+    gap: 3px;
+  }
+
+  .a247-painel__rotulo {
+    font-size: 0.8125rem;
+  }
+
+  .a247-painel__controle {
+    min-height: 40px;
+    font-size: 1rem;
+  }
+
+  .a247-painel__status {
+    min-height: 0;
   }
 
   .a247-painel__legenda {
-    right: 32px;
-    bottom: 32px;
-    left: 32px;
-    gap: 12px;
+    right: 24px;
+    bottom: 24px;
+    left: 24px;
   }
 
   .a247-painel__frase {
-    font-size: 1.625rem;
+    font-size: 1.125rem;
     line-height: 1.2;
   }
 
   .a247-painel__midia::after {
     background: linear-gradient(180deg, rgb(4 20 26 / 0.1) 0%, rgb(4 20 26 / 0.15) 45%, rgb(4 20 26 / 0.88) 100%);
+  }
+}
+
+@media (max-width: 767px) {
+  .a247-painel__conteudo {
+    padding: 16px 20px 20px;
+  }
+
+  .a247-painel__titulo {
+    font-size: 1.25rem;
+  }
+
+  .a247-painel__apoio {
+    margin-bottom: 12px;
+  }
+
+  .a247-painel__form {
+    gap: 8px;
+  }
+
+  .a247-painel__status {
+    min-height: 0;
+  }
+
+  .a247-painel__fechar {
+    top: 8px;
+    right: 8px;
+    width: 44px;
+    height: 44px;
   }
 }
 
