@@ -156,6 +156,8 @@
     return el('div', { class: 'a247-painel__campo' }, filhos);
   }
 
+  const TEXTO_ENVIAR = 'Quero investir no meu futuro digital';
+
   const origem = capturarOrigem();
   let painel = null;
   let formulario = null;
@@ -198,7 +200,7 @@
       el('input', { type: 'text', id: 'a247-site', name: 'site', tabindex: '-1', autocomplete: 'off' })
     ]);
 
-    const enviar = el('button', { type: 'submit', class: 'a247-painel__enviar s-btn s-btn--primario', texto: 'Quero conversar' });
+    const enviar = el('button', { type: 'submit', class: 'a247-painel__enviar s-btn s-btn--primario', texto: TEXTO_ENVIAR });
     const status = el('p', { class: 'a247-painel__status', role: 'status', 'aria-live': 'polite' });
 
     formulario = el('form', { class: 'a247-painel__form', novalidate: '' }, [
@@ -228,10 +230,19 @@
       hidden: ''
     }, [
       fechar,
-      el('h2', { class: 'a247-painel__titulo', id: 'a247-painel-titulo', texto: 'Vamos conversar?' }),
-      el('p', { class: 'a247-painel__apoio', id: 'a247-painel-apoio', texto: 'Deixe seu contato e a gente responde em horário comercial.' }),
-      formulario,
-      sucesso
+      el('figure', { class: 'a247-painel__midia' }, [
+        el('img', { class: 'a247-painel__foto', src: '/assets/fotos/02-especialista-laptop.webp', width: '1289', height: '1600', alt: 'Profissional trabalhando no notebook diante de uma janela com vista da cidade', decoding: 'async' }),
+        el('figcaption', { class: 'a247-painel__legenda' }, [
+          el('span', { class: 'a247-painel__selo', texto: 'Agência 24/7' }),
+          el('span', { class: 'a247-painel__frase', texto: 'O futuro não espera. Ele se constrói.' })
+        ])
+      ]),
+      el('div', { class: 'a247-painel__conteudo' }, [
+        el('h2', { class: 'a247-painel__titulo', id: 'a247-painel-titulo', texto: 'O futuro digital do seu negócio começa com uma decisão.' }),
+        el('p', { class: 'a247-painel__apoio', id: 'a247-painel-apoio', texto: 'Estratégia, tecnologia e especialistas cuidando de cada real investido.' }),
+        formulario,
+        sucesso
+      ])
     ]);
 
     document.addEventListener('keydown', function (ev) {
@@ -364,7 +375,7 @@
       })
       .finally(function () {
         botao.disabled = false;
-        botao.textContent = 'Quero conversar';
+        botao.textContent = TEXTO_ENVIAR;
       });
   }
 
