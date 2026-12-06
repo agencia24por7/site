@@ -1,7 +1,7 @@
 const { onRequest } = require("firebase-functions/v2/https");
 const { defineString } = require("firebase-functions/params");
 const crypto = require("crypto");
-const { dealTemConsentimentoMarketing } = require("./consentimento");
+const { decidirEnviosDoNegocio } = require("./consentimento");
 
 const RD_CRM_TOKEN = defineString("RD_CRM_TOKEN", { default: "" });
 const CRM_WEBHOOK_SECRET = defineString("CRM_WEBHOOK_SECRET", { default: "" });
@@ -228,15 +228,11 @@ exports.crmDealWebhook = onRequest({ region: "us-central1" }, async (req, res) =
       console.warn(`Deal ${dealId} ganho mas sem origem nem contato. Payload do deal:`, JSON.stringify(deal).slice(0, 2000));
     }
 
-    if (!dealTemConsentimentoMarketing(deal)) {
-      console.log(`Deal ${dealId} sem a tag consentimento-marketing — Google Ads e Meta não recebem a conversão.`);
-      res.status(200).json({ ok: true, ignored: "sem_consentimento_marketing", dealId });
-      return;
-    }
-
+    const envios = decidirEnviosDoNegocio({ gclid, fbclid, fbp });
+    if (!envios.meta) console.log(`Deal ${dealId} ${envios.motivoMeta} (sem fbclid nem fbp) — Purchase não enviado ao Meta.`);
     const resultados = await Promise.allSettled([
       uploadGoogleAdsConversion({ gclid, valor, quandoFechou, dealId }),
-      sendMetaPurchase({ fbclid, fbp, email, telefone, nome, valor, quandoFechou, dealId }),
+      envios.meta ? sendMetaPurchase({ fbclid, fbp, email, telefone, nome, valor, quandoFechou, dealId }) : Promise.resolve(),
     ]);
     resultados.forEach((r) => {
       if (r.status === "rejected") console.error(`Deal ${dealId}:`, r.reason);

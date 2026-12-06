@@ -3,19 +3,23 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const { dealTemConsentimentoMarketing, tagsRdStation, validarCorpoDoPainel } = require('../functions/consentimento.js');
+const { decidirEnviosDoNegocio, tagsRdStation, validarCorpoDoPainel } = require('../functions/consentimento.js');
 
-test('deal sem tag, sem dados ou com tag diferente falha fechado', () => {
-  assert.equal(dealTemConsentimentoMarketing(null), false);
-  assert.equal(dealTemConsentimentoMarketing({}), false);
-  assert.equal(dealTemConsentimentoMarketing({ deal_tags: [{ name: 'quente' }] }), false);
-  assert.equal(dealTemConsentimentoMarketing({ deal_tags: 'consentimento-marketing' }), false);
+test('sem fbclid nem fbp a Meta é pulada com motivo claro', () => {
+  const d = decidirEnviosDoNegocio({ gclid: undefined, fbclid: undefined, fbp: undefined });
+  assert.deepEqual({ ...d }, { googleAds: false, meta: false, motivoMeta: 'sem_identificador_de_anuncio' });
 });
 
-test('deal com a tag em deal_tags, tags ou no contato é reconhecido', () => {
-  assert.equal(dealTemConsentimentoMarketing({ deal_tags: [{ name: 'consentimento-marketing' }] }), true);
-  assert.equal(dealTemConsentimentoMarketing({ tags: ['consentimento-marketing'] }), true);
-  assert.equal(dealTemConsentimentoMarketing({ contacts: [{ tags: [{ name: 'consentimento-marketing' }] }] }), true);
+test('com fbclid ou fbp a Meta envia', () => {
+  assert.equal(decidirEnviosDoNegocio({ fbclid: 'F1' }).meta, true);
+  assert.equal(decidirEnviosDoNegocio({ fbp: 'fb.1.x' }).meta, true);
+  assert.equal(decidirEnviosDoNegocio({ fbclid: 'F1' }).motivoMeta, null);
+});
+
+test('negócio antigo só com gclid continua indo ao Google Ads e não à Meta', () => {
+  const d = decidirEnviosDoNegocio({ gclid: 'G1' });
+  assert.equal(d.googleAds, true);
+  assert.equal(d.meta, false);
 });
 
 test('tags do RD só levam gclid e fbclid com consentimento de marketing', () => {

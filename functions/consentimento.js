@@ -1,15 +1,11 @@
 const TAG_CONSENTIMENTO_MARKETING = "consentimento-marketing";
 
-function nomesDeTags(lista) {
-  if (!Array.isArray(lista)) return [];
-  return lista.map((t) => (typeof t === "string" ? t : t && t.name)).filter(Boolean);
-}
-
-function dealTemConsentimentoMarketing(deal) {
-  if (!deal) return false;
-  const contatos = Array.isArray(deal.contacts) ? deal.contacts : [];
-  const todas = [].concat(nomesDeTags(deal.deal_tags), nomesDeTags(deal.tags), ...contatos.map((c) => nomesDeTags(c && c.tags)));
-  return todas.includes(TAG_CONSENTIMENTO_MARKETING);
+function decidirEnviosDoNegocio({ gclid, fbclid, fbp }) {
+  return {
+    googleAds: Boolean(gclid),
+    meta: Boolean(fbclid || fbp),
+    motivoMeta: fbclid || fbp ? null : "sem_identificador_de_anuncio",
+  };
 }
 
 function tagsRdStation({ gclid, fbclid, utm_content, utm_term, marketingConsent }) {
@@ -31,4 +27,4 @@ function validarCorpoDoPainel(corpo) {
   return null;
 }
 
-module.exports = { TAG_CONSENTIMENTO_MARKETING, dealTemConsentimentoMarketing, tagsRdStation, validarCorpoDoPainel };
+module.exports = { TAG_CONSENTIMENTO_MARKETING, decidirEnviosDoNegocio, tagsRdStation, validarCorpoDoPainel };
