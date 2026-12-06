@@ -18,7 +18,7 @@ function responder(res, status, corpo) {
   res.status(status).json(corpo);
 }
 
-exports.chat = onRequest({ region: "us-central1", timeoutSeconds: 60, maxInstances: 5, memory: "256MiB" }, async (req, res) => {
+exports.chat = onRequest({ region: "us-central1", timeoutSeconds: 60, maxInstances: 1, concurrency: 40, memory: "256MiB" }, async (req, res) => {
   if (req.method !== "POST") return responder(res, 405, { ok: false, erro: "metodo" });
   if (!origemPermitida(req.get("origin"))) return responder(res, 403, { ok: false, erro: "origem" });
 
