@@ -242,6 +242,7 @@
   }
 
   .a247-cookies__acoes {
+    grid-template-columns: repeat(3, 1fr);
     padding: 12px 24px 24px;
   }
 
@@ -253,9 +254,6 @@
     max-height: min(calc(100dvh - 48px), 760px);
   }
 
-  .a247-cookies__acoes {
-    grid-template-columns: repeat(3, 1fr);
-  }
 
   .a247-cookies__btn--salvar {
     grid-column: 1 / -1;
