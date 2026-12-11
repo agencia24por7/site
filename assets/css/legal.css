@@ -164,6 +164,64 @@
   }
 
   .legal__corpo td:first-child {
+    font-weight: 600;
     white-space: normal;
+  }
+
+  .legal__corpo .tbl {
+    overflow: visible;
+    border: 0;
+    background: none;
+  }
+
+  .legal__corpo table,
+  .legal__corpo tbody,
+  .legal__corpo tr,
+  .legal__corpo td {
+    display: block;
+    min-width: 0;
+  }
+
+  .legal__corpo thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .legal__corpo tbody {
+    display: grid;
+    gap: var(--esp-12);
+  }
+
+  .legal__corpo tr {
+    padding: var(--esp-16);
+    border: var(--borda) solid rgb(10 10 10 / 0.06);
+    border-radius: var(--raio-m);
+    background: var(--cartao-claro);
+  }
+
+  .legal__corpo td,
+  .legal__corpo tbody tr:last-child td {
+    padding: 0 0 var(--esp-12);
+    border: 0;
+  }
+
+  .legal__corpo td:last-child,
+  .legal__corpo tbody tr:last-child td:last-child {
+    padding-bottom: 0;
+  }
+
+  .legal__corpo td[data-rotulo]:not(:first-child)::before {
+    content: attr(data-rotulo);
+    display: block;
+    margin-bottom: 2px;
+    font-size: var(--t-legenda);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--texto-3);
   }
 }

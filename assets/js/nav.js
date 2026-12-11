@@ -59,6 +59,12 @@
 
   botao.addEventListener('click', () => definir(menu.hidden));
   menu.addEventListener('click', (e) => { if (e.target.closest('a')) definir(false); });
+  document.addEventListener('click', (e) => {
+    if (menu.hidden || menu.contains(e.target) || botao.contains(e.target)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    definir(false);
+  }, true);
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape' || menu.hidden) return;
     definir(false);

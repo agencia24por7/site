@@ -103,6 +103,7 @@
     globalThis.a247ContatoLogica = logica;
     return;
   }
+  window.a247ContatoLogica = logica;
 
   function consentimento() {
     return window.a247Consentimento || { permite: function () { return false; }, bannerAberto: function () { return false; } };
@@ -156,7 +157,7 @@
     return el('div', { class: 'a247-painel__campo' }, filhos);
   }
 
-  const TEXTO_ENVIAR = 'Quero investir no meu futuro digital';
+  const TEXTO_ENVIAR = 'Quero conversar';
 
   const origem = capturarOrigem();
   let painel = null;
@@ -233,12 +234,12 @@
       el('figure', { class: 'a247-painel__midia' }, [
         el('img', { class: 'a247-painel__foto', src: '/assets/fotos/02-especialista-laptop.webp', width: '1289', height: '1600', alt: 'Profissional trabalhando no notebook diante de uma janela com vista da cidade', decoding: 'async' }),
         el('figcaption', { class: 'a247-painel__legenda' }, [
-          el('span', { class: 'a247-painel__frase', texto: 'O futuro não espera. Ele se constrói.' })
+          el('span', { class: 'a247-painel__frase', texto: 'Sua mídia não dorme.' })
         ])
       ]),
       el('div', { class: 'a247-painel__conteudo' }, [
-        el('h2', { class: 'a247-painel__titulo', id: 'a247-painel-titulo', texto: 'O futuro digital do seu negócio começa com uma decisão.' }),
-        el('p', { class: 'a247-painel__apoio', id: 'a247-painel-apoio', texto: 'Estratégia, tecnologia e especialistas cuidando de cada real investido.' }),
+        el('h2', { class: 'a247-painel__titulo', id: 'a247-painel-titulo', texto: 'Uma conversa de 20 minutos.' }),
+        el('p', { class: 'a247-painel__apoio', id: 'a247-painel-apoio', texto: 'Você sai com um plano claro do que fazer primeiro. Quem responde é quem cuida da sua estratégia.' }),
         formulario,
         sucesso
       ])
@@ -438,27 +439,38 @@
     });
     link.appendChild(icone);
     document.body.appendChild(link);
+    ocultarSobreOTopo(link);
+  }
+
+  function ocultarSobreOTopo(link) {
+    const topo = document.getElementById('topo');
+    if (!topo || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (entradas) {
+      link.classList.toggle('a247-chat--sobre-topo', entradas[0].isIntersecting);
+    }, { rootMargin: '0px 0px -35% 0px' }).observe(topo);
+  }
+
+  function paginaTemFormulario() {
+    return Boolean(document.getElementById('lead-form'));
   }
 
   function alvoDoGatilho() {
-    return document.getElementById('como-funciona') || criarSentinela();
+    return criarSentinela();
   }
 
   function criarSentinela() {
     const sentinela = el('div', { class: 'a247-sentinela', 'aria-hidden': 'true' });
-    const rodape = document.querySelector('footer');
-    if (rodape && rodape.parentNode) rodape.parentNode.insertBefore(sentinela, rodape);
-    else document.body.appendChild(sentinela);
+    document.body.appendChild(sentinela);
     return sentinela;
   }
 
   function observarFimDaPagina() {
-    if (!('IntersectionObserver' in window) || jaVisto()) return;
+    if (!('IntersectionObserver' in window) || jaVisto() || paginaTemFormulario()) return;
     const sentinela = alvoDoGatilho();
     let rolou = window.scrollY > 0;
     let agendado = false;
     function chegouAoFim() {
-      return sentinela.getBoundingClientRect().top <= window.innerHeight;
+      return sentinela.getBoundingClientRect().top <= window.innerHeight + 2;
     }
     function tentar() {
       if (!rolou || aberto || jaVisto() || !chegouAoFim()) return;

@@ -193,8 +193,8 @@
     const avisoLgpd = el('label', { class: 'a247-chatbox__aceite', for: 'a247-chat-aceite' }, [
       aceite,
       el('span', {}, [
-        document.createTextNode('Concordo em ser atendido por este chat (um assistente de IA, com o time da 24por7) e com a '),
-        el('a', { href: '/privacidade', target: '_blank', rel: 'noopener', texto: 'Política de Privacidade' }),
+        document.createTextNode('Aceito os '),
+        el('a', { href: '/privacidade', target: '_blank', rel: 'noopener', texto: 'termos de privacidade' }),
         document.createTextNode('.')
       ])
     ]);

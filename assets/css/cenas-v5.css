@@ -108,7 +108,9 @@ section[data-cena="areia"] .mini {
 
 /* Soluções sobe como uma folha por cima do terminal */
 #solucoes { z-index: calc(var(--z-conteudo) + 1); margin-top: -56px; }
-#operacao { padding-bottom: calc(var(--secao-y) / 2 + 56px); }
+@media (min-width: 768px) {
+  #operacao { padding-bottom: calc(var(--secao-y) / 2 + 56px); }
+}
 body { background: #0b1a2b; }
 
 /* Como funciona travado: as etapas acendem conforme a rolagem */
