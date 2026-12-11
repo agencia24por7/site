@@ -25,8 +25,8 @@ body > footer {
 }
 
 .a247-chat {
-  --a247-chat-fundo: var(--acento, rgb(139 255 169));
-  --a247-chat-icone: var(--acento-texto, rgb(6 42 28));
+  --a247-chat-fundo: rgb(10 113 72);
+  --a247-chat-icone: rgb(255 255 255);
   position: fixed;
   z-index: 2147482000;
   right: calc(16px + env(safe-area-inset-right, 0px));

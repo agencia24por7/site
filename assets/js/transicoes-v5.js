@@ -158,9 +158,11 @@
       .to(tx, { opacity: 0, duration: 0.06 })
       .fromTo(cortina(op), { scaleY: 1, transformOrigin: '50% 100%' }, { scaleY: 0, duration: 0.5, ease: 'power2.out' })
       .to(l2, { opacity: 0, duration: 0.2 }, '-=0.3');
-    var cab3 = $('.s-cabecalho', op);
-    cena(cab3, function (tl) { titulo(tl, cab3, 0); tl.from($('.s-p', cab3), { y: 14, opacity: 0, duration: D, ease: E }, 0.2); }, { inicio: 'top 88%' });
-    const painel = $('.painel', op);
+    var cab3 = $('.resultados__cabecalho', op);
+    if (cab3) cena(cab3, function (tl) { tl.from(cab3.children, { y: 18, opacity: 0, duration: D, ease: E, stagger: 0.12 }, 0); }, { inicio: 'top 88%' });
+    var pilares = $('.resultados__pilares', op);
+    if (pilares) cena(pilares, function (tl) { tl.from(pilares.children, { y: 16, opacity: 0, duration: D, ease: E, stagger: 0.1 }, 0); }, { inicio: 'top 90%' });
+    const painel = $('.dash', op);
     function contarValores(raiz) {
       q('[data-valor]', raiz).forEach(function (n, k) {
         const alvo = +n.dataset.valor, casas = +(n.dataset.casas || 0), pre = n.dataset.prefixo || '', suf = n.dataset.sufixo || '', o = { v: 0 };
@@ -172,9 +174,13 @@
     }
     if (painel) {
       cena(painel, function (tl) {
-        tl.from(painel, { y: 16, opacity: 0, duration: D, ease: E }, 0)
-          .from(q('.painel__faixa', painel), { scaleX: 0, transformOrigin: '0% 50%', duration: 0.6, ease: 'power2.out', stagger: 0.12 }, 0.2)
-          .from(q('.painel__resumo > div', painel), { y: 10, opacity: 0, duration: D, ease: E, stagger: P }, 0.5);
+        tl.from($('.dash__janela', painel), { y: 28, opacity: 0, duration: D, ease: E }, 0)
+          .from(q('.dash__kpi', painel), { y: 10, opacity: 0, duration: D, ease: E, stagger: P }, 0.2)
+          .from($('.dash__card--semanal', painel), { x: 40, opacity: 0, duration: D, ease: E }, 0.35)
+          .from($('.dash__card--canal', painel), { x: -40, opacity: 0, duration: D, ease: E }, 0.45)
+          .from(q('.dash__barras rect', painel), { scaleY: 0, duration: 0.5, ease: 'power2.out', stagger: 0.04 }, 0.55)
+          .from($('.dash__linha', painel), { strokeDasharray: 100, strokeDashoffset: 100, duration: 0.9, ease: 'power2.out' }, 0.7)
+          .from(q('.dash__fatia', painel), { opacity: 0, duration: 0.4, ease: E, stagger: 0.12 }, 0.6);
       }, { inicio: 'top 92%', aoTocar: function () { contarValores(painel); } });
     }
 
