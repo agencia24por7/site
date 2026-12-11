@@ -16,7 +16,16 @@
     if (fora) abas.scrollTo({ left: esquerda - 16, behavior: 'smooth' });
   }
 
+  function marcarBordas() {
+    const fim = abas.scrollLeft + abas.clientWidth >= abas.scrollWidth - 4;
+    abas.classList.toggle('pq2__abas--mais', !fim);
+    abas.classList.toggle('pq2__abas--voltar', abas.scrollLeft > 4);
+  }
+
   pq.addEventListener('pq:troca', mover);
+  abas.addEventListener('scroll', marcarBordas, { passive: true });
+  window.addEventListener('resize', marcarBordas);
+  marcarBordas();
   window.addEventListener('resize', mover);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(mover);
   mover();

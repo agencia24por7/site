@@ -311,8 +311,17 @@ body > footer {
 }
 
 @media (max-width: 767px) {
-  .a247-painel-aberto .a247-chat {
+  .a247-painel-aberto .a247-chat,
+  .menu-aberto .a247-chat {
     display: none;
+  }
+
+  .a247-chat--sobre-topo {
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+    transform: translateY(12px) scale(0.9);
+    transition: opacity 200ms ease, transform 200ms ease, visibility 0s linear 200ms;
   }
 }
 
